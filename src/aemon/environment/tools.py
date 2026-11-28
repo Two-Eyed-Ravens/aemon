@@ -22,8 +22,10 @@ from aemon.environment.stages import MIN_THEORIES, current_stage
 
 # company_status: the company's name plus these words, the same for every company (DECISIONS 2026-11-11)
 COMPANY_SUFFIXES = {'ltd', 'inc', 'plc', 'gmbh', 'group', 'corp', 'corporation', 'company', 'limited', 'holding', 'holdings', 'the', 'and'}
-STATUS_QUERY = ('results annual report financial insolvency bankruptcy bankrupt going concern acquisition acquired merger profit '
-                'warning restructuring funding rights issue delisting administration liquidity guidance outlook layoffs')
+STATUS_QUERY = (
+    'results annual report financial insolvency bankruptcy bankrupt going concern acquisition acquired merger profit '
+    'warning restructuring funding rights issue delisting administration liquidity guidance outlook layoffs'
+)
 
 
 class Rejected(Exception):
@@ -76,7 +78,12 @@ class Case:
 
 class Investigation:
     def __init__(
-        self, case: Case, complete_workflow: bool = False, staged: bool = False, quote_marks: bool = False, reread_limit: int | None = None,
+        self,
+        case: Case,
+        complete_workflow: bool = False,
+        staged: bool = False,
+        quote_marks: bool = False,
+        reread_limit: int | None = None,
         source_dates: bool = False,
         min_assessed: int = 1,
         status_check: bool = False,
@@ -87,6 +94,8 @@ class Investigation:
         # without it replay unchanged.
         self.status_check = status_check
         self.status_ids: list[str] | None = None
+        # Recovery features (aemon.agent.recovery); the agent loop sets them when a run starts.
+        self.recovery: frozenset[str] = frozenset()
         # Opt-in: refuse reading one source more than this many times (its full text is already in the state). Recorded in
         # each episode's settings, so episodes made without it replay unchanged (DECISIONS, 2026-11-08).
         self.reread_limit = reread_limit
@@ -198,8 +207,10 @@ class Investigation:
         dated = sorted(hits, key=lambda r: (r.date[:1].isdigit(), r.date), reverse=True)[:3]
         self.status_ids = [r.id for r in dated]
         self.surfaced.update(self.status_ids)
-        return {'results': [{'id': r.id, 'title': r.title, 'class': r.type, 'date': r.date} for r in dated],
-                'note': "The company's latest news, newest first. Read one before building theories. finish asks for company_position: its current position and how that bears on the recommendation."}
+        return {
+            'results': [{'id': r.id, 'title': r.title, 'class': r.type, 'date': r.date} for r in dated],
+            'note': "The company's latest news, newest first. Read one before building theories. finish asks for company_position: its current position and how that bears on the recommendation.",
+        }
 
     def _challenge(self, arguments: Json) -> Json:
         _fields(arguments, ('theory_id', 'query'))
@@ -451,8 +462,13 @@ class Investigation:
         evidence = arguments['evidence_ids']
         if type(evidence) is not list or not evidence or any(type(e) is not str or e not in self.read for e in evidence):
             raise Rejected('unread_evidence', 'evidence_ids must list evidence you have read')
-        if any(self._source(e).type in SYNTHETIC_CLASSES for e in evidence):
-            raise Rejected('synthetic_as_evidence', 'a simulated result cannot support a recommendation about real demand')
+        simulated = [e for e in evidence if self._source(e).type in SYNTHETIC_CLASSES]
+        if simulated:
+            message = 'a simulated result cannot support a recommendation about real demand'
+            # name_refused (DECISIONS 28 November, post hoc): say which cited ids caused the refusal
+            if 'name_refused' in self.recovery:
+                message += f'. Remove {", ".join(simulated)} from evidence_ids and cite only real sources you have read'
+            raise Rejected('synthetic_as_evidence', message)
         # The status check asks for a statement, not a citation: requiring a status source among evidence_ids was met by
         # appending the id without a word about it (Aquaporin), and refused runs whose status results were incidental
         self.final = {

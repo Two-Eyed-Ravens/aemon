@@ -1,0 +1,611 @@
+{
+ "runs": 570,
+ "missing": {
+  "codexsol170": [
+   "028f5a2ff359337c"
+  ],
+  "claudecode": [
+   "b65dd8fb30263237",
+   "40bc6233b2082df1",
+   "a2a10bde79b8d959",
+   "b6fb47e5ba7556d1",
+   "5d2f278ffc81e1b7",
+   "d1bc475d7d153877",
+   "2850d6627d04a3f0",
+   "68fb79fe90c57999"
+  ]
+ },
+ "left_out_of_primary": 9,
+ "agreement": {
+  "runs_scored_by_both": 561,
+  "spearman": 0.880428480049648,
+  "mean_absolute_difference": 0.40542681719152307
+ },
+ "comparisons": [
+  {
+   "primary_mean_of_judges": {
+    "arms": "A_named minus A",
+    "pairs": 96,
+    "companies": 12,
+    "unpaired_runs": 0,
+    "mean_of_company_means": 0.011574074074074077,
+    "company_t_interval": [
+     -0.0050775254829724045,
+     0.02822567363112056
+    ],
+    "company_bootstrap_interval": [
+     -0.0005787037037036993,
+     0.027777777777777776
+    ],
+    "pooled_mean": 0.011574074074074077,
+    "case_bootstrap_interval": [
+     0.0005787037037037063,
+     0.024884259259259266
+    ],
+    "by_company": {
+     "biesse": -0.013888888888888895,
+     "brembo": 0.00694444444444442,
+     "eberspaecher": 0.0,
+     "guehring": 0.0,
+     "kardex": 0.027777777777777762,
+     "krones": 0.03472222222222229,
+     "lapp": 0.0,
+     "multivac": 0.0,
+     "nabtesco": 0.0,
+     "rieter": 0.0,
+     "sika": 0.08333333333333334,
+     "tomra": 0.0
+    }
+   },
+   "codexsol170": {
+    "arms": "A_named minus A",
+    "pairs": 96,
+    "companies": 12,
+    "unpaired_runs": 0,
+    "mean_of_company_means": 0.015046296296296294,
+    "company_t_interval": [
+     -0.005720319008276575,
+     0.03581291160086916
+    ],
+    "company_bootstrap_interval": [
+     -4.625929269271485e-18,
+     0.03472222222222223
+    ],
+    "pooled_mean": 0.015046296296296294,
+    "case_bootstrap_interval": [
+     0.0034722222222222216,
+     0.028935185185185185
+    ],
+    "by_company": {
+     "biesse": -0.013888888888888895,
+     "brembo": 0.013888888888888867,
+     "eberspaecher": 0.0,
+     "guehring": 0.0,
+     "kardex": 0.013888888888888867,
+     "krones": 0.08333333333333337,
+     "lapp": 0.0,
+     "multivac": 0.0,
+     "nabtesco": 0.0,
+     "rieter": 0.0,
+     "sika": 0.08333333333333331,
+     "tomra": 0.0
+    }
+   },
+   "claudecode": {
+    "arms": "A_named minus A",
+    "pairs": 96,
+    "companies": 12,
+    "unpaired_runs": 0,
+    "mean_of_company_means": 0.008101851851851853,
+    "company_t_interval": [
+     -0.009328680202700102,
+     0.02553238390640381
+    ],
+    "company_bootstrap_interval": [
+     -0.0034722222222222238,
+     0.02546296296296297
+    ],
+    "pooled_mean": 0.008101851851851853,
+    "case_bootstrap_interval": [
+     -0.0069444444444444475,
+     0.025462962962962965
+    ],
+    "by_company": {
+     "biesse": -0.013888888888888895,
+     "brembo": 0.0,
+     "eberspaecher": 0.0,
+     "guehring": 0.0,
+     "kardex": 0.04166666666666666,
+     "krones": -0.013888888888888895,
+     "lapp": 0.0,
+     "multivac": 0.0,
+     "nabtesco": 0.0,
+     "rieter": 0.0,
+     "sika": 0.08333333333333337,
+     "tomra": 0.0
+    }
+   },
+   "secondary_shared_stages": {
+    "pairs": 96,
+    "mean_of_company_means": -0.008463541666666666,
+    "company_t_interval": [
+     -0.01893117753623888,
+     0.0020040942029055497
+    ],
+    "company_bootstrap_interval": [
+     -0.018229166666666668,
+     -0.0013020833333333333
+    ]
+   },
+   "judges_disagree_in_sign": false
+  },
+  {
+   "primary_mean_of_judges": {
+    "arms": "haiku_guards minus haiku",
+    "pairs": 83,
+    "companies": 12,
+    "unpaired_runs": 12,
+    "mean_of_company_means": 0.35439056988536155,
+    "company_t_interval": [
+     0.25249517391945164,
+     0.45628596585127146
+    ],
+    "company_bootstrap_interval": [
+     0.25848765432098764,
+     0.4305555555555556
+    ],
+    "pooled_mean": 0.34387550200803213,
+    "case_bootstrap_interval": [
+     0.2054398148148148,
+     0.48271963824289404
+    ],
+    "by_company": {
+     "biesse": 0.24218749999999997,
+     "brembo": 0.09375,
+     "eberspaecher": 0.5104166666666667,
+     "guehring": 0.39484126984126994,
+     "kardex": 0.5888888888888889,
+     "krones": 0.5034722222222221,
+     "lapp": 0.2349537037037037,
+     "multivac": 0.39027777777777767,
+     "nabtesco": 0.2777777777777778,
+     "rieter": 0.523809523809524,
+     "sika": 0.13293650793650794,
+     "tomra": 0.359375
+    }
+   },
+   "codexsol170": {
+    "arms": "haiku_guards minus haiku",
+    "pairs": 90,
+    "companies": 12,
+    "unpaired_runs": 6,
+    "mean_of_company_means": 0.21057925485008816,
+    "company_t_interval": [
+     0.07426695665947264,
+     0.3468915530407037
+    ],
+    "company_bootstrap_interval": [
+     0.09203296703296703,
+     0.3219135802469136
+    ],
+    "pooled_mean": 0.20385802469135803,
+    "case_bootstrap_interval": [
+     0.05967643467643466,
+     0.35767790262172283
+    ],
+    "by_company": {
+     "biesse": 0.09201388888888884,
+     "brembo": -0.0954861111111111,
+     "eberspaecher": 0.18253968253968253,
+     "guehring": 0.28571428571428575,
+     "kardex": 0.49007936507936517,
+     "krones": 0.45138888888888884,
+     "lapp": 0.16319444444444436,
+     "multivac": 0.1712962962962963,
+     "nabtesco": 0.00694444444444442,
+     "rieter": 0.5674603174603174,
+     "sika": -0.06944444444444448,
+     "tomra": 0.28125
+    }
+   },
+   "claudecode": {
+    "arms": "haiku_guards minus haiku",
+    "pairs": 84,
+    "companies": 12,
+    "unpaired_runs": 11,
+    "mean_of_company_means": 0.48424410273368607,
+    "company_t_interval": [
+     0.38079841743648146,
+     0.5876897880308907
+    ],
+    "company_bootstrap_interval": [
+     0.4014227642276423,
+     0.5674603174603174
+    ],
+    "pooled_mean": 0.47767857142857145,
+    "case_bootstrap_interval": [
+     0.3535206718346254,
+     0.605654761904762
+    ],
+    "by_company": {
+     "biesse": 0.3923611111111111,
+     "brembo": 0.28298611111111116,
+     "eberspaecher": 0.787037037037037,
+     "guehring": 0.5039682539682541,
+     "kardex": 0.7430555555555556,
+     "krones": 0.5555555555555556,
+     "lapp": 0.2662037037037037,
+     "multivac": 0.48611111111111116,
+     "nabtesco": 0.5486111111111112,
+     "rieter": 0.4801587301587302,
+     "sika": 0.3273809523809524,
+     "tomra": 0.4375
+    }
+   },
+   "secondary_shared_stages": {
+    "pairs": 81,
+    "mean_of_company_means": 0.19849153202947845,
+    "company_t_interval": [
+     0.08618965024775552,
+     0.3107934138112014
+    ],
+    "company_bootstrap_interval": [
+     0.079143475572047,
+     0.27156263406263403
+    ]
+   },
+   "judges_disagree_in_sign": false
+  },
+  {
+   "primary_mean_of_judges": {
+    "arms": "haiku_guards minus A",
+    "pairs": 90,
+    "companies": 12,
+    "unpaired_runs": 6,
+    "mean_of_company_means": 0.5634162808641976,
+    "company_t_interval": [
+     0.48203118861448724,
+     0.644801373113908
+    ],
+    "company_bootstrap_interval": [
+     0.4864844683393071,
+     0.6258366800535475
+    ],
+    "pooled_mean": 0.5578703703703703,
+    "case_bootstrap_interval": [
+     0.4981481481481482,
+     0.6152006172839506
+    ],
+    "by_company": {
+     "biesse": 0.6362847222222223,
+     "brembo": 0.5260416666666667,
+     "eberspaecher": 0.7400793650793652,
+     "guehring": 0.5946180555555556,
+     "kardex": 0.7071759259259259,
+     "krones": 0.3402777777777778,
+     "lapp": 0.6001984126984128,
+     "multivac": 0.5138888888888887,
+     "nabtesco": 0.4956597222222223,
+     "rieter": 0.3368055555555556,
+     "sika": 0.611111111111111,
+     "tomra": 0.6588541666666666
+    }
+   },
+   "codexsol170": {
+    "arms": "haiku_guards minus A",
+    "pairs": 96,
+    "companies": 12,
+    "unpaired_runs": 0,
+    "mean_of_company_means": 0.3308738425925926,
+    "company_t_interval": [
+     0.22264342778048013,
+     0.4391042574047051
+    ],
+    "company_bootstrap_interval": [
+     0.23697916666666669,
+     0.42259837962962965
+    ],
+    "pooled_mean": 0.3308738425925926,
+    "case_bootstrap_interval": [
+     0.2588252314814815,
+     0.40422453703703703
+    ],
+    "by_company": {
+     "biesse": 0.47395833333333326,
+     "brembo": 0.27256944444444453,
+     "eberspaecher": 0.3246527777777778,
+     "guehring": 0.4288194444444444,
+     "kardex": 0.27604166666666674,
+     "krones": 0.05555555555555561,
+     "lapp": 0.49826388888888884,
+     "multivac": 0.420138888888889,
+     "nabtesco": 0.11631944444444448,
+     "rieter": 0.1232638888888889,
+     "sika": 0.3663194444444445,
+     "tomra": 0.6145833333333334
+    }
+   },
+   "claudecode": {
+    "arms": "haiku_guards minus A",
+    "pairs": 90,
+    "companies": 12,
+    "unpaired_runs": 6,
+    "mean_of_company_means": 0.7966889880952381,
+    "company_t_interval": [
+     0.6847918680812337,
+     0.9085861081092426
+    ],
+    "company_bootstrap_interval": [
+     0.7048611111111112,
+     0.8857677902621723
+    ],
+    "pooled_mean": 0.7881172839506173,
+    "case_bootstrap_interval": [
+     0.7216117216117216,
+     0.8561173533083646
+    ],
+    "by_company": {
+     "biesse": 0.7986111111111112,
+     "brembo": 0.779513888888889,
+     "eberspaecher": 1.1448412698412698,
+     "guehring": 0.7604166666666667,
+     "kardex": 1.0833333333333333,
+     "krones": 0.625,
+     "lapp": 0.7738095238095238,
+     "multivac": 0.626984126984127,
+     "nabtesco": 0.875,
+     "rieter": 0.5503472222222222,
+     "sika": 0.8392857142857143,
+     "tomra": 0.703125
+    }
+   },
+   "secondary_shared_stages": {
+    "pairs": 90,
+    "mean_of_company_means": 0.647322904856387,
+    "company_t_interval": [
+     0.5646892172972917,
+     0.7299565924154823
+    ],
+    "company_bootstrap_interval": [
+     0.5669376173408431,
+     0.7115213126449081
+    ]
+   },
+   "judges_disagree_in_sign": false
+  },
+  {
+   "primary_mean_of_judges": {
+    "arms": "prompted_fewshot minus prompted",
+    "pairs": 95,
+    "companies": 12,
+    "unpaired_runs": 1,
+    "mean_of_company_means": -0.02512194113756615,
+    "company_t_interval": [
+     -0.12307327070677312,
+     0.07282938843164083
+    ],
+    "company_bootstrap_interval": [
+     -0.10884502923976612,
+     0.05851063829787235
+    ],
+    "pooled_mean": -0.024195906432748552,
+    "case_bootstrap_interval": [
+     -0.07151300236406621,
+     0.023726851851851846
+    ],
+    "by_company": {
+     "biesse": -0.04079861111111113,
+     "brembo": 0.14062500000000003,
+     "eberspaecher": -0.11309523809523814,
+     "guehring": -0.18750000000000008,
+     "kardex": 0.0234375,
+     "krones": -0.2604166666666667,
+     "lapp": 0.23697916666666669,
+     "multivac": -0.015625,
+     "nabtesco": -0.045138888888888895,
+     "rieter": 0.14756944444444448,
+     "sika": 0.035590277777777776,
+     "tomra": -0.22309027777777785
+    }
+   },
+   "codexsol170": {
+    "arms": "prompted_fewshot minus prompted",
+    "pairs": 95,
+    "companies": 12,
+    "unpaired_runs": 1,
+    "mean_of_company_means": -0.009527943121693102,
+    "company_t_interval": [
+     -0.13455607794563107,
+     0.11550019170224486
+    ],
+    "company_bootstrap_interval": [
+     -0.11702127659574466,
+     0.09592013888888888
+    ],
+    "pooled_mean": -0.008625730994152028,
+    "case_bootstrap_interval": [
+     -0.07441520467836255,
+     0.05645161290322583
+    ],
+    "by_company": {
+     "biesse": -0.06770833333333329,
+     "brembo": 0.21180555555555555,
+     "eberspaecher": -0.0952380952380951,
+     "guehring": -0.30729166666666663,
+     "kardex": 0.04513888888888887,
+     "krones": -0.29166666666666663,
+     "lapp": 0.27604166666666663,
+     "multivac": -0.03125,
+     "nabtesco": 0.02430555555555558,
+     "rieter": 0.2118055555555556,
+     "sika": 0.1284722222222222,
+     "tomra": -0.21875000000000003
+    }
+   },
+   "claudecode": {
+    "arms": "prompted_fewshot minus prompted",
+    "pairs": 95,
+    "companies": 12,
+    "unpaired_runs": 1,
+    "mean_of_company_means": -0.040715939153439164,
+    "company_t_interval": [
+     -0.1205409312372703,
+     0.03910905293039197
+    ],
+    "company_bootstrap_interval": [
+     -0.10842293906810037,
+     0.029079861111111105
+    ],
+    "pooled_mean": -0.03976608187134504,
+    "case_bootstrap_interval": [
+     -0.07801418439716314,
+     -0.002485380116959067
+    ],
+    "by_company": {
+     "biesse": -0.013888888888888909,
+     "brembo": 0.06944444444444443,
+     "eberspaecher": -0.130952380952381,
+     "guehring": -0.06770833333333337,
+     "kardex": 0.001736111111111105,
+     "krones": -0.22916666666666669,
+     "lapp": 0.19791666666666663,
+     "multivac": 0.0,
+     "nabtesco": -0.11458333333333329,
+     "rieter": 0.08333333333333337,
+     "sika": -0.057291666666666685,
+     "tomra": -0.22743055555555558
+    }
+   },
+   "secondary_shared_stages": {
+    "pairs": 95,
+    "mean_of_company_means": -0.041604662698412696,
+    "company_t_interval": [
+     -0.15025279844189476,
+     0.06704347304506938
+    ],
+    "company_bootstrap_interval": [
+     -0.1337719298245614,
+     0.048921130952380945
+    ]
+   },
+   "judges_disagree_in_sign": false
+  },
+  {
+   "primary_mean_of_judges": {
+    "arms": "A minus prompted_fewshot",
+    "pairs": 95,
+    "companies": 12,
+    "unpaired_runs": 1,
+    "mean_of_company_means": 0.7286706349206349,
+    "company_t_interval": [
+     0.6482935760839504,
+     0.8090476937573193
+    ],
+    "company_bootstrap_interval": [
+     0.6587818287037037,
+     0.7975260416666667
+    ],
+    "pooled_mean": 0.7291666666666667,
+    "case_bootstrap_interval": [
+     0.6791056166056166,
+     0.7771267361111112
+    ],
+    "by_company": {
+     "biesse": 0.5668402777777777,
+     "brembo": 0.59375,
+     "eberspaecher": 0.6815476190476191,
+     "guehring": 0.8255208333333334,
+     "kardex": 0.756076388888889,
+     "krones": 0.8697916666666666,
+     "lapp": 0.509548611111111,
+     "multivac": 0.8923611111111112,
+     "nabtesco": 0.8637152777777778,
+     "rieter": 0.7413194444444445,
+     "sika": 0.7769097222222222,
+     "tomra": 0.6666666666666667
+    }
+   },
+   "codexsol170": {
+    "arms": "A minus prompted_fewshot",
+    "pairs": 95,
+    "companies": 12,
+    "unpaired_runs": 1,
+    "mean_of_company_means": 0.8055142195767195,
+    "company_t_interval": [
+     0.6883507599258506,
+     0.9226776792275885
+    ],
+    "company_bootstrap_interval": [
+     0.7032163742690059,
+     0.9052372685185185
+    ],
+    "pooled_mean": 0.8055555555555556,
+    "case_bootstrap_interval": [
+     0.7333622685185185,
+     0.8765914351851852
+    ],
+    "by_company": {
+     "biesse": 0.6371527777777777,
+     "brembo": 0.6302083333333333,
+     "eberspaecher": 0.8015873015873015,
+     "guehring": 0.8836805555555556,
+     "kardex": 0.9739583333333334,
+     "krones": 1.0069444444444444,
+     "lapp": 0.4635416666666667,
+     "multivac": 0.8993055555555555,
+     "nabtesco": 1.0885416666666665,
+     "rieter": 0.8819444444444444,
+     "sika": 0.7534722222222222,
+     "tomra": 0.6458333333333334
+    }
+   },
+   "claudecode": {
+    "arms": "A minus prompted_fewshot",
+    "pairs": 95,
+    "companies": 12,
+    "unpaired_runs": 1,
+    "mean_of_company_means": 0.6518270502645502,
+    "company_t_interval": [
+     0.5742588368969326,
+     0.7293952636321679
+    ],
+    "company_bootstrap_interval": [
+     0.5871749408983452,
+     0.7195626477541371
+    ],
+    "pooled_mean": 0.6527777777777778,
+    "case_bootstrap_interval": [
+     0.6049707602339182,
+     0.6989766081871345
+    ],
+    "by_company": {
+     "biesse": 0.4965277777777778,
+     "brembo": 0.5572916666666666,
+     "eberspaecher": 0.5615079365079366,
+     "guehring": 0.7673611111111112,
+     "kardex": 0.5381944444444444,
+     "krones": 0.732638888888889,
+     "lapp": 0.5555555555555556,
+     "multivac": 0.8854166666666666,
+     "nabtesco": 0.6388888888888888,
+     "rieter": 0.6006944444444444,
+     "sika": 0.8003472222222222,
+     "tomra": 0.6875
+    }
+   },
+   "secondary_shared_stages": {
+    "pairs": 95,
+    "mean_of_company_means": 0.5895913052721088,
+    "company_t_interval": [
+     0.5015182994221951,
+     0.6776643111220225
+    ],
+    "company_bootstrap_interval": [
+     0.5187120060790273,
+     0.6640977443609022
+    ]
+   },
+   "judges_disagree_in_sign": false
+  }
+ ]
+}

@@ -10,6 +10,7 @@ evaluated configuration:
 - ``budget``        an estimate of the fewest actions still required to finish; when the remaining turns are tight, a
   budget note, and optional exploration (extra searches, rereads, extra theories) is withdrawn.
 - ``citations``     finish may cite only real sources read; simulated results stay citable in revise_theory.
+- ``name_refused``  (DECISIONS 28 November, post hoc) a finish refused for citing a simulated result names the ids to remove.
 - ``grounded_beliefs`` (DECISIONS 2026-11-12 18:45) state_position and finish offer 'likely' or 'very likely' only for
   a theory with at least one supporting weighing of a real (not simulated) source, and ask for the beliefs before the
   favoured theory and the recommendation text; at the position, update and conclude steps the state carries a ledger
@@ -32,7 +33,19 @@ from aemon.common.constants.env import MIN_QUOTE
 from aemon.environment.dossier import normalise
 from aemon.environment.stages import current_stage
 
-FEATURES = ('mask_rereads', 'progress', 'budget', 'citations', 'no_repeats', 'quote_menu', 'resample_repeats', 'grounded_beliefs', 'evidence_first', 'decide_kind')
+FEATURES = (
+    'mask_rereads',
+    'progress',
+    'budget',
+    'citations',
+    'no_repeats',
+    'quote_menu',
+    'resample_repeats',
+    'grounded_beliefs',
+    'evidence_first',
+    'decide_kind',
+    'name_refused',
+)
 NO_PROGRESS_LIMIT = 3  # calls in a row without progress before the recovery note
 BUDGET_MARGIN = 3  # spare turns kept above the minimum before exploration is withdrawn
 EXPLORATORY = ('search_evidence', 'challenge_theory', 'add_theory', 'read_source', 'assess_evidence')
@@ -80,7 +93,7 @@ def min_actions(run: Any) -> int:
         return 1
     need = 0
     shock = run.case.shock is not None and run.staged
-    for name in order[order.index(stage):]:
+    for name in order[order.index(stage) :]:
         if name == 'brief':
             need += 0 if getattr(run, 'brief_read', False) else 1
         elif name == 'frame':
@@ -171,15 +184,19 @@ def recovery_note(run: Any, recent: list[dict], schema: dict) -> str:
         why.append('rereading returns text already in your state')
     if any(c['name'] == 'search_evidence' and c['accepted'] for c in recent):
         why.append('a search alone does not meet the requirement')
-    return (f'You have not advanced for {len(recent)} calls (tried: {tried}). Step: {stage}. Still required: '
-            f'{REQUIREMENT.get(stage, "")}. Why recent calls did not advance: {"; ".join(why) or "they repeated earlier work"}. '
-            f'Actions that can succeed now: {", ".join(open_actions(run, schema))}.')
+    return (
+        f'You have not advanced for {len(recent)} calls (tried: {tried}). Step: {stage}. Still required: '
+        f'{REQUIREMENT.get(stage, "")}. Why recent calls did not advance: {"; ".join(why) or "they repeated earlier work"}. '
+        f'Actions that can succeed now: {", ".join(open_actions(run, schema))}.'
+    )
 
 
 def budget_note(run: Any) -> str:
-    return (f'Turns left: {run.turns_left}. At least {min_actions(run)} accepted steps are still required to finish '
-            f'({REQUIREMENT.get(current_stage(run).name, "")} first). Further searches and rereads are withdrawn. If the evidence '
-            'is insufficient, say so in your recommendation and uncertainty rather than guessing.')
+    return (
+        f'Turns left: {run.turns_left}. At least {min_actions(run)} accepted steps are still required to finish '
+        f'({REQUIREMENT.get(current_stage(run).name, "")} first). Further searches and rereads are withdrawn. If the evidence '
+        'is insufficient, say so in your recommendation and uncertainty rather than guessing.'
+    )
 
 
 def sentences(text: str, limit: int = 420) -> list[str]:
@@ -225,8 +242,11 @@ LEDGER_STAGES = ('position', 'update', 'conclude')
 
 def supported_by_real(run: Any) -> set[str]:
     """Theories with at least one supporting weighing of a real source (a simulated result is not evidence)."""
-    return {a['theory_id'] for a in run.assessments if a['direction'] == 'supports' and a['theory_id'] in run.theories
-            and run._source(a['evidence_id']).type != 'synthetic'}
+    return {
+        a['theory_id']
+        for a in run.assessments
+        if a['direction'] == 'supports' and a['theory_id'] in run.theories and run._source(a['evidence_id']).type != 'synthetic'
+    }
 
 
 def grounded_fields(run: Any, fields: dict, beliefs: dict) -> dict:
@@ -249,9 +269,12 @@ def ledger(run: Any) -> dict:
         out[t] = {d: sorted({a['evidence_id'] for a in real if a['direction'] == d}) for d in ('supports', 'contradicts', 'neutral')}
         if len(real) < len(rows):
             out[t]['simulated_results'] = sorted({a['evidence_id'] for a in rows if a not in real})
-    return {'by_theory': out, 'rule': "A theory can be rated likely only if a real source you weighed supports it. Your recommendation "
-            "follows from these weighings: say how it deals with each contradicting source, and if the favoured theory has no support, "
-            "recommend testing it before committing."}
+    return {
+        'by_theory': out,
+        'rule': 'A theory can be rated likely only if a real source you weighed supports it. Your recommendation '
+        'follows from these weighings: say how it deals with each contradicting source, and if the favoured theory has no support, '
+        'recommend testing it before committing.',
+    }
 
 
 EVIDENCE_ORDER = ('theory_id', 'evidence_id', 'quote', 'does_not_show', 'evidence_kind', 'direction')

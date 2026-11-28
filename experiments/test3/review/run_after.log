@@ -1,0 +1,6 @@
+20:01 all three arms done
+{"packets": 403, "runs": 570, "runs_by_arm": {"A": 96, "prompted": 96, "haiku": 91, "A_named": 96, "haiku_guards": 96, "prompted_fewshot": 95}}
+{"new_packets": 177}
+codexsol170: 122 valid first, 55 re-judged
+claudecode: 160 valid first, 17 re-judged
+20:43 report: experiments/test3/review/report.json

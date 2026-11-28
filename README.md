@@ -40,12 +40,13 @@ Team Two-eyed Ravens · Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning) · Nov
 | | |
 |---|---|
 | **Video** | **[youtu.be/ChovfdwBemo](https://youtu.be/ChovfdwBemo)** (the presentation) |
-| **Live demo (Stage 2)** | **[huggingface.co/spaces/twoeyedravens/aemon-8b](https://huggingface.co/spaces/twoeyedravens/aemon-8b)** (the fine-tuned 8B on one GPU; it sleeps when idle, so the first visit takes a few minutes to wake it) |
+| **Live demo (Stage 2)** | **[huggingface.co/spaces/HatemSaadallah/aemon-8b](https://huggingface.co/spaces/HatemSaadallah/aemon-8b)** (the fine-tuned 8B on one GPU; it sleeps when idle, so the first visit takes a few minutes to wake it) |
 | Paper (Stage 2) | [docs/stage2/PAPER_STAGE2.pdf](docs/stage2/PAPER_STAGE2.pdf) |
 | Article (Stage 2) | [huggingface.co/blog/HatemSaadallah/aemon-v2](https://huggingface.co/blog/HatemSaadallah/aemon-v2) |
 | Slides (Stage 2) | [docs/stage2/SLIDES_STAGE2.pdf](docs/stage2/SLIDES_STAGE2.pdf) (15 slides, clickable links) |
 | Model and data (Stage 2) | [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b) · [dataset](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b) (every development and test set 3 run, packet, judgment and key) |
 | 4-bit model (Stage 2) | [two-eyed-ravens/aemon-8b-GGUF](https://huggingface.co/two-eyed-ravens/aemon-8b-GGUF) (one 5.1 GB file, the adapter merged and quantized; the configuration behind $0.019 per investigation, judged on test set 3) |
+| **4-bit live demo (Stage 2)** | **[huggingface.co/spaces/HatemSaadallah/aemon-8b-q4](https://huggingface.co/spaces/HatemSaadallah/aemon-8b-q4)** (the merged 4-bit model on a smaller GPU, L4; it sleeps when idle) |
 | Collections | [models](https://huggingface.co/collections/two-eyed-ravens/aemon-models-6b0ad51a03322d756e80547e) · [datasets](https://huggingface.co/collections/two-eyed-ravens/aemon-datasets-6b0ad51c08e24bb8c2b8ee1b) |
 | Every decision, dated | [docs/DECISIONS.md](docs/DECISIONS.md) (rules registered before their results; deviations marked as such) |
 | Stage 1 | [live demo](https://huggingface.co/spaces/HatemSaadallah/aemon) (Tiny Aya 3.35B on two CPU cores; any username, no password) · [model](https://huggingface.co/two-eyed-ravens/aemon) · [dataset](https://huggingface.co/datasets/two-eyed-ravens/aemon) · [paper](docs/PAPER.pdf) · [article](https://huggingface.co/blog/HatemSaadallah/aemon) · browsable runs of the [first](docs/replays/final/README.md) and [second](docs/replays/test2/README.md) tests |
@@ -73,6 +74,15 @@ Team Two-eyed Ravens · Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning) · Nov
 - **Against the strongest baseline.** Under its own best prompt (staged, with guards) the prompted 8B finishes 48 of
   96 test set 3 investigations and scores 1.17; the fine-tuned agent still leads it by **+0.54 [0.46, 0.62]**, at all
   twelve companies, under both judges (+0.51 on the stages both reach).
+- **Examples don't replace fine-tuning.** Given two complete teacher investigations in its prompt, the 8B does no
+  better than plain prompting (−0.03 [−0.12, 0.07], 3 of 95 finished); the fine-tuned agent leads it by **+0.73**
+  [0.65, 0.81] at all twelve companies.
+- **A one-line fix recovers stuck runs.** All 15 unfinished runs stop when `finish` is refused for citing a simulated
+  result. Naming the offending source in that refusal lets **11 of the 15** finish (92 of 96), with quality unchanged
+  (+0.01 [−0.01, 0.03]); post hoc, registered before its run.
+- **The harness helps a strong model too.** Our six guards add **+0.35** [0.25, 0.46] to Claude Haiku 5.5, at all
+  twelve companies, as well as +0.48 to our fine-tuned 8B: the harness is a contribution of its own. With it, Haiku leads
+  our 8B by more (+0.56; Codex +0.33, Claude Code judging its own family +0.80).
 - **Method over size.** Our Stage 1 system on a 3.35B model scores 1.58 on the same test (+0.12 [0.05, 0.20] to the
   8B), so most of the gain comes from fine-tuning and guards, not from the larger model.
 - **One precise failure left.** All 15 of the fine-tuned 8B's unfinished runs stop at the same check (a simulated
@@ -91,7 +101,7 @@ Team Two-eyed Ravens · Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning) · Nov
   [0.51, 0.64] at all twelve companies.
 
 **A judge's 60-second view (Stage 2)**
-1. Open the [live demo](https://huggingface.co/spaces/twoeyedravens/aemon-8b), pick a company and start an
+1. Open the [live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b), pick a company and start an
    investigation; every tool call shows as it happens, including what the environment refused and why.
 2. Read the paper's abstract and Table 2 ([PDF](docs/stage2/PAPER_STAGE2.pdf)): the test set 3 result with both judges.
 3. Browse test set 3 in the [dataset viewer](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b): the answer key,
@@ -209,7 +219,7 @@ GPUs. Claude (Anthropic) and Codex (OpenAI) served as blind judges.
 
 ## The app
 
-Try it at the [Stage 2 live demo](https://huggingface.co/spaces/twoeyedravens/aemon-8b) (the fine-tuned 8B) or the
+Try it at the [Stage 2 live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) (the fine-tuned 8B) or the
 [Stage 1 one](https://huggingface.co/spaces/HatemSaadallah/aemon), or run it yourself: `./app/run.sh` starts the
 interface at http://127.0.0.1:8000. Pick a company, ask a question, and watch the investigation step by step, then read
 the report, the reasoning map and the sources. By default it runs the Stage 1 two-adapter system with the loop guards

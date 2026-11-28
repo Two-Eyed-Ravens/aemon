@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from aemon.agent.adapter_routing import loaded_adapters, lora_route
+from aemon.agent.backends.claude_code import ClaudeCode
 from aemon.agent.backends.claude_control import MODEL as CLAUDE_MODEL
 from aemon.agent.backends.claude_control import Claude
 from aemon.agent.backends.llama_client import chat
@@ -41,6 +42,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--url', default='http://127.0.0.1:8091')
     parser.add_argument('--prompt', choices=sorted(PROMPTS), default='strong')
+    parser.add_argument('--examples', help='a text file of worked examples appended to the system prompt (few-shot)')
     parser.add_argument('--cases', default='all')
     parser.add_argument('--split', choices=SPLITS, default='development', help='the test splits (heldout, heldout2, heldout3) only for the test sets')
     parser.add_argument('--max-turns', type=int, default=45)
@@ -64,7 +66,9 @@ def main() -> None:
     parser.add_argument('--max-tokens', type=int, default=520)
     parser.add_argument('--context', type=int, default=12288, help='the server context size, recorded with the run')
     parser.add_argument('--output', required=True)
-    parser.add_argument('--backend', choices=('llama', 'claude'), default='llama', help='claude is a positive control and never training data')
+    parser.add_argument(
+        '--backend', choices=('llama', 'claude', 'claudecode'), default='llama', help='claude (API) and claudecode (CLI) are controls and never training data'
+    )
     parser.add_argument('--model-label', default='tiny-aya-global-q4_k_m.gguf a602ea7', help='what llama-server is serving, recorded with the run')
     parser.add_argument('--weights-sha256', help='the hash of the served weights, which decides whether a run can be a teacher')
     parser.add_argument('--manifest', default=str(PROVENANCE), help='the append-only record of where each episode came from')
@@ -94,9 +98,15 @@ def main() -> None:
     # forward from the development screens of 18:15 and 19:55 (DECISIONS 21:55), may run, labelled exploratory (both sets
     # have been run before; the final test's frozen result stands).
     adopted = {'no_repeats', 'quote_menu', 'resample_repeats', 'budget', 'grounded_beliefs', 'evidence_first'}
-    if recovery_features and args.split != 'development' and not (args.split in TEST_CASE_FILES and set(recovery_features) <= adopted):
+    # name_refused is allowed on test set 3 only, as the post hoc arm registered for it (DECISIONS 28 November)
+    allowed = adopted | ({'name_refused'} if args.split == 'heldout3' else set())
+    if recovery_features and args.split != 'development' and not (args.split in TEST_CASE_FILES and set(recovery_features) <= allowed):
         parser.error('recovery features are experimental: development only, except the adopted loop guards on test set 2 and the final test')
-    if args.backend == 'claude':
+    if args.backend == 'claudecode':
+        respond = ClaudeCode(args.claude_model, args.effort)
+        model, runtime = args.claude_model, f'Claude Code CLI (subscription), effort {args.effort}, no seed or temperature'
+        model_id = model_of('claude', model)
+    elif args.backend == 'claude':
         respond = Claude(f'control {args.prompt} {args.claude_model}', args.run_cap_usd, args.effort, model=args.claude_model)
         model, runtime = args.claude_model, f'Anthropic API, effort {args.effort}, no seed or temperature, so runs do not repeat exactly'
         model_id = model_of('claude', model)
@@ -106,6 +116,8 @@ def main() -> None:
         model_id = model_of('llama', model, args.weights_sha256, server_props(args.url), json.loads(args.server_settings) if args.server_settings else None)
     cases = load_cases(args.cases, split=args.split)
     system = with_status(PROMPTS[args.prompt]) if args.status_check else PROMPTS[args.prompt]
+    if args.examples:
+        system = system + '\n\n' + Path(args.examples).read_text()
     revision = (
         os.environ.get('CODE_REVISION') or subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, check=False).stdout.strip()
     )

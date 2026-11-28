@@ -281,6 +281,15 @@ MODELS = (
         'prompt': 'compact',
         'loop_guards': bool(LOOP_GUARDS),
     },
+    # The same model merged and quantized to 4 bits (Q4_K_M, two-eyed-ravens/aemon-8b-GGUF): no adapter to apply.
+    # Served by deploy/space8b_q4.
+    {
+        'id': 'aemon8b_q4',
+        'label': 'aemon-8b at 4 bits: Aya Expanse 8B fine-tuned (adapter A merged, Q4_K_M), loop and evidence guards on',
+        'adapter': None,
+        'prompt': 'compact',
+        'loop_guards': bool(LOOP_GUARDS),
+    },
     {
         'id': 'final',
         'label': 'Fine-tuned Tiny Aya (final adapter; 4-bit base, the reported results used full precision)',

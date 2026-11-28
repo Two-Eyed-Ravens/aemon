@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -58,6 +59,9 @@ SCRUB = {
     '/home/USER': '/home/USER',
     '/home/USER': '/home/USER',
 }
+# Personal email addresses, by pattern so the address itself is never written here: the Claude Code CLI added its
+# user context to one Haiku run's input, and the reply echoed it (DECISIONS 28 November)
+PERSONAL_EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@(gmail\.com|studbocconi\.it)')
 # Notes that an AI assistant did some of the work are reworded to what was done, in the public copy only (Hatem,
 # 21 November); the table lives in a file the public copy leaves out, since it holds the phrases it removes. The judges
 # keep their names: they are the instruments. Each pair must match exactly once.
@@ -134,6 +138,7 @@ def main() -> None:
             new = text
             for old, placeholder in SCRUB.items():
                 new = new.replace(old, placeholder)
+            new = PERSONAL_EMAIL.sub('USER_EMAIL', new)
             for before, after in REWORD.get(f, []):
                 if new.count(before) != 1:
                     raise SystemExit(f'reword not found exactly once in {f}: {before[:60]}')
@@ -148,6 +153,7 @@ def main() -> None:
     (out / 'README.md').write_text((REPO / 'docs/PUBLIC_README.md').read_text())
     text_files = [p for p in out.rglob('*') if p.is_file()]  # every file, so a type missing from TEXT is caught
     unscrubbed = sum(p.read_text(errors='ignore').count(k) for p in text_files for k in SCRUB)
+    unscrubbed += sum(len(PERSONAL_EMAIL.findall(p.read_text(errors='ignore'))) for p in text_files)
     print(json.dumps({'files': len(files) - dropped, 'dropped': dropped, 'redacted_files': changed, 'excerpts': 'as they are', 'identifiers_left': unscrubbed}))
 
 

@@ -76,7 +76,7 @@ def main() -> None:
     a.add_argument('--seed-db', default=str(Path.home() / '.local/share/lexsi/strategy_lab.db'))
     a.add_argument('--per-company', type=int, default=3)
     a.add_argument('--adapters', default=str(Path.home() / '.cache/lexsi/adapters'))
-    a.add_argument('--deploy', default='deploy/space', help='deploy/space (Stage 1, CPU) or deploy/space8b (Stage 2, GPU)')
+    a.add_argument('--deploy', default='deploy/space', help='deploy/space (Stage 1, CPU), deploy/space8b (Stage 2, GPU) or deploy/space8b_q4 (Stage 2 at 4 bits)')
     args = a.parse_args()
     out = Path(args.out)
     if out.exists():
@@ -97,7 +97,10 @@ def main() -> None:
     for name in ('Dockerfile', 'start.sh', 'README.md'):
         shutil.copy2(REPO / args.deploy / name, out / name)
     (out / 'adapters').mkdir()
-    for name, digest in (ADAPTERS_8B if args.deploy.rstrip('/').endswith('space8b') else ADAPTERS).items():
+    deploy = Path(args.deploy).name
+    # space8b_q4 serves the merged 4-bit model, downloaded by its Dockerfile, so it ships no adapter
+    adapters = {} if deploy == 'space8b_q4' else ADAPTERS_8B if deploy == 'space8b' else ADAPTERS
+    for name, digest in adapters.items():
         source = Path(args.adapters) / name
         if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
             raise SystemExit(f'{name} is not the gated adapter')

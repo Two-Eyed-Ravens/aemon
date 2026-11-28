@@ -1,0 +1,18 @@
+{"judge": "claudecode", "packet": "6f6ad649a490ace6", "valid": true}
+{"judge": "claudecode", "packet": "245d983df2afa6e4", "valid": true}
+{"judge": "claudecode", "packet": "68d1c89d03eeb54a", "valid": true}
+{"judge": "claudecode", "packet": "2cbe02b9e23e69cf", "valid": true}
+{"judge": "claudecode", "packet": "70df97c09a18fbfc", "valid": true}
+{"judge": "claudecode", "packet": "596679e95409a7a8", "valid": true}
+{"judge": "claudecode", "packet": "a782d9c89ed56952", "valid": true}
+{"judge": "claudecode", "packet": "5d2f278ffc81e1b7", "valid": false}
+{"judge": "claudecode", "packet": "68fb79fe90c57999", "valid": false}
+{"judge": "claudecode", "packet": "5d1dca7d3cd8e642", "valid": true}
+{"judge": "claudecode", "packet": "d1bc475d7d153877", "valid": false}
+{"judge": "claudecode", "packet": "eff9d6d8fa81e36d", "valid": true}
+{"judge": "claudecode", "packet": "a2a10bde79b8d959", "valid": false}
+{"judge": "claudecode", "packet": "b6fb47e5ba7556d1", "valid": false}
+{"judge": "claudecode", "packet": "004da9216a1302dc", "valid": true}
+{"judge": "claudecode", "packet": "450208d1dd5f2204", "valid": true}
+{"judge": "claudecode", "packet": "2850d6627d04a3f0", "valid": false}
+{"predictions": "/home/USER/lexsi-backup/judge_results/test3_review/claudecode/predictions.jsonl", "diagnostic_only": false}

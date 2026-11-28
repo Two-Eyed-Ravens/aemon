@@ -57,6 +57,9 @@ On test set 3 (12 companies never used in development, 48 cases × 2 attempts, t
 
 ## Running it
 
+Try it first in the [4-bit live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b-q4) (one L4 GPU; it sleeps when idle).
+
+
 ```
 llama-server -m aemon-8b-Q4_K_M.gguf -c 8192 -ngl 99 --jinja
 ```

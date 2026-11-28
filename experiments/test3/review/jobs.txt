@@ -1,0 +1,3 @@
+A_named N 797365 (code 88ea925; 797359 cancelled before its runner started)
+prompted_fewshot H 797405 (code eda0089; 797360 produced no episodes: --examples was a Path the JSON record could not hold)
+haiku_guards local, Claude Code CLI (code 88ea925)

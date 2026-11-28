@@ -50,6 +50,7 @@ arm_args() {
     staged | none) ;;
     guards) ARM_RECOVERY=$GUARDS ;;
     decide) ARM_RECOVERY=$GUARDS,decide_kind ;;
+    name_refused) ARM_RECOVERY=$GUARDS,name_refused ;;
     minus_quote) ARM_RECOVERY=$(without quote_menu evidence_first) ;;
     minus_repeats) ARM_RECOVERY=$(without no_repeats resample_repeats) ;;
     minus_budget) ARM_RECOVERY=$(without budget) ;;
@@ -113,7 +114,7 @@ for arm in ${ARMS:-staged guards}; do
   rm -f $OUT/${NAME}_${arm}.json $OUT/${NAME}_${arm}.episodes.jsonl
   status=0
   PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 CODE_REVISION=$REVISION PYTHONPATH=$L/code_$REVISION/src $PY -W ignore \
-    -m aemon.agent.run_investigations --require-auditkit --url http://127.0.0.1:$PORT --prompt $ARM_PROMPT --cases "$CASES" --split ${SPLIT:-development} --attempts ${ATTEMPTS:-3} \
+    -m aemon.agent.run_investigations --require-auditkit --url http://127.0.0.1:$PORT --prompt $ARM_PROMPT ${EXAMPLES:+--examples $EXAMPLES} --cases "$CASES" --split ${SPLIT:-development} --attempts ${ATTEMPTS:-3} \
     --context ${CONTEXT:-12288} --max-tokens 520 --max-turns 45 ${ARM_RECOVERY:+--recovery $ARM_RECOVERY} ${ARM_ROUTE:+--lora-route $ARM_ROUTE} --model-label "$NAME $PRECISION${ADAPTER:+ + adapter $(basename $(dirname $ADAPTER))}${ARM_ROUTE:+ routed $ARM_ROUTE} (screen, $arm)" \
     --weights-sha256 $WEIGHTS --manifest $OUT/provenance.jsonl --output $OUT/${NAME}_${arm}.json > $OUT/${NAME}_${arm}.log 2>&1 || status=$?
   [ $status = 0 ] || { echo "$NAME $arm: runner exited $status"; tail -5 $OUT/${NAME}_${arm}.log; continue; }

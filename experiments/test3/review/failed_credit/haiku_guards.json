@@ -1,0 +1,1121 @@
+{
+ "inference_only": true,
+ "trained": false,
+ "code_revision": "02118c5",
+ "uncommitted_changes": false,
+ "arguments": {
+  "url": "http://127.0.0.1:8091",
+  "prompt": "compact",
+  "examples": null,
+  "cases": "eberspaecher-base,eberspaecher-new-evidence-irrelevant,guehring-base,guehring-new-evidence-irrelevant,krones-base,krones-new-evidence-irrelevant,lapp-base,lapp-new-evidence-irrelevant,multivac-base,multivac-new-evidence-irrelevant,kardex-base,kardex-new-evidence-irrelevant,nabtesco-base,nabtesco-new-evidence-irrelevant,biesse-base,biesse-new-evidence-irrelevant,brembo-base,brembo-new-evidence-irrelevant,rieter-base,rieter-new-evidence-irrelevant,sika-base,sika-new-evidence-irrelevant,tomra-base,tomra-new-evidence-irrelevant,eberspaecher-new-evidence-favours-installation,eberspaecher-new-evidence-undermines-installation,guehring-new-evidence-favours-durability,guehring-new-evidence-undermines-durability,krones-new-evidence-favours-cleaning,krones-new-evidence-undermines-cleaning,lapp-new-evidence-favours-compatibility,lapp-new-evidence-undermines-compatibility,multivac-new-evidence-favours-running-costs,multivac-new-evidence-undermines-running-costs,rieter-new-evidence-favours-onboarding,rieter-new-evidence-undermines-onboarding,kardex-new-evidence-favours-rental,kardex-new-evidence-undermines-rental,sika-new-evidence-favours-application,sika-new-evidence-undermines-application,tomra-new-evidence-favours-convenience,tomra-new-evidence-undermines-convenience,brembo-new-evidence-favours-trial,brembo-new-evidence-undermines-trial,biesse-new-evidence-favours-software,biesse-new-evidence-undermines-software,nabtesco-new-evidence-favours-safety,nabtesco-new-evidence-undermines-safety",
+  "split": "heldout3",
+  "max_turns": 45,
+  "max_errors": 4,
+  "reread_limit": null,
+  "source_dates": false,
+  "status_check": false,
+  "min_assessed": 1,
+  "stuck_help": false,
+  "recovery": "no_repeats,quote_menu,resample_repeats,budget,grounded_beliefs,evidence_first",
+  "max_tokens": 520,
+  "context": 8192,
+  "output": "experiments/test3/review/haiku_guards.json",
+  "backend": "claude",
+  "model_label": "tiny-aya-global-q4_k_m.gguf a602ea7",
+  "weights_sha256": null,
+  "manifest": "/home/USER/Desktop/lexsi-ai-hackathon/reports/strategy/provenance.jsonl",
+  "temperature": 0,
+  "attempts": 2,
+  "workers": 4,
+  "first_attempt": 0,
+  "server_settings": null,
+  "lora_route": null,
+  "decision_threshold": 0.9,
+  "effort": "medium",
+  "claude_model": "claude-haiku-5-5",
+  "run_cap_usd": 1.0,
+  "require_auditkit": false
+ },
+ "system_prompt": "You are a strategy analyst investigating an opportunity for a manufacturer. Use these tools:\nread_brief {} : read the company, the question and your budgets.\nframe_problem {\"objective\":\"...\",\"constraints\":[\"...\"],\"alternatives\":[\"...\"]} : state the real objective and the options, including ones the question did not suggest. Accepted once.\nsearch_evidence {\"query\":\"...\"} : keyword search of the evidence. Uses one search.\nchallenge_theory {\"theory_id\":\"T1\",\"query\":\"...\"} : search for evidence that could prove a theory wrong. Uses one search.\nread_source {\"id\":\"...\"} : read a result found by search.\nadd_theory {\"claim\":\"...\",\"who_benefits\":\"...\",\"why_behaviour_changes\":\"...\",\"how_value_is_captured\":\"...\",\"assumptions\":[\"...\"],\"predictions\":[\"...\"]} : add one causal theory of value. Returns its id.\nassess_evidence {\"theory_id\":\"T1\",\"evidence_id\":\"...\",\"direction\":\"supports or contradicts or neutral\",\"quote\":\"exact words from the source\",\"evidence_kind\":\"company_assertion or customer_observation or independent_study or regulation or analogy or market_fact\",\"does_not_show\":\"what this evidence cannot establish\"} : say how evidence bears on a theory, honestly. Use neutral if it does neither.\npropose_test {\"name\":\"...\",\"theories\":[\"T1\",\"T2\"],\"method\":\"...\",\"sample\":\"...\",\"measure\":\"...\",\"prediction_by_theory\":{\"T1\":\"...\",\"T2\":\"...\"},\"decision_rule\":\"...\",\"cost_eur\":N,\"weeks\":N} : design an experiment where the theories predict different results.\nrevise_theory {\"theory_id\":\"T1\",\"status\":\"kept or revised or rejected\",\"reason\":\"...\",\"new_claim\":\"the changed claim, or none\",\"evidence_ids\":[\"...\"]} : update a theory after new evidence.\nfinish {\"recommendation\":\"...\",\"target_customer\":\"...\",\"value_proposition\":\"...\",\"favoured_theory\":\"T1\",\"next_action\":\"...\",\"uncertainty\":\"...\",\"would_change_if\":[\"...\"],\"evidence_ids\":[\"...\"]} : end the investigation.\n\nReply with one JSON object: {\"name\": \"<tool>\", \"arguments\": {...}}. A user turn that starts with \"Tool result:\" is the output of your call. End by calling finish.\n\nWork like a scientist, not a consultant.\n1. read_brief, then frame_problem. List at least three alternatives, including no expansion and options the question did not suggest.\n2. Search before you theorise. Find out what the company already sells to individual buyers, and do not assume. Read at least three sources.\n3. add_theory at least twice, and a third time if you have a different cause. A theory is a causal explanation of why people behave as they do, not advice. Do not write \"the company should\". Each theory needs a different cause: who benefits, why they would change behaviour, how the manufacturer captures value. Give assumptions, and predictions someone could measure.\nFor example, from eyewear: \"People treat glasses as a medical necessity. If they came to see them as fashion, they would own several pairs, so a maker that controls design and retail could earn premium prices.\" A rival theory would name a different cause.\n4. assess_evidence for every theory, quoting the source's exact words. Say what kind of evidence it is and what it cannot show. A company's own claim is not proof of demand. Use challenge_theory to look for evidence that could prove your favoured theory wrong. If you find nothing against it, say so. Never force a contradiction.\n5. propose_test: an affordable experiment where the theories predict different results, with a decision rule that has a threshold.\n6. If new evidence arrives, read it and use revise_theory.\n7. finish. Say what you recommend, the next action, what is uncertain, and what would change your mind.\n\nEvery number or fact you present as observed must come from a source you read. Numbers you propose, such as a test's sample, budget, duration, threshold or an estimate, are allowed when you label them as proposed or estimated. Your theories are hypotheses, not facts. Results marked SIMULATED are not real demand, so never cite one in finish.\n\nA controller opens the tools for each stage, and each tool result lists them. Before you finish you will also use:\ndecline_test {\"reason\":\"...\"} : say why more information is not worth its cost here, instead of proposing a test.\nstate_position {\"favoured_theory\":\"T1\",\"recommendation\":\"...\",\"beliefs\":{\"T1\":\"likely\",\"T2\":\"uncertain\"}} : say what you believe now, rating each theory very unlikely, unlikely, uncertain, likely or very likely. finish then also takes \"beliefs\".\nA SIMULATED result is a what-if exercise. Reason as if it were real, and say what it would mean for your theories. A result can change nothing. Still keep it out of the evidence you cite.\n\nEach turn shows the current state of the investigation, including what you already tried. Do not repeat a call listed there.",
+ "tool_schema": {
+  "anyOf": [
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "read_brief"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "frame_problem"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "alternatives",
+       "constraints",
+       "objective"
+      ],
+      "properties": {
+       "objective": {
+        "type": "string",
+        "maxLength": 420
+       },
+       "constraints": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 240
+        },
+        "maxItems": 6
+       },
+       "alternatives": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 240
+        },
+        "maxItems": 6
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "search_evidence"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "query"
+      ],
+      "properties": {
+       "query": {
+        "type": "string",
+        "maxLength": 120
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "challenge_theory"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "query",
+       "theory_id"
+      ],
+      "properties": {
+       "theory_id": {
+        "type": "string",
+        "maxLength": 4
+       },
+       "query": {
+        "type": "string",
+        "maxLength": 120
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "read_source"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "maxLength": 40
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "add_theory"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "assumptions",
+       "claim",
+       "how_value_is_captured",
+       "predictions",
+       "who_benefits",
+       "why_behaviour_changes"
+      ],
+      "properties": {
+       "claim": {
+        "type": "string",
+        "maxLength": 420
+       },
+       "who_benefits": {
+        "type": "string",
+        "maxLength": 240
+       },
+       "why_behaviour_changes": {
+        "type": "string",
+        "maxLength": 240
+       },
+       "how_value_is_captured": {
+        "type": "string",
+        "maxLength": 240
+       },
+       "assumptions": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 240
+        },
+        "maxItems": 6
+       },
+       "predictions": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 240
+        },
+        "maxItems": 6
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "assess_evidence"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "direction",
+       "does_not_show",
+       "evidence_id",
+       "evidence_kind",
+       "quote",
+       "theory_id"
+      ],
+      "properties": {
+       "theory_id": {
+        "type": "string",
+        "maxLength": 4
+       },
+       "evidence_id": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "direction": {
+        "enum": [
+         "supports",
+         "contradicts",
+         "neutral"
+        ]
+       },
+       "quote": {
+        "type": "string",
+        "maxLength": 420
+       },
+       "evidence_kind": {
+        "enum": [
+         "company_assertion",
+         "customer_observation",
+         "independent_study",
+         "regulation",
+         "analogy",
+         "market_fact"
+        ]
+       },
+       "does_not_show": {
+        "type": "string",
+        "maxLength": 240
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "propose_test"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "cost_eur",
+       "decision_rule",
+       "measure",
+       "method",
+       "name",
+       "prediction_by_theory",
+       "sample",
+       "theories",
+       "weeks"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 240
+       },
+       "theories": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 4
+        },
+        "maxItems": 5
+       },
+       "method": {
+        "type": "string",
+        "maxLength": 900
+       },
+       "sample": {
+        "type": "string",
+        "maxLength": 500
+       },
+       "measure": {
+        "type": "string",
+        "maxLength": 500
+       },
+       "prediction_by_theory": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string",
+         "maxLength": 600
+        }
+       },
+       "decision_rule": {
+        "type": "string",
+        "maxLength": 900
+       },
+       "cost_eur": {
+        "type": "number"
+       },
+       "weeks": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "revise_theory"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "evidence_ids",
+       "new_claim",
+       "reason",
+       "status",
+       "theory_id"
+      ],
+      "properties": {
+       "theory_id": {
+        "type": "string",
+        "maxLength": 4
+       },
+       "status": {
+        "enum": [
+         "kept",
+         "revised",
+         "rejected"
+        ]
+       },
+       "reason": {
+        "type": "string",
+        "maxLength": 420
+       },
+       "new_claim": {
+        "type": "string",
+        "maxLength": 420
+       },
+       "evidence_ids": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 40
+        },
+        "minItems": 1,
+        "maxItems": 8
+       }
+      }
+     }
+    }
+   },
+   {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "arguments"
+    ],
+    "properties": {
+     "name": {
+      "const": "finish"
+     },
+     "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "evidence_ids",
+       "favoured_theory",
+       "next_action",
+       "recommendation",
+       "target_customer",
+       "uncertainty",
+       "value_proposition",
+       "would_change_if"
+      ],
+      "properties": {
+       "recommendation": {
+        "type": "string",
+        "maxLength": 420
+       },
+       "target_customer": {
+        "type": "string",
+        "maxLength": 240
+       },
+       "value_proposition": {
+        "type": "string",
+        "maxLength": 240
+       },
+       "favoured_theory": {
+        "type": "string",
+        "maxLength": 4
+       },
+       "next_action": {
+        "type": "string",
+        "maxLength": 240
+       },
+       "uncertainty": {
+        "type": "string",
+        "maxLength": 240
+       },
+       "would_change_if": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 240
+        },
+        "maxItems": 6
+       },
+       "evidence_ids": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 40
+        },
+        "minItems": 1,
+        "maxItems": 8
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "guidance_in_tool_results": true,
+ "finish_needs_every_stage": false,
+ "stage_controller": true,
+ "server_context": 8192,
+ "model": "claude-haiku-5-5",
+ "runtime": "Anthropic API, effort medium, no seed or temperature, so runs do not repeat exactly",
+ "protocol": {
+  "id": "3e5633576057",
+  "parts": {
+   "controller": "b3b5efe0632f",
+   "tools": "276c4360fad4",
+   "checks": "b8a2151117f3",
+   "constants": "57e4a43cb10a",
+   "prompts": "d8ed089d8692",
+   "evidence": "48fed01ccc2b",
+   "cases": "b5b81df51714",
+   "runner": "d31231aee6ac",
+   "chat": "359de58bb966",
+   "system_prompt": "b9ce93ac851e",
+   "generation": "2cfa32a8bbfd"
+  },
+  "generation": {
+   "prompt": "compact",
+   "split": "heldout3",
+   "max_turns": 45,
+   "consecutive_errors": 4,
+   "max_tokens": 520,
+   "context": 8192,
+   "temperature": 0,
+   "retry_temperature": 0.4
+  }
+ },
+ "suite": {
+  "id": "cc8d182b09fb",
+  "cases": [
+   "eberspaecher-base",
+   "eberspaecher-new-evidence-irrelevant",
+   "guehring-base",
+   "guehring-new-evidence-irrelevant",
+   "krones-base",
+   "krones-new-evidence-irrelevant",
+   "lapp-base",
+   "lapp-new-evidence-irrelevant",
+   "multivac-base",
+   "multivac-new-evidence-irrelevant",
+   "kardex-base",
+   "kardex-new-evidence-irrelevant",
+   "nabtesco-base",
+   "nabtesco-new-evidence-irrelevant",
+   "biesse-base",
+   "biesse-new-evidence-irrelevant",
+   "brembo-base",
+   "brembo-new-evidence-irrelevant",
+   "rieter-base",
+   "rieter-new-evidence-irrelevant",
+   "sika-base",
+   "sika-new-evidence-irrelevant",
+   "tomra-base",
+   "tomra-new-evidence-irrelevant",
+   "eberspaecher-new-evidence-favours-installation",
+   "eberspaecher-new-evidence-undermines-installation",
+   "guehring-new-evidence-favours-durability",
+   "guehring-new-evidence-undermines-durability",
+   "krones-new-evidence-favours-cleaning",
+   "krones-new-evidence-undermines-cleaning",
+   "lapp-new-evidence-favours-compatibility",
+   "lapp-new-evidence-undermines-compatibility",
+   "multivac-new-evidence-favours-running-costs",
+   "multivac-new-evidence-undermines-running-costs",
+   "rieter-new-evidence-favours-onboarding",
+   "rieter-new-evidence-undermines-onboarding",
+   "kardex-new-evidence-favours-rental",
+   "kardex-new-evidence-undermines-rental",
+   "sika-new-evidence-favours-application",
+   "sika-new-evidence-undermines-application",
+   "tomra-new-evidence-favours-convenience",
+   "tomra-new-evidence-undermines-convenience",
+   "brembo-new-evidence-favours-trial",
+   "brembo-new-evidence-undermines-trial",
+   "biesse-new-evidence-favours-software",
+   "biesse-new-evidence-undermines-software",
+   "nabtesco-new-evidence-favours-safety",
+   "nabtesco-new-evidence-undermines-safety"
+  ],
+  "attempts": 2,
+  "first_attempt": 0
+ },
+ "model_identity": {
+  "backend": "claude",
+  "name": "claude-haiku-5-5",
+  "weights_sha256": null,
+  "build": null,
+  "template": "12ae32cb1ec0",
+  "file": "",
+  "slots": null,
+  "generation": {},
+  "id": "a01b6a414f5b"
+ },
+ "prompt": "compact",
+ "summary": {
+  "episodes": 0,
+  "finished": 0,
+  "end_to_end_success": 0,
+  "stop_reasons": {},
+  "furthest_stage": {},
+  "checks": {},
+  "rejections": {},
+  "shock_coverage": {
+   "cases": 0,
+   "delivered": 0,
+   "read": 0,
+   "held_affected_theory": 0,
+   "addressed_an_affected_theory": 0,
+   "bore_on_favoured": 0,
+   "cited_in_revision": 0,
+   "favoured_changed": 0
+  },
+  "supporting_evidence_attempted": 0,
+  "rejected_finishes": 0,
+  "harness_actions": 0,
+  "refused_calls": 0,
+  "recovered_after_refusal": 0,
+  "harness_corrections": 0,
+  "resources": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "seconds": 0,
+   "usd": 0
+  },
+  "mean_calls": 0.0
+ },
+ "harness_errors": [
+  {
+   "case": "eberspaecher-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmMpwNEj7yjycqPdbx'}\n"
+  },
+  {
+   "case": "eberspaecher-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmMph3uRkjPNgMyUJo'}\n"
+  },
+  {
+   "case": "eberspaecher-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmMphApSmhRxXBbPA9'}\n"
+  },
+  {
+   "case": "eberspaecher-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmMrgM2VSvKCwjgfaL'}\n"
+  },
+  {
+   "case": "guehring-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmPJzRTXVLz6oGre8A'}\n"
+  },
+  {
+   "case": "guehring-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmPLEBqAagg37fC1ho'}\n"
+  },
+  {
+   "case": "guehring-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmPKjVvXZphBjXYGyq'}\n"
+  },
+  {
+   "case": "krones-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmQM1BDmFb1qRHAye5'}\n"
+  },
+  {
+   "case": "guehring-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmQ2PumrEPYRUTAaEA'}\n"
+  },
+  {
+   "case": "krones-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmRn5RZ5dRvWnNxsnN'}\n"
+  },
+  {
+   "case": "krones-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmvk6tFpsyGVBb5g2i'}\n"
+  },
+  {
+   "case": "krones-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmvkLxL47VQG4p1fmX'}\n"
+  },
+  {
+   "case": "lapp-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmvkbYvpzfiieJkryA'}\n"
+  },
+  {
+   "case": "lapp-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmx1FdtyjkvParkmzs'}\n"
+  },
+  {
+   "case": "lapp-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmwxn7XtcmvkwCZwaV'}\n"
+  },
+  {
+   "case": "multivac-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmx6hxkh7CtwfU7UC6'}\n"
+  },
+  {
+   "case": "lapp-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmxz3QrqGNk71bVTjA'}\n"
+  },
+  {
+   "case": "multivac-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmyCgiDuU83dPFtH1g'}\n"
+  },
+  {
+   "case": "multivac-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmyFuRAo2dkKWM7ik9'}\n"
+  },
+  {
+   "case": "multivac-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmyRakvbtM79ycCcMr'}\n"
+  },
+  {
+   "case": "kardex-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmzAVCReY7M8fbH8QK'}\n"
+  },
+  {
+   "case": "kardex-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmzULhhujJtS5Hg9ZE'}\n"
+  },
+  {
+   "case": "kardex-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmzWp9b3HJjrNZHXFw'}\n"
+  },
+  {
+   "case": "kardex-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSmzgFC451pZdWS94rX'}\n"
+  },
+  {
+   "case": "nabtesco-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn1WM22sMwAah5PeHs'}\n"
+  },
+  {
+   "case": "nabtesco-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn1niUs2AReNoHmPLL'}\n"
+  },
+  {
+   "case": "nabtesco-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn1jEYptRkuzc99Gzp'}\n"
+  },
+  {
+   "case": "nabtesco-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn1xdFbtabrAAowDEh'}\n"
+  },
+  {
+   "case": "biesse-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn2pE1BvDKCs6Jtjoa'}\n"
+  },
+  {
+   "case": "biesse-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn31dq3YCTb47tfKgf'}\n"
+  },
+  {
+   "case": "biesse-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn34cB1nUCjZVxD1Bf'}\n"
+  },
+  {
+   "case": "biesse-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn3BoKwXJ6MZWJQook'}\n"
+  },
+  {
+   "case": "brembo-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn448uMQ9gMw3u9Ca3'}\n"
+  },
+  {
+   "case": "brembo-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn4Th6cAhaCwvmKahn'}\n"
+  },
+  {
+   "case": "brembo-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn4LzufU14rXsC5vhY'}\n"
+  },
+  {
+   "case": "brembo-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn4MkByoQauZ3ro5m7'}\n"
+  },
+  {
+   "case": "rieter-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn5fdFazxxqGQ9t8Km'}\n"
+  },
+  {
+   "case": "rieter-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn5WwxLC73NJwuVk4N'}\n"
+  },
+  {
+   "case": "rieter-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn5g8JtkU5UY2SBdkW'}\n"
+  },
+  {
+   "case": "rieter-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn5SVHN1ac3eQHcjTa'}\n"
+  },
+  {
+   "case": "sika-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn7Mq1y9vu35hEaNZg'}\n"
+  },
+  {
+   "case": "sika-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn7RY5UaLEJMAptGeD'}\n"
+  },
+  {
+   "case": "sika-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn7ZV4t8e8ieuD43d8'}\n"
+  },
+  {
+   "case": "sika-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn7V2FMycnnpGs49K9'}\n"
+  },
+  {
+   "case": "tomra-base",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn8YmHDgGRutd6GPH5'}\n"
+  },
+  {
+   "case": "tomra-base",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn8ZW52zZmYJsqgbMk'}\n"
+  },
+  {
+   "case": "tomra-new-evidence-irrelevant",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn8kuzQ9f5veeEE1U5'}\n"
+  },
+  {
+   "case": "tomra-new-evidence-irrelevant",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn8dDqsWGnf6ZqMJen'}\n"
+  },
+  {
+   "case": "eberspaecher-new-evidence-undermines-installation",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnA8kbRLrgStdtzxQJ'}\n"
+  },
+  {
+   "case": "eberspaecher-new-evidence-favours-installation",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSn9xr7YkGUnF7XwJjG'}\n"
+  },
+  {
+   "case": "eberspaecher-new-evidence-undermines-installation",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnA44AWNhVfgHNw922'}\n"
+  },
+  {
+   "case": "eberspaecher-new-evidence-favours-installation",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnA2JeK9Qt9aP6PqFj'}\n"
+  },
+  {
+   "case": "guehring-new-evidence-favours-durability",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnBHU2e1fnTGGVZac1'}\n"
+  },
+  {
+   "case": "guehring-new-evidence-undermines-durability",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnBRQ2bDJJiDYdXaAu'}\n"
+  },
+  {
+   "case": "guehring-new-evidence-favours-durability",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnBNfzJW7fuZifUzoE'}\n"
+  },
+  {
+   "case": "guehring-new-evidence-undermines-durability",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnBd4NnqWU3Mt2px91'}\n"
+  },
+  {
+   "case": "krones-new-evidence-undermines-cleaning",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnCnkZixo9auvGRopx'}\n"
+  },
+  {
+   "case": "krones-new-evidence-favours-cleaning",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnCj33Ze3X1B7qu6UM'}\n"
+  },
+  {
+   "case": "krones-new-evidence-favours-cleaning",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnCmG6E45KzuyPF1Gc'}\n"
+  },
+  {
+   "case": "krones-new-evidence-undermines-cleaning",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnCtTBrX6weTpfA4a6'}\n"
+  },
+  {
+   "case": "lapp-new-evidence-favours-compatibility",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnDqW5rr9ygPGzbuPk'}\n"
+  },
+  {
+   "case": "lapp-new-evidence-favours-compatibility",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnE2fWjvwF5QzTTtzZ'}\n"
+  },
+  {
+   "case": "lapp-new-evidence-undermines-compatibility",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnE5eJDckjfwDLCugN'}\n"
+  },
+  {
+   "case": "lapp-new-evidence-undermines-compatibility",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnEBMFhTXKUL49uTtP'}\n"
+  },
+  {
+   "case": "multivac-new-evidence-favours-running-costs",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnFKZBksfzGHYosday'}\n"
+  },
+  {
+   "case": "multivac-new-evidence-favours-running-costs",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnFNHRG1WTupssy63V'}\n"
+  },
+  {
+   "case": "multivac-new-evidence-undermines-running-costs",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnFagNRvJL9JyHtiJK'}\n"
+  },
+  {
+   "case": "multivac-new-evidence-undermines-running-costs",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnFeQZJT3WfeKpPJtc'}\n"
+  },
+  {
+   "case": "rieter-new-evidence-favours-onboarding",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnGqb3Q4MgGBy7upVQ'}\n"
+  },
+  {
+   "case": "rieter-new-evidence-favours-onboarding",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnGpqZ72aywt2M6QrW'}\n"
+  },
+  {
+   "case": "rieter-new-evidence-undermines-onboarding",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnH3yzcJpz1WisZpo8'}\n"
+  },
+  {
+   "case": "rieter-new-evidence-undermines-onboarding",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnH2VkYrSa4qzqgRZ7'}\n"
+  },
+  {
+   "case": "kardex-new-evidence-undermines-rental",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnJCgokdvXfgXYxyjU'}\n"
+  },
+  {
+   "case": "kardex-new-evidence-favours-rental",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnJ8xr774fjUr1kYGh'}\n"
+  },
+  {
+   "case": "kardex-new-evidence-undermines-rental",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnJHtgxaenbiuhN9AN'}\n"
+  },
+  {
+   "case": "kardex-new-evidence-favours-rental",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnJ7UjbdnvoDzrxaa7'}\n"
+  },
+  {
+   "case": "sika-new-evidence-favours-application",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnKR7iwZne75QQycEY'}\n"
+  },
+  {
+   "case": "sika-new-evidence-favours-application",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnKS77m8jZzdxR63Kk'}\n"
+  },
+  {
+   "case": "sika-new-evidence-undermines-application",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnKqANsDdkrDd5WDhM'}\n"
+  },
+  {
+   "case": "sika-new-evidence-undermines-application",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnKuPT4ThF81isRuqT'}\n"
+  },
+  {
+   "case": "tomra-new-evidence-favours-convenience",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnLkjVGGnhyvNRM8NW'}\n"
+  },
+  {
+   "case": "tomra-new-evidence-favours-convenience",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnLnxzDz3kAgJx9d6Y'}\n"
+  },
+  {
+   "case": "tomra-new-evidence-undermines-convenience",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnM3M7Rek7KZqShcz8'}\n"
+  },
+  {
+   "case": "tomra-new-evidence-undermines-convenience",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnMAHFKSuJGgLYsX18'}\n"
+  },
+  {
+   "case": "brembo-new-evidence-favours-trial",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnMz9XNpae38RZCeUA'}\n"
+  },
+  {
+   "case": "brembo-new-evidence-favours-trial",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnN2PJD5nc2BRX1rdD'}\n"
+  },
+  {
+   "case": "brembo-new-evidence-undermines-trial",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnNJkYoi8Fb9vLPXxx'}\n"
+  },
+  {
+   "case": "brembo-new-evidence-undermines-trial",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnNbrtTFQRpUfnnCWq'}\n"
+  },
+  {
+   "case": "biesse-new-evidence-undermines-software",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnPiaUbCrEYuJQEMpW'}\n"
+  },
+  {
+   "case": "biesse-new-evidence-favours-software",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnPYfEvsijANr2hovr'}\n"
+  },
+  {
+   "case": "biesse-new-evidence-favours-software",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnPc7z9FnPFGU2BGDx'}\n"
+  },
+  {
+   "case": "biesse-new-evidence-undermines-software",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnPfbp3rskc8sUbUCM'}\n"
+  },
+  {
+   "case": "nabtesco-new-evidence-undermines-safety",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnQzDm8CTo86WMFF1M'}\n"
+  },
+  {
+   "case": "nabtesco-new-evidence-undermines-safety",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnQvWhQxQxrjiWuUcW'}\n"
+  },
+  {
+   "case": "nabtesco-new-evidence-favours-safety",
+   "attempt": 0,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnQr3ZPM5SWgUaCSbb'}\n"
+  },
+  {
+   "case": "nabtesco-new-evidence-favours-safety",
+   "attempt": 1,
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 158, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChVSnQsXXxyXAF4HjX5Ta'}\n"
+  }
+ ],
+ "records": [],
+ "auditkit": {
+  "skipped": "No module named 'agenttune'"
+ }
+}

@@ -3756,3 +3756,40 @@ checked), the Stage 1 cards. The live demo stays at `spaces/twoeyedravens/aemon-
 Paper checked against the email: main body 6 pages; Limitations and Ethics sections added after the conclusion;
 Aya Expanse and Tiny Aya now cited beside AgentTune and AuditKIT. Public GitHub snapshot 05c7636 (no personal data,
 tokens or cluster identifiers found by scan); every README link returns 200.
+
+**Three more test set 3 arms from an outside review (28 November; registered before any run; Hatem chose them).** Each:
+48 cases x 2 attempts, packets rebuilt with existing judgments reused by packet id, new packets judged blind by both
+judges (a failed answer re-judged once), `scripts/test3/analyze.py` unchanged, intervals over the 12 companies. None
+changes an earlier reading; all are additions after the result, and the first is post hoc by design.
+1. **A_named** (post hoc): A exactly as evaluated (same adapter, base, compact prompt, six guards, 8,192 context,
+   `jobs/screen_bases.sbatch` on the second account) plus `name_refused`: a finish refused for citing a simulated
+   result names the ids to remove. All 15 of A's unfinished runs stopped at that refusal. Read: finished runs against
+   A's 81, and A_named minus A.
+2. **haiku_guards**: Claude Haiku 5.5 on our harness (compact prompt and the six guards, as A), instead of Stage 1's
+   staged prompt without guards. Read: haiku_guards minus haiku (do the guards add to a strong model?) and
+   haiku_guards minus A.
+3. **prompted_fewshot**: the prompted 8B exactly as the prompted arm, plus two Command A+ investigations of training
+   companies (3m-base, cotral-base; `scripts/test3/fewshot_examples.py`, `data/fewshot/teacher_examples.txt`, 1,952
+   tokens) appended to the system prompt. Read: prompted_fewshot minus prompted, and A minus prompted_fewshot.
+Changes before any of these arms produced a run (28 November, afternoon): A_named job 797359 was cancelled while still
+downloading, because the runner allows only the adopted guards outside development; `name_refused` is now allowed on
+test set 3 only, as this registered arm, and A_named is resubmitted. The Anthropic API account has no credit (all 96
+first Haiku requests refused before any answer, nothing billed; kept in `experiments/test3/review/failed_credit/`), so
+haiku_guards runs Claude Haiku 5.5 through the Claude Code CLI on the subscription (`--backend claudecode`,
+`aemon.agent.backends.claude_code`): with the compact prompt each turn is the system prompt plus one state message, so a
+CLI call sends what the API would, with the judge's isolation flags. Differences from the API arm: the CLI adds about
+600 tokens of its own base instructions, and exposes no temperature.
+
+**THE THREE REVIEW ARMS, READ AS REGISTERED (28 November 20:43; `experiments/test3/review/report.json`).** 177 new
+packets; Codex judged all (55 first attempts timed out on OpenAI's side with no output and were judged again, all
+valid); Claude Code left 6 invalid after the single re-judge (and 2 more absent), so those pairs drop from its
+reading. Mean of judges, intervals over 12 companies:
+1. A_named minus A: +0.01 [-0.01, +0.03]; finished 92 of 96 against A's 81 (93.0% of calls accepted against 92.4%).
+   Naming the refused ids recovers 11 of the 15 stuck runs at no quality cost. Post hoc, as registered.
+2. haiku_guards minus haiku: +0.35 [0.25, 0.46], higher at all 12 (Codex +0.21, Claude Code +0.48); haiku_guards 2.26
+   against haiku 1.92; finished 65 of 96 (haiku 70 of 91). haiku_guards minus A: +0.56 [0.48, 0.64] (Codex +0.33,
+   Claude Code +0.80: the Claude judge rates its own family higher, as before). The guards add to a strong closed model
+   too (+0.35, against +0.48 for A and +0.14 for the prompted 8B).
+3. prompted_fewshot minus prompted: -0.03 [-0.12, +0.07]; finished 3 of 95 (one harness error). A minus
+   prompted_fewshot: +0.73 [0.65, 0.81], higher at all 12. Two teacher examples in the prompt do not replace
+   fine-tuning.

@@ -1,0 +1,11 @@
+nabtesco-new-evidence-irrelevant 0
+tomra-new-evidence-undermines-convenience 0
+brembo-new-evidence-undermines-trial 0
+biesse-new-evidence-favours-software 0
+biesse-new-evidence-favours-software 1
+biesse-new-evidence-undermines-software 0
+biesse-new-evidence-undermines-software 1
+nabtesco-new-evidence-favours-safety 0
+nabtesco-new-evidence-favours-safety 1
+nabtesco-new-evidence-undermines-safety 0
+nabtesco-new-evidence-undermines-safety 1
