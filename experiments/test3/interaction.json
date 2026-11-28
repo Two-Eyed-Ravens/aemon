@@ -1,0 +1,38 @@
+{
+ "mean_of_judges": {
+  "quadruples": 96,
+  "companies": 12,
+  "mean_of_company_means": 0.3443287037037037,
+  "company_t_interval": [
+   0.18920794964274357,
+   0.4994494577646639
+  ],
+  "companies_above_zero": 11
+ },
+ "codexsol170": {
+  "quadruples": 96,
+  "companies": 12,
+  "mean_of_company_means": 0.3550347222222222,
+  "company_t_interval": [
+   0.16848914632978898,
+   0.5415802981146555
+  ],
+  "companies_above_zero": 10
+ },
+ "claudecode": {
+  "quadruples": 96,
+  "companies": 12,
+  "mean_of_company_means": 0.3336226851851852,
+  "company_t_interval": [
+   0.19788500924952807,
+   0.4693603611208423
+  ],
+  "companies_above_zero": 11
+ },
+ "finished_of_96": {
+  "A": 81,
+  "A_noguards": 34,
+  "prompted": 2,
+  "P_compact_none": 1
+ }
+}

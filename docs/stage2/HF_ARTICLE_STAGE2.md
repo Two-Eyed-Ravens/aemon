@@ -37,7 +37,7 @@ In Stage 1 we distilled that procedure into Tiny Aya Global (3.35B). In Stage 2 
 
 The answer to the first is yes, clearly. On development, fine-tuning lifts the 8B from finishing 9% of investigations to 87% and raises judged quality by +0.72, +0.88 and +0.77 at three training seeds, with general ability unchanged. On a fresh test set of twelve companies, run once, the fine-tuned 8B beats the same model prompted with an identical scaffold by +0.70 [0.61, 0.79] at every company.
 
-The answer to the second is that the trained weights and the guards need each other, on held-out companies too: on test set 3 the guards add **+0.48 [0.31, 0.65]** to the fine-tuned 8B, at all twelve companies under both judges (finished runs 34 to 81), but only +0.14 to the prompted model. Fine-tuning lifts the share of tool calls the environment accepts from 80% to 92%, and every remaining unfinished run fails at one precise check, which makes the next round of training a targeted one. Along the way, two data additions that looked like gains at one training seed vanished over three, so we replicate before we believe.
+The answer to the second is that the trained weights and the guards need each other, on held-out companies too: on test set 3 the guards add **+0.48 [0.31, 0.65]** to the fine-tuned 8B, at all twelve companies under both judges (finished runs 34 to 81), but only +0.14 to the prompted model: an interaction of **+0.34 [0.19, 0.50]**, at 11 of 12 companies (part of it a floor effect, since the prompted model finishes 1 or 2 runs either way). Fine-tuning lifts the share of tool calls the environment accepts from 80% to 92%, and every remaining unfinished run failed at one precise check; naming the offending source in that refusal lets 11 of the 15 finish, without retraining. Along the way, two data additions that looked like gains at one training seed vanished over three, so we replicate before we believe.
 
 aemon-8b is fully open: the weights, every run and judgment, and the code. Against a closed model, Claude Haiku 5.5, it trails on judged quality (by +0.20 [0.05, 0.35] as registered; +0.42 post hoc without 11 Haiku runs that ended on API refusals), and its case is control: it runs where the case data cannot leave, and every call is checked and replayable.
 
@@ -79,7 +79,7 @@ Excerpts are quotations of public sources for research; the cases support evalua
 
 ## 5. Model artifacts
 
-[two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b): `aemon-8b-adapter.gguf`, the adapter exactly as served in every evaluation, and `peft/`, the PEFT adapter it was converted from. The [live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) serves it on one GPU with the full interface. Part of the [aemon collection](https://huggingface.co/collections/two-eyed-ravens/aemon-models-6b0ad51a03322d756e80547e).
+[two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b): `aemon-8b-adapter.gguf`, the adapter exactly as served in every evaluation, and `peft/`, the PEFT adapter it was converted from. The [live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) serves it on one GPU with the full interface. [two-eyed-ravens/aemon-8b-GGUF](https://huggingface.co/two-eyed-ravens/aemon-8b-GGUF) is the same model merged and quantized to 4 bits, one 5.1 GB file, with its own [4-bit live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b-q4) on a smaller GPU. Part of the [aemon collection](https://huggingface.co/collections/two-eyed-ravens/aemon-models-6b0ad51a03322d756e80547e).
 
 ## 6. Data artifacts
 
@@ -116,7 +116,7 @@ Every rule (which configuration to test, how to read it, what counts as a gain) 
 | **Fine-tuned 8B** | 1.23 (34) | **1.71 (81)** | **+0.48 [0.31, 0.65]** |
 | Fine-tuning adds | +0.36 [0.16, 0.55] | **+0.70 [0.61, 0.79]** | |
 
-Each part makes the other worth more: the guards add three times as much to the fine-tuned model as to the prompted one, and fine-tuning adds twice as much with the guards as without. The guards' +0.48 holds at all twelve companies, under both judges.
+Each part makes the other worth more: the guards add three times as much to the fine-tuned model as to the prompted one, and fine-tuning adds twice as much with the guards as without. The guards' +0.48 holds at all twelve companies, under both judges, and the interaction, how much more the guards add to the fine-tuned model, is +0.34 [0.19, 0.50] (Codex +0.36, Claude Code +0.33). Part of it is a floor effect: the prompted model finishes 1 or 2 of 96 runs with or without guards, so the guards have little to act on.
 
 **On development** (seed 7, one judge):
 
@@ -153,6 +153,8 @@ Seed 7, the reference seed of every design step, made two data additions look li
 
 ### What else was tested
 
+- **At 4 bits**: merged and quantized to one 5.1 GB file, the agent runs twice as many investigations per GPU hour (65.8 against 32.3) at $0.019 each, and on test set 3 keeps 93% of its full-precision score (1.59 against 1.71; −0.12 [−0.19, −0.06]) while leading the prompted 8B by +0.58 [0.51, 0.64].
+- **Three more arms after an outside review** (test set 3, each registered before its run): naming the offending source in the refusal recovers 11 of the 15 unfinished runs (92 of 96 finished, quality +0.01 [−0.01, 0.03]); giving the prompted 8B the call sequences of two teacher investigations does not help it (−0.03 [−0.12, 0.07]; the fine-tuned agent leads it by +0.73 [0.65, 0.81]); and our harness as a package (compact prompt and guards, through the Claude Code CLI) lifts Claude Haiku 5.5 by +0.35 [0.25, 0.46], +0.20 on the stages both runs reach, so with it Haiku leads our 8B by more.
 - **General ability**: 67.9% against the base's 67.3% on 800 MMLU and ARC-Challenge items: fine-tuning for the investigation left it intact.
 - **A decision model** for one typed choice (the kind of evidence a quote is) improves its labels but not judged quality (+0.01 pooled over three seeds), so it is left out.
 - **A step reward for RL**, built before any RL and checked by the tools, failed its registered agreement test with the judge (Spearman 0.26 against a 0.30 bar), so nothing was trained on it.
@@ -160,7 +162,7 @@ Seed 7, the reference seed of every design step, made two data additions look li
 
 ### Limits
 
-The judges are LLMs on a fixed rubric, and two small blind hand checks agreed with them on the direction of differences, not on the ranking of runs (rank correlations 0.17 and −0.20). The test ran one trained adapter, fixed in advance, so its interval covers companies and attempts; training-seed variation comes from development. Every case is a strategy question about a business-to-business manufacturer.
+The judges are LLMs on a fixed rubric, and two small blind hand checks agreed with them on the direction of differences, not on the ranking of runs (rank correlations 0.17 and −0.20). The test ran one trained adapter, fixed in advance, so its interval covers companies and attempts; training-seed variation comes from development. Every held-out case asks one question type (whether to develop a differentiated consumer proposition) of a business-to-business manufacturer, so the result shows one investigation learned well across new companies, not transfer to other strategy questions.
 
 ## 8. With more credits
 
@@ -168,6 +170,7 @@ We used Hugging Face credits to host the 8B agent as a live GPU demo. With more 
 
 - **Run iterative teacher corrections of the student's own failure states**, judged at three seeds from the start, since one round gained only at seed 7.
 - **Train with reinforcement learning** once a step reward passes its registered agreement test with the judges; our first one did not.
+- **Test a second question type** (entering a new market, a pricing change, make or buy) on the trained adapter, to see whether the procedure transfers.
 - **Run the test at equal cost against closed models**, and add a third judge outside both model families of the arms compared.
 
 ## 9. Team

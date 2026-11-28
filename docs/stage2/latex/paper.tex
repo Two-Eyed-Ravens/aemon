@@ -32,7 +32,7 @@ prompted on the same scaffold by \textbf{+0.70 [0.61, 0.79]} on a 0 to 3 rubric 
 twelve companies, finishing 81 of 96 investigations against 2; against the same model's best prompt it still leads
 by +0.54 [0.46, 0.62], again at all twelve. The trained
 weights and the harness need each other: on the same companies the decoding guards add +0.48 [0.31, 0.65] to the
-fine-tuned model, at all twelve, but only +0.14 to the prompted one. On development the gain replicates at three training seeds (+0.72, +0.88, +0.77) with
+fine-tuned model, at all twelve, but only +0.14 to the prompted one: an interaction of +0.34 [0.19, 0.50]. On development the gain replicates at three training seeds (+0.72, +0.88, +0.77) with
 general ability unchanged, while data changes matter less than expected or backfire: rule-built recovery rows and
 teacher corrections of the student's own failures each gained at one seed and vanished over three, and rebalancing
 the data toward rare skills makes the agent loop. Single-seed gains in agent fine-tuning should not be trusted.
@@ -306,7 +306,8 @@ and by +0.55 [+0.44, +0.66] on shared stages only. Against the Stage~1 system th
 clear of zero, at ten of twelve companies. Two arms added afterwards, each registered before its run, complete
 a 2$\times$2 on the compact scaffold (Table~\ref{tab:grid}): the guards add +0.14 [+0.02, +0.25] to the prompted 8B
 but +0.48 [+0.31, +0.65] to A (all twelve companies; finished 34 to 81), and fine-tuning adds +0.36 [+0.16, +0.55]
-without guards but +0.70 with them. Each part makes the other worth more. Against the prompted 8B under its best prompt
+without guards but +0.70 with them. The interaction, +0.34 [+0.19, +0.50] at 11 of 12 companies, is clear of zero;
+part of it is a floor effect, since the prompted 8B finishes 1 or 2 runs either way. Against the prompted 8B under its best prompt
 (staged, with guards; 1.17, 48 of 96 finished), A leads by +0.54 [+0.46, +0.62] at all twelve companies (Codex
 +0.64, Claude Code +0.44), and against the 8B given the call sequences of two teacher investigations as examples by +0.73 [+0.65, +0.81]
 (Appendix~\ref{app:review}).
