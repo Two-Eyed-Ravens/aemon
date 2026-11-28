@@ -189,7 +189,8 @@ PYTHONPATH=src uv run python scripts/test3/analyze.py --key $E/q4/test3_A_q4_key
 # A minus prompted +0.70 [0.61, 0.79]; A_q4 minus A -0.12 [-0.19, -0.06]
 ```
 
-`scripts/paper/check_numbers.py` recomputes every development comparison printed in the paper. Training and evaluation:
+Raw run records over 2 MB live in the Hugging Face dataset, whose `experiments/` folder mirrors this one file for
+file ([experiments/MOVED.md](experiments/MOVED.md) lists them); keys, predictions and reports stay here. `scripts/paper/check_numbers.py` recomputes every development comparison printed in the paper. Training and evaluation:
 `jobs/train_base.sbatch` and `jobs/screen_bases.sbatch` (paper, appendix "Reproducing"). The other `jobs/*.sbatch` and the
 shell drivers under `experiments/` are kept as the exact records of what ran on our Slurm cluster (its account, host
 and home folder appear as `CLUSTER_ACCOUNT`, `CLUSTER_HOST` and `$HOME/lexsi`); they are not needed to reproduce any

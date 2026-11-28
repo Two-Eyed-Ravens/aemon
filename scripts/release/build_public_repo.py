@@ -70,6 +70,30 @@ REWORD = PUBLIC_EDITS['reword']
 CUT_SECTIONS = PUBLIC_EDITS['cut_sections']
 
 
+# Raw run records over this size live only in the Hugging Face dataset (its experiments/ folder holds every file); the
+# repository keeps what the numbers are computed from: answer keys, judges' predictions, reports and small files
+SLIM_BYTES = 2_000_000
+SLIM_KEEP = ('_key', 'predictions', 'report', 'packets')
+DATASET_TREE = 'https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/'
+
+
+def slim_experiments(out: Path) -> None:
+    moved = []
+    for path in sorted((out / 'experiments').rglob('*')):
+        keep = any(word in path.name for word in SLIM_KEEP)
+        if path.is_file() and path.stat().st_size > SLIM_BYTES and not keep:
+            moved.append(path.relative_to(out).as_posix())
+            path.unlink()
+    lines = [f'- [{name}]({DATASET_TREE}{name})' for name in moved]
+    (out / 'experiments' / 'MOVED.md').write_text(
+        '# Large run records, in the Hugging Face dataset\n\n'
+        f'These {len(moved)} raw run records (over 2 MB each) are kept in the dataset '
+        '[two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b), whose `experiments/` folder '
+        'mirrors this one file for file. Answer keys, judges\' predictions and reports stay here, so every number can be '
+        'recomputed from a clone.\n\n' + '\n'.join(lines) + '\n'
+    )
+
+
 def cut_section(text: str, heading: str, path: str) -> str:
     """Remove the section under `heading` up to the next heading of the same or a higher level."""
     lines = text.split('\n')
@@ -150,6 +174,7 @@ def main() -> None:
             shutil.copymode(src, dst)  # keep scripts executable after the rewrite
         else:
             shutil.copy2(src, dst)
+    slim_experiments(out)
     # The public README is its own document: results and how to run them, without the internal working notes
     (out / 'README.md').write_text((REPO / 'docs/PUBLIC_README.md').read_text())
     text_files = [p for p in out.rglob('*') if p.is_file()]  # every file, so a type missing from TEXT is caught
