@@ -177,6 +177,12 @@ LIVE_MODEL=aemon8b ./app/run.sh
 On a smaller GPU, the 4-bit file needs about 6.5 GB at 8,192 tokens of context, with no separate base or adapter:
 [two-eyed-ravens/aemon-8b-GGUF](https://huggingface.co/two-eyed-ravens/aemon-8b-GGUF) has the commands.
 
+**This repository is a generated snapshot.** It is built from the private working repository by
+`scripts/release/build_public_repo.py` (no papers, internal identifiers replaced, large run records moved to the
+dataset). Its history was rewritten on 29 November 2026 to drop those records, keeping every commit; a clone made before
+then must be cloned again ([old to new hashes](docs/history/commit_map_public_2026-11-29.tsv)). The freeze commits named
+in `docs/DECISIONS.md` are in the working repository; their digests are recorded here.
+
 **Reproduce the numbers.** Everything below runs from a fresh clone with relative paths; models and data load from
 Hugging Face. The held-out result and the 4-bit arm, from the committed key and both judges' predictions:
 

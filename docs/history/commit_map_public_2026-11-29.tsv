@@ -1,0 +1,87 @@
+old	new	subject
+5e53803eb051cac3524e9a08cb455668c7aac515	5e53803eb051cac3524e9a08cb455668c7aac515	Two-eyed Ravens, Lexsi Track 3: a strategy-investigation agent distilled into Tiny Aya Global with AgentTune, evaluated with AuditKIT and two blind judges
+79d70eea3920c948f11a23b50973d378087e34ca	79d70eea3920c948f11a23b50973d378087e34ca	Cost comparison against closed models, submission abstract
+87ab854940681dbd703ff647bf4fd3a8d9cbba7a	87ab854940681dbd703ff647bf4fd3a8d9cbba7a	README: results, how it works, how to run and reproduce
+27ab5c118c2f837bd4c3bbdb5c7323b2d0d830ef	27ab5c118c2f837bd4c3bbdb5c7323b2d0d830ef	README: the problem, how the agent works, diagrams, charts and screenshots
+cf0b8fb87ab8cf633ab9b158dea117f29232e460	cf0b8fb87ab8cf633ab9b158dea117f29232e460	Strategy Lab test updated for the final-test results view
+314558394bfd4e1e579898d141d0a6fddbbb7686	314558394bfd4e1e579898d141d0a6fddbbb7686	Strategy Lab test fix
+3c6df4616d9be30d723de118541eace45c3afa8e	3c6df4616d9be30d723de118541eace45c3afa8e	Strategy Lab redesign: answer-first results with charts, follow-up questions, memory, mind map, PDF reports; article and README updated
+4f04113e6fff236dd1ad93b19d53a2f19ea87276	4f04113e6fff236dd1ad93b19d53a2f19ea87276	The agent is named Aemon: Weigh what is known. Test what is not.
+68e5222de0c48f3b9df063fa23ee0ba41b87c85a	68e5222de0c48f3b9df063fa23ee0ba41b87c85a	Code link: github.com/HatemSaadallah/aemon
+aea19eeab37570991ead3ae4b4ae8b104af55dcd	aea19eeab37570991ead3ae4b4ae8b104af55dcd	README: aemon in lowercase, as the brand
+2f62ca6781e8bc679b9bc251dd19b2a7b37ead9c	cb43dc49471830d1759a8136121768a1aeae5074	Aemon redesign: one workspace (sidebar, Home, Investigate, Investigations library with comparison, Reasoning map as a view of one investigation, executive-first report, interactive Methodology, About, Who we are); the old plain pages and logo removed; snapshot of aemon-dev main 7f68e44
+0e4602f05fd50bc89b2650b9a25cbf7bb69b9243	112d758bf63f0e70c9ca5b112a68859ddea5980e	aemon: two-adapter system with a company status check, version 3 results, adapter switching, second judge model, hosted demo build, MLflow and package updates (snapshot of 42233b6)
+0d86c082532d8dd2714970b564d1d7e21d0691f7	90e5e1055ba793b3ef802b601a27b67d2223d46c	Dossier published as it is: full excerpts, the same text the evaluated runs read (snapshot of 8b3d319)
+0fad71896115db0a9688eb083a09f985c4d6db31	5598df4a4ed85ced864d6817e0afbd5837be6541	README: the submission write-up (snapshot of 1ba8c88)
+00f27c477fd66205fb6d842ace5848ca3e717e59	f12b0ecbb63a026b00e0cada486d7c125ee7aa39	Final-test result for the later systems, one judge so far (snapshot of 786e1cc)
+5eb815280825d910888c0d95be42d13236430d47	e619ee8b29610529ae6dbbb65d673d697dbac4ac	README: live demo, headline numbers, screenshots (snapshot of 039bd5e)
+9f5eaa10c5e8a26b5dbc6ffbee98eaab90248647	b06f37ce750c36556ed1494f7c1c8cdf91c969c3	Hardware named by GPU model; model card updated (snapshot of 0f21747)
+d84503fb0d547d7aff399a59ad6d0bfd880ae97a	72ce01dc187b31667b4d6afab3bec04b0f637e62	Dataset description matches the republished dataset (snapshot of e5786e9)
+f918236aebaf42281a4c818e873e438e74ad0581	5ed9ce648f10cb96a24e31c78721057fba4d0e29	README: failure diagnosis dated, with follow-ups (snapshot of 823ae75)
+413e849fef810ba20c7703bb7d16c29c2c091916	2608b899acd490000c127a7125329c044946057b	README: dated diagnosis, dig then reason as the best later system (snapshot of ce40f09)
+18206afb9cbee109a3b2e0bbfcb560d8e824a601	df58355810d57c15b692f8366052d1a1426fc641	Write-up and code corrected after an outside review; version 3 adapter published (snapshot of a9975fb)
+807f6d8c0d96c8e43d6aed2e4e13c690895ec0ef	6bd4e7b5b133e5770ed4d61948b61ebbfe2cea06	Final test judged by both judges (dig then reason level with version 1), episode gallery of both frozen tests, paired counts, number audit fixes, all answer keys published (snapshot of 725e8da)
+e4d5c797f35932303366bab8ff904696a33c16ec	9a524c91e356b27207be085d49d4ac60d6ef8091	Loop guards on test set 2 judged by both judges: 63 of 72 runs finished against 43, +0.16 [0.05, 0.27]; paper paragraph, reports and keys (snapshot of 6106d44)
+76a2e73ddcb59340f05653fe1be02b2f16932aca	92f4755d4e47d47e0a777e7527b41f816d76c36d	Loop guards, test set 2: corrected rerun after the quote-picker fix (69 of 72 finished, +0.21 [0.09, 0.33], both judges)
+8b586ef9174486307b38ab4c3391e4694b4e91fc	c9da6492b7cb8322a1e40387e2f427ebe1d2f5bd	Loop guards on the final test (exploratory): 27 to 45 of 48 finished, +0.12 [0.00, 0.25] (both judges)
+38016eda61953e51fc6140657787d7cc25e1fdd5	b375dbda7f2b9e07316491b241a9e4e3bb8234ec	Remaining records: loop-guard judging logs and the stopped version 4 step
+dbd69d68fc3da3a435e933715912b46d27951260	c3cfa6cd9d83bec19a00c9bae3c672aae86ba926	Evidence first: development, test set 2 and the final test, now part of the app default; Nour's HPC calibration; paper and model card audit fixes; lowercase brand in the interface and replay pages; README layout and replay section
+03b9f0ad5bcbda3a233f8659f5d8c7ada84af466	62fc89d0e4accd728c5df448eed88538e8865efa	Response to an outside review: company-clustered intervals and a reached-only comparison, judge level and scope as limits, the Simonelli example annotated, later work moved to docs/LATER_WORK.md, teacher audit next to the result
+49b0a7c461653648e1d5970daf92d60416104fca	d8916ef4b3e15914c98be0f41dfc8541917f77f1	README for a hackathon reader: what the agent is for, efficiency first, later work summarised, writing tightened
+4b1ecaabf19a7d471a53a6987cb29b295eb2e3e0	d734ad285d1507a1d59b5215c80c56f9466d49fa	The final system as a result: two adapters with decoding-time guards finish 46 of 48 runs with 39 calls each; docs/LATER_WORK.md renamed docs/FINAL_SYSTEM.md
+52685d1446f77ee704039dda6ffe08b451441ed3	c782a4b14adef44f3a51ba2819a784cf65ab73b4	Final system: own quality against the base model (+1.02, +1.11) from saved judgments; disclosure restored, version 1 stays the run-once result; tiles labelled by system; showcase run from the final system; decision logged
+286e87f9ddc1a4823b4cd440e2f34966d502ae61	9ef024de4aec6f5ce322b7c2ac7507ff0661f8b7	Claude Haiku 5.5 baseline on both test sets: it scores higher than the final system (2.28 against 1.62; 2.30 against 1.67) at $0.008 per investigation; cost claims corrected
+bc1cdd3ac551ae1dd0d392ae9fe0ca1ade186307	4dc51a9576c9b43bc2a78b638063df14b7089a99	Models table lists Claude Haiku 5.5 as the closed-model baseline; app/run.sh says aemon in lowercase
+8e05863a669edde635d0a6653ad1904fa2db1328	3c4381f4f97dce4ea4c94719783890f0f55718b1	Dataset card: the Claude Haiku 5.5 baseline folders
+e9e8015c2db6242b0011e58ab891e1bef1a1ea28	56fa84577075298c5adbfb5fcdcc00f2ef71be77	Live demo moved to the Hugging Face Space HatemSaadallah/aemon
+f5bc72d0ae8796d9bcf166253a7f339267a50e6b	47e362ebe6985d2169d62c2431a7c0ad4c1aa9fb	Sign-in by username alone; a new name opens an account
+29d5aa91629e83e03850505369d1226d7da74c41	30594ce4d74ef62c7218a1d10a390faa67f90476	Link the Hugging Face article
+92d602bb49ffafe4a9375fd6c60bcc3fe2136960	9dabda1490db9a0e2194335b96cfb62943d78d40	Sign-in works inside the Hugging Face Space page (partitioned cross-site cookie)
+90f021ac037b7b849b3a3bfc2b7d98445e0ffb59	2e91f911efb4da264756f0315d7ed14bba329c3a	Hugging Face model and dataset renamed to HatemSaadallah/aemon
+553edfd2ef44c7c3ca937ea5660231a3cad295f6	9a60c41900bf8ca788448734332bcc11581ca733	Two outside reviews answered: dataset split published as trained, which-aemon-is-which tables, the app section first, licence beside 'open', metric labels, the article rewritten in Lexsi's nine sections; model and dataset under the organisation two-eyed-ravens
+53b32e295830ac5faae6654753580e8c4a6bd6b6	c7fc5a88665733ccf56f45bba9d95bbedcfd767d	docs: add aemon demo video to README
+97445277065819e44e33198482cf28f7965eb890	7171838662c93b43d3c169ae2888dfec7fb78e85	docs: use high-resolution thumbnail for demo video
+d9267bd2be88a8e404127f2655bc9355a8943898	07921043f178659f4bc98dbff7e2ed4547dc84e2	Article checked against Lexsi's write-up checklist: front matter, languages and leak check, metric directions, training table, compute and cost per 1,000, expected before and after, reproduction, declaration, LLM usage, references, appendix
+e9a6949019b725ccc995dd3eddca6c08e0faa1d3	1fe0e808a3240d29e9b7f6ffd051387a7089a40e	Demo video kept in the generated README, with a table row; the article links the video
+a884566830e489e25e737ef90d4c1cb0939bf48c	5047aefe6d3a7b814aa5caf282666113b7339f78	Abstract replaced by the one submitted in the form
+8ab4e4ec54864b6594a8f5d24b86359e583cf598	0f5c47b4cf88309e4f9f13db4f2663e578aa59a7	Reviewer's notes: threat model, Track 3 metrics by name, company-level interval and not-held-out labels, README cut, retired conversion gate explained, judge qualification and Haiku cost aligned with the article, second test's smaller gain explained
+b3355877e849c411e0369666399b587c5a667658	b0e736824d590aaf7baa509a9ac7c37b72ab0397	General-capability retention check: no measurable change on 800 MMLU and ARC-Challenge items; results under reports/retention; README and article updated
+f39a693f81e384a0e1f0835d75e92b6b92737435	f696357b0e5ac79500f4d0d9d3fb9eb28aceea74	Opening paragraph split in two: the run-once result with its intervals, then the final system and Haiku
+ebe2a996fb01668ef89b9d36840c560eea9b3cf7	03ce54cdce10080e56de2e60c65332556ce0ca61	Hosted demo: access log on and one usage line per sign-in and investigation
+dd72a53ad3e1915080c65717ac37326cd54504d0	6306af8c575a78a8930d8379d61326f94c5bf356	Update README with performance results of Tiny Aya agent
+fbbecfc01e204dfcfcf568636740e05e3b455e50	e9e645df6798b0cd944d8f7582b630ddc110b92c	Stage 2 paper draft: Aya Expanse 8B (PDF, LaTeX and figures); test set 3 result to follow
+70c0de25140fb520019ea45cb84344315c8e05b4	2f29e7cc6946102bc825fac84c3a7b83f2596789	Stage 2 paper: test set 3 result (+0.70 [0.61, 0.79] over the prompted 8B at all twelve new companies, two judges)
+e4a7eff840781818dc03fd9ff916d39dee6db2af	c50f39e1df81577b70b10728f97d5733181e0f34	Stage 2: Aya Expanse 8B distilled from Command A+, test set 3 (+0.70 [0.61, 0.79] over the prompted 8B at all twelve new companies), every development and test run, judgment and key; working notes removed
+a9d2badd078a243680dbb40ee859a31b39163884	9f0dc16eedabb014258d58cb1dce9e683c016004	README leads with Stage 2 and its live demo; paper: Table 4 column corrected, judge agreement discussed; dataset viewer tables
+2f540c488c9190f1cca842ecc317d61b1914479f	88fb107f95c38f53100ecf44be20ab3cab8a07a6	README: Stage 2 only for now; Stage 1 video removed
+315bd9f01660a96fe85b474fc905ca4d8a3c62f7	0952bfba52aa727d18fe49b6503b3f8ffec86d5d	Review fixes: README Stage 2 in detail and 60-second view, Stage 1 sections labelled; paper corrections (training rows, freeze wording, Table 1, terminology)
+0967664e28f2db061dc40678d26c0bd88b204ee3	2255ef8e346f8fee2d1632d017695757be03aed0	Test set 3: Claude Haiku 5.5 arm (1.92 against the fine-tuned 8B's 1.71, +0.20 [0.05, 0.35]); paper, README and data
+1232f0e1fa3aff01afe82bf9391803c1c3aafdcc	03aec5848fef96efa3636aa16906eec22bb24b4e	Demo Space build: llama.cpp's official prebuilt CUDA server; Haiku run ledger
+abfa8b393fd05e50fd97a50074e9a025c84e1fb3	74c33f0b0eb475e3db27c56e0755e7d1f20a270d	Track 3 metrics on test set 3; Haiku comparison on shared stages and by judge
+0960e03263825ef5c5f6071de6fdf05b95622880	8fb11fcfdc8172dee879fcedd04fac8c1e32e3e7	Frontend: Stage 2 model and test set 3 result on the Home, About and Methodology pages
+7d391516ec8e2ff56c78a70ae433b06110834f25	cd441351085fda7cc1f8c9c28108d81fbbda16f4	Stage 2 Hugging Face article
+7f374c34041aa1e538d111f086351b5742c061d9	1e45788666ee1ab7418805fceba09509c85ec61f	Haiku comparison: registered and post hoc readings, its settings; baseline, distinct runs and failure mode stated
+8d70826b42d15f9e6fbc96acca3b5b6a0d528c08	dbd21bedd6081dbfd156098bbef2fe8f0143eac1	Paper: final format with the authors' names
+7f237d597ac580cf48512aeec83e1801e8e4f277	8d5b53406ef1ce01be2db7b351397a0e1eda35b1	Stage 2 slides (PDF)
+dd316b3c7b3427aba1625a62e8e051d3fe1f4fb9	dbb6f8ee54b004932824ada47095739e8814f91c	README: Stage 2 slides in the header, with a preview
+c622dfb940cbde15bb1294887e009902c564d05f	102e6dd098c6b0598197d6501c399d22f196f983	Article: slides preview
+e2535632252385a2f84591a06ede6b2c695393c6	299e43360dbe0a8949c756a46ec35001905c860b	Stage 2 blog thumbnail
+4c0f39be0be5c055241f2b5198f519f843aca0cb	38b4b2ed8d35ec1656e7b64427b5dc7296aef655	Stage 2 slides v2: storyline, weights-and-guards grid, clickable links; hand-check wording
+4c5417fa0959c0a8ca9fc7ccf71dbb7d60d6f07a	fa1126926e601d17d9bbe086861a8d7a446b65e3	Lead with the results; Stage 1 and Stage 2 defined; slides, README, article and paper updated
+70389375b090899a40818e69237178e960bc5df9	b30630117189be25e02ba5a49b5a94f30cd0556a	Test set 3 guards-off arm: the guards add +0.48 [0.31, 0.65] at all 12 companies; paper, README, article, slides updated
+b6347625b0723037863cafea01ef89c34f10e738	be122f737abfa98e67c1ad5c93b0e9acbc652d76	Drop the finalist mention
+7e06e2f84da36dd22d43336d6e62d357895b743d	53968d3412bcab7be94aeda0d0d667394a7015e5	Link the Stage 2 article
+76176c2dac7a4c875584fa47c0bea9545842a757	5fa0bf3b0cc77ebbd4b314ecf9debcd5d6fa888c	Stage 2 article link: aemon-v2
+ad7eeb3f778940c4c5852a0e49e6dabfa4640b99	c3f295f57653d8bfd04dbbd9fd48a7f2d55c1981	README focused on Stage 2 (Stage 1 in docs/STAGE1.md); paper: abstract leads with the held-out result, rubric and guards appendix; slides: who it is for
+ca8b766163c2fb596563526364639af56895c865	328f9af115effeefe3307e1742e38a84d0dc4376	Test set 3: full held-out 2x2 (guards add +0.48 to the fine-tuned model, +0.14 to the prompted) and the best-prompt baseline (+0.54 [0.46, 0.62])
+860bad4004db98800399b0bb2b16d3f02349ff33	5ae52bf557c1d35348440ffd6aed20ac0a4da113	Presentation video linked
+05c7636d775b109a8e43afe7e2f31cd17555f93b	91f743bf8c56da256ad25354273b0dadb8722b6b	Stage 2 submission: the 4-bit model judged on test set 3, Limitations and Ethics, the harness experiments, links to two-eyed-ravens
+5520aea492bddb88c0ffc3b42648b898702a09d1	9ae0b542293bda864be97521e5aec03d8dbe84df	README: fresh-clone reproduction command; cluster scripts labelled as run records
+51decf6da1103fd7d6667ed6ea92a86fffb05c67	46c1448de29a39e0334f93bda4e117d50b8f2a37	Paper: every model, tool and benchmark used is cited
+e622f176d9a6b740385d572b17a2ea86a2cda2fc	d37d22a492058d46bd39396f5f70096aac624835	Review fixes: quality-only gains in the README, Limitations extended
+cc82515964069ddbf5f9f04a5e3a9b71ed08d9ae	8651294495e093ab683e34d26d6f1b7ec048c475	Review arms (named refusal, few-shot, Haiku with guards), the 4-bit demo, links to the new demos
+08cb9b0ea4c4d7ad7fde0d0a25bdf9eeb98126aa	27e10225c76d188ee59e40988b12e7e218c4bf60	Paper: the Haiku arm's CLI adds context of its own
+1bf7083fb0fa72b3e77aaf28860042b6e8707a40	e4eb8b330fd137c322a40e11abeab17010421ca0	Wording: the Haiku arm measures the harness as a package; the few-shot examples were shortened call sequences
+aa20c8377104203308807e438ae0b5426a737943	675022be61c27c8a1611945fda0556a861ee8542	CI on every push; sign-in warning on the demos; run_tests.sh executable again
+d9a16289aee8c7037755a9280c92fcba41a3f304	48b40f467387c39e24ee2acece497910b435f8f4	Raw run records over 2 MB now live in the Hugging Face dataset (experiments/MOVED.md); keys, predictions, reports and packets stay
+e994a7fe978846811b2c2215ed24ef9433d2ca15	cb594beeb526379f555c54e92e5e06fee84a9586	Files the tests read stay in the repository

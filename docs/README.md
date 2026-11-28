@@ -47,5 +47,6 @@ what it is for. Plans marked *registered* were fixed before the runs they descri
 
 ## Background
 [ABSTRACT.md](ABSTRACT.md) is a short abstract. [reviews/](reviews/) holds reviews made during the work,
-[archive/](archive/) older documents kept for the record, [history/](history/) the commit maps between the working and
-public repositories, and [briefs/](briefs/) the prompts used to start the work.
+and [history/](history/) the commit maps between the working and public repositories (including the public history
+rewrite of 29 November). The working repository also keeps older documents (archive/) and the prompts used to start the
+work (briefs/); the public snapshot leaves them out.

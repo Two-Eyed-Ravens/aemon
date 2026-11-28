@@ -3805,3 +3805,11 @@ package, not the guards: +0.35 overall and +0.20 [0.13, 0.26] on the stages both
 (`scripts/paper/shared_stages.py`, both judges; A minus prompted reproduces the paper's +0.55 there). The few-shot
 examples were the accepted call sequences of two teacher investigations with arguments cut to 24 characters, not
 complete investigations. README and paper now say so; no number changes.
+
+**Public repository history rewritten (29 November, 00:20; Hatem: "force push but keep the commits but remove that
+part from them").** The 154 raw run records listed in `experiments/MOVED.md` (all in the dataset's `experiments/`
+folder) were removed from every commit of github.com/Two-Eyed-Ravens/aemon with git-filter-repo; all 86 commits kept
+(none pruned, messages, authors and dates unchanged); the latest tree is byte-identical (b0ffdb77). History 154 MB to
+69 MB packed. Force-pushed with a lease on the old head (e994a7f to cb594be); CI passed on the new head. The full old
+history is kept as a bundle outside the repository (`/data/hfcopy/aemon_public_before_rewrite.bundle`, verified).
+The private repository is untouched.
