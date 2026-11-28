@@ -1,6 +1,6 @@
 # Large run records, in the Hugging Face dataset
 
-These 156 raw run records (over 2 MB each) are kept in the dataset [two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b), whose `experiments/` folder mirrors this one file for file. Answer keys, judges' predictions and reports stay here, so every number can be recomputed from a clone.
+These 154 raw run records (over 2 MB each) are kept in the dataset [two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b), whose `experiments/` folder mirrors this one file for file. Answer keys, judges' predictions and reports stay here, so every number can be recomputed from a clone.
 
 - [experiments/bench/bf16_s16.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/bench/bf16_s16.json)
 - [experiments/bench/bf16_s4.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/bench/bf16_s4.json)
@@ -142,7 +142,6 @@ These 156 raw run records (over 2 MB each) are kept in the dataset [two-eyed-rav
 - [experiments/test3/review/haiku_guards.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/test3/review/haiku_guards.json)
 - [experiments/test3/review/prompted_fewshot.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/test3/review/prompted_fewshot.json)
 - [experiments/test3/stage1.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/test3/stage1.json)
-- [experiments/v2_corrective/all_states.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/v2_corrective/all_states.json)
 - [experiments/v2_corrective/all_states_v3.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/v2_corrective/all_states_v3.json)
 - [experiments/v2_corrective/batch_numbers_unstick_states.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/v2_corrective/batch_numbers_unstick_states.json)
 - [experiments/v2_corrective/capv4s_corrective_pilot.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/v2_corrective/capv4s_corrective_pilot.json)
@@ -156,5 +155,4 @@ These 156 raw run records (over 2 MB each) are kept in the dataset [two-eyed-rav
 - [experiments/v4_recovery/states.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/v4_recovery/states.json)
 - [experiments/verify/v11_grounded_adapter.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/verify/v11_grounded_adapter.json)
 - [experiments/verify/v1r_novelty_adapter.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/verify/v1r_novelty_adapter.json)
-- [experiments/verify/ver1_control_adapter.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/verify/ver1_control_adapter.json)
 - [experiments/verify/ver1_verify_adapter.json](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/main/experiments/verify/ver1_verify_adapter.json)
