@@ -1,0 +1,23 @@
+name: tests
+# Every test suite, as run_tests.sh runs it: no GPU, no model, no network. The two modules that need the training stack
+# (torch, agenttune) skip themselves here.
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python environment (the app's requirements, no training stack)
+        run: |
+          uv venv .venv --python 3.12
+          uv pip install --python .venv/bin/python -e . -r app/requirements-app.txt pytest httpx numpy
+      - name: Web interface build (the sign-in tests serve it)
+        run: cd app/web && npm ci --no-audit --no-fund && npm run build
+      - name: Tests
+        run: bash run_tests.sh

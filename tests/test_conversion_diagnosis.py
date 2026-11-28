@@ -4,10 +4,12 @@ import json
 import struct
 from typing import Any
 
-import numpy as np
 import pytest
-import torch
-from safetensors.torch import save_file
+
+# the conversion tools need torch and safetensors; a machine without the training stack (CI) skips this module
+torch = pytest.importorskip('torch')
+np = pytest.importorskip('numpy')
+save_file = pytest.importorskip('safetensors.torch').save_file
 from aemon.evaluation.conversion.diagnose import aligned_effect, first_difference, log_softmax, summarize, top_margin
 from aemon.evaluation.conversion.tensor_audit import GGUF, audit, inventory, native_key
 

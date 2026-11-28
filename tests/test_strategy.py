@@ -9,6 +9,9 @@ from pathlib import Path
 
 import pytest
 
+# AuditKIT's replay imports agenttune (the training stack); a machine without it (CI) skips this module
+pytest.importorskip('agenttune')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from aemon.evaluation.diagnostics.audit import ReplayMismatch, audit, replay, to_eventlog  # noqa: E402
 from aemon.environment.checks import guards_cleared, run_checks  # noqa: E402

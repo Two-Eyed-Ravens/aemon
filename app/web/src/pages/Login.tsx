@@ -44,7 +44,8 @@ export function Login() {
         {error ? <p className="small bad-text" role="alert">{error}</p> : null}
         <button type="submit" className="primary" disabled={busy || !name.trim()}>Continue</button>
         <p className="muted small">A new username opens a new account; use the same one to come back to your investigations.
-          There is no password, so anyone who types your username can open your account.</p>
+          There is no password, so anyone who types your username can open your account. This is a public demo: do not
+          upload confidential or personal material.</p>
       </form>
     </main>
   );

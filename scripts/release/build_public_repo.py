@@ -147,6 +147,7 @@ def main() -> None:
                 new = cut_section(new, heading, f)
             changed += new != text
             dst.write_text(new, errors='surrogateescape')
+            shutil.copymode(src, dst)  # keep scripts executable after the rewrite
         else:
             shutil.copy2(src, dst)
     # The public README is its own document: results and how to run them, without the internal working notes
