@@ -3793,3 +3793,8 @@ reading. Mean of judges, intervals over 12 companies:
 3. prompted_fewshot minus prompted: -0.03 [-0.12, +0.07]; finished 3 of 95 (one harness error). A minus
    prompted_fewshot: +0.73 [0.65, 0.81], higher at all 12. Two teacher examples in the prompt do not replace
    fine-tuning.
+Found while preparing the public copy: despite the isolation flags, the Claude Code CLI added its own user context
+(including Hatem's email address) to Haiku's input; one haiku_guards reply (lapp-new-evidence-favours-compatibility,
+attempt 1) echoed it. No judge packet contains it, so it reached no judge. The public build now replaces personal email
+addresses by pattern (USER_EMAIL). For the reading: haiku_guards saw this extra context on top of the ~600 tokens noted
+above, a further difference from the API arm.
