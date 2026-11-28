@@ -79,8 +79,9 @@ DATASET_TREE = 'https://huggingface.co/datasets/two-eyed-ravens/aemon-8b/blob/ma
 
 def slim_experiments(out: Path) -> None:
     moved = []
-    # a file a test reads stays, whatever its size
-    tests = ''.join(path.read_text() for path in [*(out / 'tests').glob('*.py'), *(out / 'app').glob('test_*.py')])
+    # a file a test or a reproduction script reads stays, whatever its size
+    readers = [*(out / 'tests').glob('*.py'), *(out / 'app').glob('test_*.py'), *(out / 'scripts/test3').glob('*.py'), *(out / 'scripts/paper').glob('*.py')]
+    tests = ''.join(path.read_text() for path in readers)
     for path in sorted((out / 'experiments').rglob('*')):
         keep = any(word in path.name for word in SLIM_KEEP) or f"'{path.name}'" in tests or path.relative_to(out).as_posix() in tests
         if path.is_file() and path.stat().st_size > SLIM_BYTES and not keep:
