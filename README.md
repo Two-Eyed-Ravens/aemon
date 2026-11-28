@@ -74,15 +74,17 @@ Team Two-eyed Ravens · Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning) · Nov
 - **Against the strongest baseline.** Under its own best prompt (staged, with guards) the prompted 8B finishes 48 of
   96 test set 3 investigations and scores 1.17; the fine-tuned agent still leads it by **+0.54 [0.46, 0.62]**, at all
   twelve companies, under both judges (+0.51 on the stages both reach).
-- **Examples don't replace fine-tuning.** Given two complete teacher investigations in its prompt, the 8B does no
-  better than plain prompting (−0.03 [−0.12, 0.07], 3 of 95 finished); the fine-tuned agent leads it by **+0.73**
+- **Examples don't replace fine-tuning.** Given the call sequences of two teacher investigations in its prompt
+  (arguments cut to 24 characters to fit the 8K context), the 8B does no better than plain prompting (−0.03 [−0.12, 0.07], 3 of 95 finished); the fine-tuned agent leads it by **+0.73**
   [0.65, 0.81] at all twelve companies.
 - **A one-line fix recovers stuck runs.** All 15 unfinished runs stop when `finish` is refused for citing a simulated
   result. Naming the offending source in that refusal lets **11 of the 15** finish (92 of 96), with quality unchanged
   (+0.01 [−0.01, 0.03]); post hoc, registered before its run.
-- **The harness helps a strong model too.** Our six guards add **+0.35** [0.25, 0.46] to Claude Haiku 5.5, at all
-  twelve companies, as well as +0.48 to our fine-tuned 8B: the harness is a contribution of its own. With it, Haiku leads
-  our 8B by more (+0.56; Codex +0.33, Claude Code judging its own family +0.80).
+- **The harness helps a strong model too.** Our harness (compact prompt and six guards) adds **+0.35** [0.25, 0.46] to
+  Claude Haiku 5.5 over Stage 1's prompt without guards, at all twelve companies, and +0.20 on the stages both runs
+  reach. The two Haiku arms also differ in route (the API, then the Claude Code CLI), so this measures the harness as a
+  package, not the guards alone. With it, Haiku leads our 8B by more (+0.56; Codex +0.33, Claude Code judging its own
+  family +0.80).
 - **Method over size.** Our Stage 1 system on a 3.35B model scores 1.58 on the same test (+0.12 [0.05, 0.20] to the
   8B), so most of the gain comes from fine-tuning and guards, not from the larger model.
 - **One precise failure left.** All 15 of the fine-tuned 8B's unfinished runs stop at the same check (a simulated

@@ -3798,3 +3798,10 @@ Found while preparing the public copy: despite the isolation flags, the Claude C
 attempt 1) echoed it. No judge packet contains it, so it reached no judge. The public build now replaces personal email
 addresses by pattern (USER_EMAIL). For the reading: haiku_guards saw this extra context on top of the ~600 tokens noted
 above, a further difference from the API arm.
+
+**Wording corrected after a second outside read (28 November, evening).** haiku_guards changes the prompt (staged to
+compact), the guards (none to six) and the route (API to Claude Code CLI) together, so it measures our harness as a
+package, not the guards: +0.35 overall and +0.20 [0.13, 0.26] on the stages both runs reach
+(`scripts/paper/shared_stages.py`, both judges; A minus prompted reproduces the paper's +0.55 there). The few-shot
+examples were the accepted call sequences of two teacher investigations with arguments cut to 24 characters, not
+complete investigations. README and paper now say so; no number changes.

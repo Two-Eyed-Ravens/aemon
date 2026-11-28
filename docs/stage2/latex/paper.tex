@@ -308,7 +308,7 @@ a 2$\times$2 on the compact scaffold (Table~\ref{tab:grid}): the guards add +0.1
 but +0.48 [+0.31, +0.65] to A (all twelve companies; finished 34 to 81), and fine-tuning adds +0.36 [+0.16, +0.55]
 without guards but +0.70 with them. Each part makes the other worth more. Against the prompted 8B under its best prompt
 (staged, with guards; 1.17, 48 of 96 finished), A leads by +0.54 [+0.46, +0.62] at all twelve companies (Codex
-+0.64, Claude Code +0.44), and against the 8B given two teacher investigations as examples by +0.73 [+0.65, +0.81]
++0.64, Claude Code +0.44), and against the 8B given the call sequences of two teacher investigations as examples by +0.73 [+0.65, +0.81]
 (Appendix~\ref{app:review}).
 
 \subsection{Cost}
@@ -386,7 +386,7 @@ Some mechanical checks match keywords (one recognises reliance on a simulated re
 ``simulated''); they serve as guards, not as evidence of quality. Quality is scored by two LLM judges, checked by hand on a sample; they agree on the order of arms
 but not on absolute levels, so we report differences. The held-out test uses one training seed (7); the development
 gain is replicated over three. All demonstrations come from one teacher, Command A+. The closed Claude Haiku 5.5 scores
-higher on test set 3, more so with our guards, and every unfinished held-out run of our 8B stops at the same rule (a
+higher on test set 3, more so on our harness, and every unfinished held-out run of our 8B stops at the same rule (a
 simulated result cited as evidence); naming the offending source in that refusal recovers 11 of the 15, post hoc. Serving at 4 bits keeps 93\% of the bf16 score; the remaining loss is measured, not removed.
 
 \section*{Ethics Statement}
@@ -592,8 +592,8 @@ bf16. The file is released as \texttt{two-eyed-ravens/aemon-8b-GGUF} (sha256 \te
 
 Added after an outside review, each registered before its run, judged blind by both judges, intervals over the twelve
 companies. \emph{Named refusal} (post hoc): A as evaluated, but a finish refused for citing a simulated result names
-the ids to remove. \emph{Few-shot}: the prompted 8B with two Command A+ investigations of training companies (1,952
-tokens) in its prompt. \emph{Haiku with guards}: Claude Haiku 5.5 on our compact prompt and six guards, run through
+the ids to remove. \emph{Few-shot}: the prompted 8B with the accepted call sequences of two Command A+ investigations
+of training companies in its prompt, arguments cut to 24 characters to fit the 8K context (1,952 tokens). \emph{Haiku with guards}: Claude Haiku 5.5 on our compact prompt and six guards, run through
 the Claude Code CLI, which adds some context of its own to each input.
 
 \begin{table}[h]
@@ -607,7 +607,7 @@ Comparison & Both judges & Finished \\
 Named refusal minus A & +0.01 [$-$.01, .03] & 92 vs 81 \\
 Few-shot minus prompted & $-$0.03 [$-$.12, .07] & 3 vs 2 \\
 A minus few-shot & +0.73 [.65, .81] & 81 vs 3 \\
-Haiku: guards minus none & +0.35 [.25, .46] & 65 vs 70 \\
+Haiku: our harness minus staged & +0.35 [.25, .46] & 65 vs 70 \\
 Haiku with guards minus A & +0.56 [.48, .64] & 65 vs 81 \\
 \bottomrule
 \end{tabular}
@@ -616,8 +616,9 @@ Haiku with guards minus A & +0.56 [.48, .64] & 65 vs 81 \\
 \end{table}
 
 Naming the refused source recovers 11 of A's 15 unfinished runs without changing quality. Two worked examples do not
-replace fine-tuning. The guards add to a strong closed model as well (+0.35, against +0.48 for A and +0.14 for the
-prompted 8B), so the harness is useful beyond our model; with them Haiku leads A by more (Codex +0.33, Claude Code,
+replace fine-tuning. Our harness (compact prompt and guards together, here through the Claude Code CLI rather than the
+API) adds +0.35 to a strong closed model as well, +0.20 [+0.13, +0.26] on the stages both runs reach; it does not
+isolate the guards. On our harness Haiku leads A by more (Codex +0.33, Claude Code,
 judging its own family, +0.80).
 
 \section{Per-seed and per-company results}
