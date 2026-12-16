@@ -39,9 +39,9 @@ We were optimising a measurable failure, deriving payoff tables from business ru
 | `schema_v2.py` planner, `benchmark_v2.py`, `parser_v2.py`, launch cases | **Removed** on November 3, 2026, with the rest of the launch-decision code. They remain in git history. |
 | Payoff-derivation target | **Dropped as the central target.** Possibly a supporting capability. |
 
-## Required technology
+## Technology
 
-Track 3, Agentic Fine-tuning. A permitted Cohere model. AgentTune for the actual fine-tuning, AuditKIT over complete episodes with custom checks, and the strongest prompted base model as the main comparison. A prompt-based workflow alone does not complete the project.
+Agentic fine-tuning. A Cohere model as the trained agent. AgentTune for the actual fine-tuning, AuditKIT over complete episodes with custom checks, and the strongest prompted base model as the main comparison. A prompt-based workflow alone does not complete the project.
 
 Aristotle and similar systems already address related strategic workflows. Our work is a focused application and a training experiment. We do not claim to have invented AI strategy analysis.
 

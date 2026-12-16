@@ -1,4 +1,4 @@
-"""The Track 3 metrics by name, per company and per test: task success (finished investigations), tool-call accuracy
+"""The agent metrics by name, per company and per test: task success (finished investigations), tool-call accuracy
 (accepted calls over all calls) and calls per run, for the base model, version 1 and the final system, from the saved
 run reports. Latency exists only as the version 1 aggregate in reports/cost/roi.json (66 s per investigation), so it
 is reported once, not per company.

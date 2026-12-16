@@ -28,5 +28,6 @@ def test_only_rows_with_the_same_state_and_target_are_dropped_and_kept_rows_are_
     assert json.dumps(rows, sort_keys=True) == before and all(k is r for k, r in zip(kept, [rows[0], rows[2], rows[3]]))
     decisions = json.loads((tmp_path / 'record/aemon_decisions.json').read_text())
     assert decisions['dropped'][0]['duplicate_of'] == 0
-    assert {'manifest.json', 'lexsi_provenance.json', 'dataset_card.md'} <= {p.name for p in (tmp_path / 'record').iterdir()}
+    names = {p.name for p in (tmp_path / 'record').iterdir()}
+    assert {'manifest.json', 'dataset_card.md'} <= names and any(name.endswith('_provenance.json') for name in names)
     assert key(rows[0]) == key(rows[1]) != key(rows[2])

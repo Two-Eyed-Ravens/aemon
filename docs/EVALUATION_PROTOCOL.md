@@ -16,7 +16,7 @@ The primary contrast is **C minus B** below. The open-workflow model (A) is a re
 | B | Untrained Tiny Aya | Frozen structured workflow | Primary baseline |
 | C | Fine-tuned Tiny Aya from the same base checkpoint | Identical structured workflow to B | Primary treatment |
 
-A stronger teacher may be reported as a descriptive reference after its access, license and hackathon eligibility are confirmed. It is not part of the B–C contrast and cannot judge its own data. Claude may be used for workflow checks or blind judging only under the applicable terms. Claude-origin outputs are not training data without express, verified approval for this exact use. Claude judge scores stay out of training-row selection in all cases; if Claude is approved as a teacher, a different judge must assess its demonstrations.
+A stronger teacher may be reported as a descriptive reference after its access and license are confirmed. It is not part of the B–C contrast and cannot judge its own data. Claude may be used for workflow checks or blind judging only under the applicable terms. Claude-origin outputs are not training data without express, verified approval for this exact use. Claude judge scores stay out of training-row selection in all cases; if Claude is approved as a teacher, a different judge must assess its demonstrations.
 
 ## 2. Experimental unit and matching
 
@@ -112,14 +112,14 @@ Report the three arms separately. B–C is the training contrast. A is descripti
 
 No training rows are generated until all of these are true:
 
-1. The teacher is permitted by the hackathon rules and its license/access terms, and its exact artifact and runtime are pinned.
+1. The teacher is permitted by its license/access terms, and its exact artifact and runtime are pinned.
 2. Development trajectories show useful causal reasoning, evidence judgments, and discriminating experiments under blind review; completion and guard passage alone are insufficient.
 3. Claude has reviewed the source and training-row boundary. Claude-origin outputs remain excluded unless Anthropic's express approval for this exact distillation use is verified and the dataset/model scope is documented. Claude judge scores may never select training rows; an approved Claude teacher must be evaluated by a different judge.
 4. The protocol and held-out manifest are frozen, and the project has not exposed the teacher to held-out case packets during prompt tuning, demonstrations, or training-data generation. Prior exposure in model pretraining is unknown and must be acknowledged.
 5. Each training row links to an append-only episode manifest with source backend, model/artifact hash, run and code hashes, episode/call-log hash, teacher prompt, seed/settings where supported, evidence provenance, and replay result. A display label or `training_eligible` Boolean is not sufficient provenance.
 6. Rejected teacher runs remain recorded with reasons. Do not polish tool calls after generation or select rows using the teacher's own judge scores. Use the separately qualified row screener described above for reasoning quality; until one exists, label rows mechanically validated rather than verified reasoning.
 
-Aya Expanse 32B runs recorded to date were rejected for weak reasoning. Command A+ is outside the currently listed permitted models and remains evaluation-only until Hatem confirms its use with the organizers. The quoted Anthropic approval recorded in `docs/DECISIONS.md` is not yet independently verified there. Until those approvals and the teacher-quality gate are resolved, there is no approved teacher dataset and no training claim.
+Aya Expanse 32B runs recorded to date were rejected for weak reasoning. Command A+ remains evaluation-only until Hatem confirms its use. The quoted Anthropic approval recorded in `docs/DECISIONS.md` is not yet independently verified there. Until those approvals and the teacher-quality gate are resolved, there is no approved teacher dataset and no training claim.
 
 ### Training-row integrity and recovery examples
 

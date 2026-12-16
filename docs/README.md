@@ -23,7 +23,6 @@ what it is for. Plans marked *registered* were fixed before the runs they descri
 | [DATASET_CARD.md](DATASET_CARD.md) | The dataset card: training rows, dossier, cases, evaluation artefacts and licences |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the code is organised |
 | [SPEC.md](SPEC.md) | The project specification |
-| [TRACK3.md](TRACK3.md) | The hackathon track: what is asked, and how this project fits |
 | [EVIDENCE_KIND_GUIDE.md](EVIDENCE_KIND_GUIDE.md) | The annotation guide for evidence kinds |
 | [terms/](terms/) | The terms of a teacher service, as read when it was used |
 

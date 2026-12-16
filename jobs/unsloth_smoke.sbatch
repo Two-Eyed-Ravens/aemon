@@ -36,7 +36,7 @@ fi
 # dependencies, which the install above already resolved for this environment
 HF_HUB_OFFLINE=0 $L/env_unsloth/bin/pip install -q --no-deps --force-reinstall \
   "agenttune @ git+https://github.com/Lexsi-Labs/AgentTune@d4db4c12d52342227c4113a70183d0f64aa2f345" \
-  "auditkit @ git+https://github.com/Lexsi-Labs/AuditKIT@71316da345784ff220d5ed59337441a59ab31526" > $OUT/pip_lexsi.log 2>&1 || { echo "AgentTune/AuditKIT install failed"; tail -5 $OUT/pip_lexsi.log; exit 1; }
+  "auditkit @ git+https://github.com/Lexsi-Labs/AuditKIT@71316da345784ff220d5ed59337441a59ab31526" > $OUT/pip_kits.log 2>&1 || { echo "AgentTune/AuditKIT install failed"; tail -5 $OUT/pip_kits.log; exit 1; }
 $L/env_unsloth/bin/python -c "import torch, transformers, trl, peft, unsloth, agenttune; print('unsloth env', torch.__version__, transformers.__version__, trl.__version__, peft.__version__, unsloth.__version__)"
 run() {  # name, python, extra
   local T0=$(date +%s)

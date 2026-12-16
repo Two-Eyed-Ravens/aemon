@@ -31,7 +31,7 @@ if [ ! -f $L/env_unsloth/.installed ]; then
     || { echo "install failed"; grep -iE "error|conflict|no matching" $OUT/pip.log | tail -20 | cut -c1-240; exit 1; }
   $L/env_unsloth/bin/pip install --no-cache-dir -q --no-deps \
     "agenttune @ git+https://github.com/Lexsi-Labs/AgentTune@d4db4c12d52342227c4113a70183d0f64aa2f345" \
-    "auditkit @ git+https://github.com/Lexsi-Labs/AuditKIT@71316da345784ff220d5ed59337441a59ab31526" > $OUT/pip_lexsi.log 2>&1
+    "auditkit @ git+https://github.com/Lexsi-Labs/AuditKIT@71316da345784ff220d5ed59337441a59ab31526" > $OUT/pip_kits.log 2>&1
   touch $L/env_unsloth/.installed
 fi
 $L/env_unsloth/bin/python -c "import torch, transformers, trl, peft, unsloth; print('unsloth env', torch.__version__, transformers.__version__, trl.__version__, peft.__version__, unsloth.__version__)"

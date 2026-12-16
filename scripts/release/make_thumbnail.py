@@ -24,7 +24,7 @@ draw.text((360, 128), 'aemon', font=ImageFont.truetype(SERIF, 168), fill=INK)
 draw.text((366, 318), 'weigh what is known. test what is not.', font=ImageFont.truetype(SANS.format('LightItalic') if Path(SANS.format('LightItalic')).exists() else SANS.format('Light'), 38), fill=MUTED)
 draw.rectangle((96, 430, 96 + 64, 434), fill=ACCENT)
 draw.text((96, 458), 'Teaching a 3B open model to investigate a strategy question', font=ImageFont.truetype(SANS.format('SemiBold'), 33), fill=INK)
-draw.text((96, 512), 'Agentic fine-tuning with AgentTune and AuditKIT  ·  Lexsi AI Hackathon, Track 3', font=ImageFont.truetype(SANS.format('Regular'), 26), fill=MUTED)
+draw.text((96, 512), 'Agentic fine-tuning with AgentTune and AuditKIT', font=ImageFont.truetype(SANS.format('Regular'), 26), fill=MUTED)
 out = REPO / 'docs/figures/thumbnail.png'
 img.save(out, optimize=True)
 print(out, out.stat().st_size)

@@ -18,7 +18,7 @@ pipeline_tag: text-generation
 
 *weigh what is known. test what is not.*
 
-Team Two-eyed Ravens (Hatem Saadallah, Nour Jennane), Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning), Stage 2.
+Team Two-eyed Ravens (Hatem Saadallah, Nour Jennane), Phase 2.
 The adapter and its full evaluation: [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b). Code,
 harness and paper: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).
 

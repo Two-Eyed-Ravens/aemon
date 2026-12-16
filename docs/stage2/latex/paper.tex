@@ -1,4 +1,4 @@
-% Lexsi Stage 2 short paper. Build: latexmk -pdf paper.tex (in this folder).
+% aemon Phase 2 technical report. Build: latexmk -pdf paper.tex (in this folder).
 \documentclass[11pt]{article}
 \usepackage[final]{acl}
 \usepackage{times}
@@ -40,10 +40,10 @@ the data toward rare skills makes the agent loop. Single-seed gains in agent fin
 
 \section{Introduction}
 
-The Lexsi AI Hackathon ran in two stages. In Stage~1 we built aemon, an environment of guarded tools for a
+This project ran in two phases. In Phase~1 we built aemon, an environment of guarded tools for a
 scientific investigation of a strategy question \citep{camuffo2020scientific,camuffo2024theory}, and showed that a
 small open model (Tiny Aya 3.35B; \citealp{cohere2026tinyaya}) learns its form by copying a teacher's tool calls, beating its prompted base on two
-frozen tests. This paper is Stage~2. Stage~1 also showed where the student stops: it learns the procedure better than the
+frozen tests. This paper is Phase~2. Phase~1 also showed where the student stops: it learns the procedure better than the
 judgement, and fails mechanically by looping and by citing simulated results. The agent is the model plus the steps
 around it: its training data, the decoding constraints on each call, and the choices it makes itself.
 
@@ -60,7 +60,7 @@ its runs at the theories stage. Blind judged quality: 1.29, 2.01 and 1.57 of 3.}
 We make three contributions.
 \begin{enumerate}
 \item \textbf{Agent fine-tuning measured part by part.} An 8B Cohere student (Aya Expanse 8B; \citealp{dang2024aya}) trained with AgentTune
-on the Stage~1 teacher data, and ablations of the guards, the training data (correction rows, rule-built recovery
+on the Phase~1 teacher data, and ablations of the guards, the training data (correction rows, rule-built recovery
 rows, a skill-balanced composition, teacher corrections of the student's own failure states) and the prompt, each against one
 reference with matched training seeds (Sections~\ref{sec:method} and~\ref{sec:results}).
 \item \textbf{Weights and harness are complements.} Fine-tuning moves the 8B from finishing 9\% of runs to 87\%
@@ -74,7 +74,7 @@ before any result of the fine-tuned 8B was opened; two blind judges; company-lev
 
 \section{Task, environment and tests}
 
-\subsection{Task and environment (from Stage~1)}
+\subsection{Task and environment (from Phase~1)}
 
 A case fixes a company, a question (``Should X develop a differentiated consumer proposition for a specific use case,
 beyond its existing offer? What evidence would justify that investment?''), a brief, budgets and a dossier of
@@ -91,8 +91,8 @@ trajectories (Section~\ref{sec:analysis}).
 \subsection{Development and the earlier tests}
 
 Development uses 15 cases of six validation companies, 3 attempts each (45 runs per arm), and one qualified blind
-judge (codexsol170: the Codex CLI on gpt-6-sol). The \emph{Stage~1 system} is Tiny Aya Global 3.35B \citep{cohere2026tinyaya} with two
-adapters (one gathers the evidence, one trained on a second teacher's runs reasons) and the same six guards. Stage~1's two test sets have been read, so we use neither as a test.
+judge (codexsol170: the Codex CLI on gpt-6-sol). The \emph{Phase~1 system} is Tiny Aya Global 3.35B \citep{cohere2026tinyaya} with two
+adapters (one gathers the evidence, one trained on a second teacher's runs reasons) and the same six guards. Phase~1's two test sets have been read, so we use neither as a test.
 
 \subsection{Test set 3}
 \label{sec:test3}
@@ -150,7 +150,7 @@ weights' option-letter log-probabilities, abstaining below a fixed confidence (A
 \label{sec:results}
 
 All development numbers use one judge (codexsol170), 15 cases and 45 runs per arm. One judge suffices for
-comparing arms because in Stage~1 our two judges (Claude and a Codex model) agreed on order but not on level: their run
+comparing arms because in Phase~1 our two judges (Claude and a Codex model) agreed on order but not on level: their run
 scores rank-correlated 0.90 to 0.95 over five campaigns of 60 to 360 runs, they put all five arms of test set 2 in the
 same order, and they differed only in level (Codex higher by 0.3 to 0.4 per run) and in the order of two arms
 0.05 apart. We therefore compare arms with one judge on development, report differences rather than levels, and
@@ -171,7 +171,7 @@ companies (Section~\ref{sec:test3run}).
 \toprule
 Development & Score & Fin. & No-test & vs St.\,1 \\
 \midrule
-Stage 1 system (3.35B) & 1.88 & 43 & 6/6 & -- \\
+Phase 1 system (3.35B) & 1.88 & 43 & 6/6 & -- \\
 8B prompted, staged & 1.41 & 27 & & $-0.47$ \\
 8B prompted, same & 1.29 & 4 & 4/6 & $-0.59$ \\
 A: 8B fine-tuned & 2.01 & 39 & 6/6 & $+0.13$ \\
@@ -203,16 +203,16 @@ against 4 (Table~\ref{tab:main}, Figure~\ref{fig:effects}). The prompted model m
 140 of its 265 refused calls state a position before challenging the favoured theory. The gap is largest on the
 recommendation (1.16 against 0.09) and revision (2.33 against 0.30). Against the prompted 8B under its best prompt
 (staged), the gain is +0.60 [+0.49, +0.70]. The gain is not only finishing: compared only on the rubric dimensions
-both runs reached (7.2 of 9 on average), as in Stage~1, A leads by +0.59 [+0.45, +0.72], +0.73 [+0.61, +0.85] and
+both runs reached (7.2 of 9 on average), as in Phase~1, A leads by +0.59 [+0.45, +0.72], +0.73 [+0.61, +0.85] and
 +0.62 [+0.54, +0.68] at seeds 7, 11 and 13; finishing more of the procedure accounts for 0.13 to 0.15 of it.
 
 \paragraph{Two model sizes.} The same comparison, fine-tuned against prompted base, gave +0.83 [0.69, 0.97] for Tiny
-Aya Global (3.35B) on Stage~1's frozen final test with two judges, and gives +0.72 to +0.88 for Aya Expanse 8B
+Aya Global (3.35B) on Phase~1's frozen final test with two judges, and gives +0.72 to +0.88 for Aya Expanse 8B
 on development with one judge. The splits, judges and scaffolds differ (a test result with two judges against a development
 result with one), so only the direction and rough size agree; on test set 3, with two judges, the 8B
 gain is +0.70 [0.61, 0.79] (Section~\ref{sec:test3run}).
 
-Against the Stage~1 system the fine-tuned 8B is ahead by +0.13 [+0.03, +0.23], +0.29 [+0.18, +0.39] and +0.18
+Against the Phase~1 system the fine-tuned 8B is ahead by +0.13 [+0.03, +0.23], +0.29 [+0.18, +0.39] and +0.18
 [+0.09, +0.27] at seeds 7, 11 and 13, with the largest gains on revision and distinct theories, but finishes 39, 41 and
 39 runs against its 43; on test set 3 the gap is +0.12 [+0.05, +0.20].
 
@@ -254,7 +254,7 @@ prompt the prompted 8B finishes 32 of 45 without them and 27 with them. Fine-tun
 \paragraph{Where the adapter acts.} Serving the base model without the adapter for the later stages (position,
 update, conclude) and the adapter for the rest costs $-0.19$ [$-0.29$, $-0.10$] and 21 finished runs (18 of 45): the
 fine-tuned weights matter after the evidence is gathered too, not only for the search. Serving the agent with
-Stage~1's staged prompt instead of the compact one it was trained in costs $-0.20$ [$-0.32$, $-0.07$] (26 finished).
+Phase~1's staged prompt instead of the compact one it was trained in costs $-0.20$ [$-0.32$, $-0.07$] (26 finished).
 Of the guards, one carries nearly all the value: refusing a repeated call instead of resampling it costs $-0.49$ [$-0.70$, $-0.31$] and finishes 13 of 45, fewer than with no guards at all; the quote menu ($-0.05$ [$-0.11$, +0.01]),
 the belief ledger ($-0.01$) and the budget guard (+0.01) barely move quality (one seed each, exploratory).
 
@@ -272,7 +272,7 @@ but on judged quality it has no detected effect: pooled over three training seed
 \label{sec:test3run}
 
 Registered before the run: the configuration is chosen mechanically from development and frozen before test set 3
-is opened; three arms (it, the prompted 8B with the same scaffold, the Stage~1 system), 48 cases $\times$ 2 attempts
+is opened; three arms (it, the prompted 8B with the same scaffold, the Phase~1 system), 48 cases $\times$ 2 attempts
 = 96 runs each, two judges; the primary comparison is fine-tuned against prompted 8B.
 With $\bar\delta_g$ the mean paired difference at company $g$, the company interval is
 \begin{equation}
@@ -282,7 +282,7 @@ The fine-tuned arm is one trained model (A at seed 7, the reference seed of ever
 interval covers companies and attempts, not training runs.
 
 \paragraph{Result.} Every run was scored by both judges (answers that failed the instrument's format check were
-judged once more, a deviation recorded before any score: two named then, a third that failed later in the same run). Mean of the two judges: A 1.71, the Stage~1 system 1.58, the prompted
+judged once more, a deviation recorded before any score: two named then, a third that failed later in the same run). Mean of the two judges: A 1.71, the Phase~1 system 1.58, the prompted
 8B 1.01; finished runs 81, 82 and 2 of 96.
 
 \begin{table}[h]
@@ -294,7 +294,7 @@ judged once more, a deviation recorded before any score: two named then, a third
 A minus & Both judges & Codex & Claude Code \\
 \midrule
 prompted 8B & \textbf{+0.70} [.61, .79] & +0.79 & +0.61 \\
-Stage~1 & +0.12 [.05, .20] & +0.19 & +0.06 \\
+Phase~1 & +0.12 [.05, .20] & +0.19 & +0.06 \\
 \bottomrule
 \end{tabular}
 \caption{Test set 3 (run once). Mean of the two judges with its $t$-interval over 12 companies; both judges agree in sign on both comparisons; their run scores have Spearman 0.78.}
@@ -302,7 +302,7 @@ Stage~1 & +0.12 [.05, .20] & +0.19 & +0.06 \\
 \end{table}
 
 Fine-tuning holds on unseen companies: A is above the prompted 8B at all twelve, about as much as on development,
-and by +0.55 [+0.44, +0.66] on shared stages only. Against the Stage~1 system the gain is small but
+and by +0.55 [+0.44, +0.66] on shared stages only. Against the Phase~1 system the gain is small but
 clear of zero, at ten of twelve companies. Two arms added afterwards, each registered before its run, complete
 a 2$\times$2 on the compact scaffold (Table~\ref{tab:grid}): the guards add +0.14 [+0.02, +0.25] to the prompted 8B
 but +0.48 [+0.31, +0.65] to A (all twelve companies; finished 34 to 81), and fine-tuning adds +0.36 [+0.16, +0.55]
@@ -318,9 +318,9 @@ Unsloth made a training step 4.3 times faster than our trainer in a matched test
 slice it runs 93.8 investigations per GPU hour (bf16 56.8), \$0.019 each at \$1.76 per A100 hour, about 2.2 times
 Claude Haiku 5.5 (\$0.0084); judged on test set 3 it keeps +0.58 over the prompted 8B and 93\% of A's bf16 score
 (Appendix~\ref{app:q4}). On test set 3, added after the three-arm result
-under a rule registered before its run, Haiku (Stage~1's staged prompt, no guards) scores 1.92 against A's 1.71:
+under a rule registered before its run, Haiku (Phase~1's staged prompt, no guards) scores 1.92 against A's 1.71:
 Haiku minus A is +0.20 [+0.05, +0.35] as registered (Claude Code, of Haiku's family, +0.30; Codex +0.12). 11 of its 91
-runs ended on API refusals; without them, post hoc, it is +0.42 [+0.32, +0.52] (Table~\ref{tab:track3}). The case for this agent is an open model that runs where
+runs ended on API refusals; without them, post hoc, it is +0.42 [+0.32, +0.52] (Table~\ref{tab:metrics}). The case for this agent is an open model that runs where
 the case data cannot leave, with a measured, reproducible gain from fine-tuning over its own base.
 
 \section{Analysis and limits}
@@ -351,7 +351,7 @@ Results marked seed 7 are single training seeds.
 found only by checking it. The original experiment-design check passed 8 of 9 proposed tests that fail stricter design
 screens. Our two LLM judges agree on the order of arms but not on the level of scores (problem framing 1.62 against
 2.90 for the same runs), so we report differences, never absolute scores, across judges. And AuditKIT was skipped,
-logged and not noticed in 11 of 12 Stage~2 development reports, because the evaluation runner's environment on one
+logged and not noticed in 11 of 12 Phase~2 development reports, because the evaluation runner's environment on one
 account lacked the AgentTune package that AuditKIT's replay imports (training, which uses AgentTune, was not
 affected); the reports looked complete. The audits were then run on the saved trajectories (a replay with no model
 call), and every evaluation job now stops if a required tool is missing.
@@ -497,9 +497,9 @@ trains every adapter (loss on the target call; LoRA and schedule as in Section~\
 building the model. The trainer imports it unconditionally, so no adapter could be trained without it.
 \textbf{AuditKIT} 1.1.3 (commit \texttt{71316da}): replays every recorded investigation through the guarded tools and
 scores its tool calls (replay mismatches, known tool names, redundant calls, looping, guards cleared). For eleven
-Stage~2 development reports it was skipped at run time and run retrospectively on the saved trajectories, written
+Phase~2 development reports it was skipped at run time and run retrospectively on the saved trajectories, written
 beside the untouched reports with their sha256 and the tool versions (zero replay mismatches); evaluation jobs now stop
-if AgentTune or AuditKIT cannot be imported. \textbf{CuratorKIT} 0.1.25 \citep{lexsi_curatorkit} was tested in Stage~1 for row curation and
+if AgentTune or AuditKIT cannot be imported. \textbf{CuratorKIT} 0.1.25 \citep{lexsi_curatorkit} was tested in Phase~1 for row curation and
 used for no reported model. Other models and software: the teacher Command A+ \citep{cohere2025commanda}, served
 from GGUF with llama.cpp \citep{llamacpp}, which also serves every student; Unsloth \citep{unsloth} and PEFT
 \citep{peft} for training and merging; MMLU \citep{hendrycks2021mmlu} and ARC-Challenge \citep{clark2018arc} for the
@@ -509,7 +509,7 @@ and the Codex CLI \citep{openai2026codex} as the other judge.
 \section{Reproducing}
 
 Pinned environments: \texttt{requirements.lock.txt} (Python), llama.cpp b12032, Aya Expanse 8B revision
-\texttt{5062468b}. Data: the teacher rows in the Stage~1 dataset (\texttt{two-eyed-ravens/aemon}), \texttt{python scripts/oneoff/composition\_rows.py},
+\texttt{5062468b}. Data: the teacher rows in the Phase~1 dataset (\texttt{two-eyed-ravens/aemon}), \texttt{python scripts/oneoff/composition\_rows.py},
 \texttt{python -m aemon.rows.recovery\_rows}. Train: \texttt{sbatch jobs/train\_base.sbatch} (NAME, HF\_REPO, HF\_REV,
 SEED, UNSLOTH=1). Evaluate: \texttt{sbatch jobs/screen\_bases.sbatch} (ADAPTER, ARMS, CASES). Judge:
 \texttt{python -m aemon.evaluation.judging.packets}, then \texttt{judge\_v1/run\_campaign.py}, then
@@ -646,7 +646,7 @@ Seed & A $-$ prompted 8B & Own-state corr.\ $-$ A \\
 \small
 \begin{tabular}{lcc}
 \toprule
-Company & A $-$ prompted 8B & A $-$ Stage~1 \\
+Company & A $-$ prompted 8B & A $-$ Phase~1 \\
 \midrule
 Biesse & +0.53 & +0.01 \\
 Brembo & +0.73 & +0.24 \\
@@ -674,18 +674,18 @@ Tomra & +0.44 & $-$0.00 \\
 Arm & Finished & Accepted & Calls & Seconds \\
 \midrule
 Prompted 8B & 2/96 & 79.8\% & 1,135 & 73 \\
-Stage~1 system & 82/96 & 91.2\% & 44 & 105 \\
+Phase~1 system & 82/96 & 91.2\% & 44 & 105 \\
 A (fine-tuned 8B) & 81/96 & 92.4\% & 44 & 125 \\
 A at 4 bits, 8 at once & 79/96 & 90.7\% & 40 & 332 \\
 Claude Haiku 5.5 & 70/91 & 87.2\% & 25 & 49 \\
 \bottomrule
 \end{tabular}
-\caption{Track 3 metrics on test set 3: task success; tool-call accuracy (accepted over all calls); calls per finished run; median model seconds per run (different hardware per arm, so rough; the 4-bit arm's 8 runs share one GPU).}
-\label{tab:track3}
+\caption{Agent metrics on test set 3: task success; tool-call accuracy (accepted over all calls); calls per finished run; median model seconds per run (different hardware per arm, so rough; the 4-bit arm's 8 runs share one GPU).}
+\label{tab:metrics}
 \end{table}
 
 \paragraph{Distinct runs.} Decoding is greedy, so the second attempt at a case often repeats the first: of 96 runs, A
-has 81 distinct, the Stage~1 system 88, the prompted 8B 54. Identical runs share one blind packet and one judgment;
+has 81 distinct, the Phase~1 system 88, the prompted 8B 54. Identical runs share one blind packet and one judgment;
 intervals are over the twelve companies, so repeats do not narrow them. All 15 of A's unfinished runs end on the same
 refusal: \texttt{finish} citing a simulated result as evidence.
 
@@ -694,11 +694,11 @@ development differences of about 0.1 between two fine-tuned agents, read by one 
 rather than \emph{no effect}: the pooled data conditions (+0.02 and $-0.03$) are of this kind, while fine-tuning
 (+0.79) and the guards ($-0.48$ held out) are far larger.
 
-\paragraph{Judge agreement on test set 3.} Over all 288 runs the two judges' scores have Spearman 0.78 (Stage~1's
+\paragraph{Judge agreement on test set 3.} Over all 288 runs the two judges' scores have Spearman 0.78 (Phase~1's
 tests, with a different Codex model: 0.94 and 0.95) and differ by 0.45 per run on average. Most of that difference is a level offset: Claude Code
-scores every arm about 0.45 lower than Codex (A 1.43 against 1.98, Stage~1 system 1.37 against 1.79, prompted 8B 0.82
+scores every arm about 0.45 lower than Codex (A 1.43 against 1.98, Phase~1 system 1.37 against 1.79, prompted 8B 0.82
 against 1.19), so both judges give the same ordering of arms and the same sign for every comparison. Within an arm
-they agree only weakly on which run is better (Spearman 0.31, 0.47 and 0.38). Stage~1's tests compared arms much
+they agree only weakly on which run is better (Spearman 0.31, 0.47 and 0.38). Phase~1's tests compared arms much
 further apart, which raises agreement over all runs. We therefore report differences between arms, averaged over the
 judges, and do not read single-run scores.
 

@@ -6,4 +6,4 @@ cfc5d39cb0ba58457b39800d434f28dd54a4d2f1	cf0b8fb87ab8cf633ab9b158dea117f29232e46
 1d177d9ab0f6225a5a75eb87ef3e2be4f84700aa	27ab5c118c2f837bd4c3bbdb5c7323b2d0d830ef	README: the problem, how the agent works, diagrams, charts and screenshots
 e02c0adf2d66fb1be6a3e68651212bdf7faed4da	87ab854940681dbd703ff647bf4fd3a8d9cbba7a	README: results, how it works, how to run and reproduce
 94822c032ca3ac748c0eb7e0cb2e1c7a4a901ddd	79d70eea3920c948f11a23b50973d378087e34ca	Cost comparison against closed models, submission abstract
-dc7796fb690edf76efc356416308d343814c8c31	5e53803eb051cac3524e9a08cb455668c7aac515	Two-eyed Ravens, Lexsi Track 3: a strategy-investigation agent distilled into Tiny Aya Global with AgentTune, evaluated with AuditKIT and two blind judges
+dc7796fb690edf76efc356416308d343814c8c31	5e53803eb051cac3524e9a08cb455668c7aac515	Two-eyed Ravens: a strategy-investigation agent distilled into Tiny Aya Global with AgentTune, evaluated with AuditKIT and two blind judges

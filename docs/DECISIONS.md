@@ -10,21 +10,19 @@ Decided November 2, 2026.
 
 **Options considered.** Aya Expanse 32B, a fallback Cohere model, or Claude. Hatem offered Claude as the teacher and said it was probably the better teacher. An outside reviewer also proposed it, with a provenance record in place of the block.
 
-**Decision.** Claude is not the teacher. Aya Expanse 32B was tried first, and its runs were rejected: it follows the workflow, but its reasoning stayed weak even with a stricter prompt (`reviews/teacher_review/`). Hatem asked for another teacher if it was bad, so Command A+ is now under test. It is a Cohere model, Apache 2.0, and not on the permitted list. Lexsi confirmed on November 2 that it is allowed, as Hatem reported.
+**Decision.** Claude is not the teacher. Aya Expanse 32B was tried first, and its runs were rejected: it follows the workflow, but its reasoning stayed weak even with a stricter prompt (`reviews/teacher_review/`). Hatem asked for another teacher if it was bad, so Command A+ is now under test. It is a Cohere model, Apache 2.0.
 
 **Why not Claude.** Anthropic's commercial terms, section D.4, say the customer may not "access the Services to build a competing product or service, including to train competing AI models or resell the Services except as expressly approved by Anthropic" (https://www.anthropic.com/legal/commercial-terms, read November 2, 2026). Training a published language model on Claude's trajectories falls within that on the plain reading. Whether a small adapter truly "competes" is arguable, but that is Anthropic's to answer.
 
 **Two separate questions.** Whether to use a model is Hatem's decision. Whether its licence or service terms allow training on its output is checked here, because that is what this project's code does.
 
-**What the organizers said.** Hatem reported Lexsi's reply on November 2 as "they said using antrhopic is ok", and later "lexsi said we can use claude". The question he sent asked about Claude for evaluation and harness tests only, with none of its output used for training, so the reply covers that use.
-
-**Where each candidate stands.** Claude: eligible for evaluation, and excluded from training by its provider terms, a question Hatem has closed. Aya Expanse 32B: eligible as a listed model, licence CC-BY-NC, rejected on quality. Command A+: licence Apache 2.0, so its provider terms allow it, and Hatem confirmed on November 2 that it may be used. It is the chosen teacher, subject to the behavioural review and the protocol gates.
+**Where each candidate stands.** Claude: used for evaluation only, and excluded from training by its provider terms, a question Hatem has closed. Aya Expanse 32B: a Cohere model, licence CC-BY-NC, rejected on quality. Command A+: licence Apache 2.0, so its provider terms allow it, and Hatem confirmed on November 2 that it may be used. It is the chosen teacher, subject to the behavioural review and the protocol gates.
 
 **What the weights hash does.** It identifies which checkpoint produced a run, so a label cannot launder an episode. It does not grant permission: permission is recorded here, and `TEACHER_WEIGHTS` only enforces it. An API teacher would need its model version, prompts, request ids and outputs recorded instead.
 
 **Reported approval.** On November 2 Hatem reported an email from Anthropic saying this use is fine, because the model is neither commercial nor competing. He then pasted this text:
 
-> In this scenario, you may use Claude to generate teacher demonstrations for fine-tuning Tiny Aya Global for your Lexsi hackathon project, subject to the applicable service terms. Please document the origin of the generated demonstrations and evaluate the resulting model independently.
+> In this scenario, you may use Claude to generate teacher demonstrations for fine-tuning Tiny Aya Global for your [...] project, subject to the applicable service terms. Please document the origin of the generated demonstrations and evaluate the resulting model independently.
 
 **Status: dropped by Hatem on November 2, so the policy is unchanged.** The paste has no sender, date or signed name, so its origin cannot be confirmed from it. It is subject to the service terms, which include D.4, it does not mention D.4 or competing models, and it does not cover publishing the adapter or dataset.
 
@@ -654,7 +652,7 @@ now informed the diagnosis. The frozen scores stand.
 
 ## 2026-11-08: public repository and release policy
 
-At Hatem's request the code is public at https://github.com/HatemSaadallah/lexsi-strategy-agent (Apache 2.0), made by
+At Hatem's request the code is public at https://github.com/HatemSaadallah/aemon (Apache 2.0; renamed on 11 November), made by
 `scripts/build_public_repo.py` from this repository: no history, no copies of the source papers (`papers/`,
 `sources/`), every dossier excerpt cut to its first sentence of at most 25 words wherever it appears (Hatem's policy;
 the agent's own exact-sentence quotes stay), and the cluster account, login host and home folder replaced by
@@ -1280,8 +1278,8 @@ unchanged; the version 3 numbers are reported in the paper as a labelled explora
 ## 2026-11-11: repositories renamed to aemon; history rewritten without the Claude co-author line
 
 Hatem: "rename the repo to aemon ... both public and private, and dont include claude in the contributors". The public
-repository is now https://github.com/HatemSaadallah/aemon (was lexsi-strategy-agent) and the private one
-https://github.com/HatemSaadallah/aemon-dev (was lexsi-ai-hackathon); GitHub redirects the old URLs. Every commit
+repository is now https://github.com/HatemSaadallah/aemon and the private one
+https://github.com/HatemSaadallah/aemon-dev (both under earlier names before); GitHub redirects the old URLs. Every commit
 message on every branch and tag of both was rewritten to drop tool-generated trailer lines, then
 force-pushed. **File contents are unchanged; only commit IDs changed.** Earlier entries,
 reports and run records cite the old IDs (for example the final test's runner code d3aa608, now 2fb09e7, and test set
@@ -1901,7 +1899,7 @@ Nothing was rerun or rejudged, and the registered numbers are unchanged.
 - **Length.** Everything after the second test moved to `docs/FINAL_SYSTEM.md` (README 59 KB → 44 KB), with a summary
   table in its place; the teacher audit (74% of its recommendations use a number from no source) moved next to the
   result.
-- **Presentation, after a second review** (Hatem: "this is a hackathon not a scientific research"): the README now
+- **Presentation, after a second review**: the README now
   leads with what the agent is for (an auditable first pass, run locally), and with efficiency (61 calls per finished
   investigation against 242; refused calls 14% of calls against 29%; 8% with the loop guards). Detailed intervals for
   the later systems, per-company losses and the Simonelli critique live in `docs/FINAL_SYSTEM.md`, the paper and this log
@@ -2009,23 +2007,22 @@ these failures are not rate limits.
   comparison* was already honest after the Haiku result; the licence (CC-BY-NC 4.0) now sits next to the first "open"
   in the README, model card and abstract; (4) *demo before chronology*: the app section moved to the top matter;
   (5) *labels*: done since the snapshot; the efficiency metric now says refused calls are included; (6) *one job per
-  page*: the article is rewritten as a story within Lexsi's nine sections (kickoff slide 29; the website's rules add
+  page*: the article is rewritten as a story in nine sections (adding
   the metrics and why, the rationale for data and models, before-and-after on more than one metric, and an ROI
   comparison), with a "why these metrics" paragraph before the results in both the README and the article.
-  The website now gives the deadline as 15 November 2026, 11:59 PM AoE.
 
-## 2026-11-15: the article checked against Lexsi's write-up checklist
+## 2026-11-15: the article checked against a write-up checklist
 
-Lexsi published a write-up checklist (required, optional and track-dependent items). The article kept its nine sections
-and gained the required front matter (one-line claim; tracks and problem statements as a numbered list, 3 and 7, with 2
-measured; an abstract under 500 words, 495; headline before → after; base model and method in one line; a "for judges:
-one minute" box), a why-this-problem paragraph, the Track 3 dataset items (languages, English only; the leak check,
+The article was checked against a write-up checklist (required and optional items). It kept its nine sections
+and gained the required front matter (one-line claim; the problems addressed as a list, with efficient trajectories
+measured; an abstract under 500 words, 495; headline before → after; base model and method in one line; a "one
+minute" box), a why-this-problem paragraph, the dataset items (languages, English only; the leak check,
 splits by company with no embedding or MinHash check and why; the tool environment and trajectories; no retention
 benchmark, declared), an explicit metric list with directions and the judge check, a training-setup table (version 1:
 LoRA 16/32/0.05 on all linear layers, 1e-4, cosine, effective batch 4, 2 epochs, 1,971 steps; version 3: 2.5e-5, one
 epoch, 10% warm-up), compute used and cost per 1,000 investigations ($32 self-hosted, $8.40 Haiku measured, $250 Opus
 measured), an expected before → after table in section 8 labelled as a forecast, and in section 9 reproduction
-(requirements, layout, commands), a declaration that no work predates the hackathon (first commit 1 November 2026), an
+(requirements, layout, commands), a declaration that no work predates the project (first commit 1 November 2026), an
 LLM usage statement, references and an appendix of prompt and rubric links. Not added, pending the authors: author
 contributions and an approximate share for the LLM usage statement.
 
@@ -2041,7 +2038,7 @@ evenly) and 300 ARC-Challenge test items, zero-shot, scored by the most probable
 log-probabilities (`scripts/bench/`, `jobs/retention.sbatch`; items sha256 7ce21200…); the result is reported whichever
 way it goes, with a 95% bootstrap interval over items on the paired difference; a first run that parsed a generated
 reply instead (job 766356) is discarded because the base model answered 411 of 800 items without a letter, a format
-failure rather than a capability one, which the log-probability scoring removes; (3) the **Track 3 metrics by name**
+failure rather than a capability one, which the log-probability scoring removes; (3) the **agent metrics by name**
 (task success, tool-call accuracy, latency) per company and per test, from the saved runs
 (`scripts/release/track3_metrics.py`, `reports/track3_metrics.json`), in both documents; (4) the README's opening and
 tiles now carry the **company-level interval** (0.44 to 1.23, company-cluster t) beside +0.83 and label the final
@@ -2283,10 +2280,10 @@ the compact prompt writes weaker revisions (1.41 against 2.33 under the staged p
 against 1.71). So the routed design is worth carrying forward only with fewer refusals, which is what round 3b's
 recovery rows target; the combination (3b's adapter, this route) is the next screen once 3b finishes.
 
-## 2026-11-19, 15:00: Lexsi next stage; student moves from Tiny Aya Global (3.35B) to Aya Expanse 8B
+## 2026-11-19, 15:00: Phase 2 begins; student moves from Tiny Aya Global (3.35B) to Aya Expanse 8B
 
-We qualified for the next Lexsi stage. Hatem: "let's put the startup thing aside, lexsi is still on", "we still need
-to abide by their rules, I want to switch from 3B tiny aya to 8B tiny aya", "and do the actual training". There is no
+Phase 2 begins. Hatem: "let's put the startup thing aside", "I want to switch from 3B tiny aya to 8B tiny aya",
+"and do the actual training". There is no
 8B Tiny Aya (every Tiny Aya on the Hub is 3.35B); the 8B Aya with a text model is Aya Expanse 8B (CohereLabs,
 revision 5062468b, model type `cohere`, CC-BY-NC-4.0 like Tiny Aya), so it is the new student. The startup jobs
 (round 3b retrain and its screens) were cancelled to free the GPUs.
@@ -2298,7 +2295,7 @@ every weight loads, the LoRA layers, row lengths in its tokenizer against its 8,
 Then the adapter is converted to GGUF and screened against version 1 (1.88) and the prompted Aya Expanse 8B on the
 development cases with the guards, same blind judge.
 
-## 2026-11-19, 16:50: Aya Expanse 8B probe passed; Stage 2 training and the rule (set before any result)
+## 2026-11-19, 16:50: Aya Expanse 8B probe passed; Phase 2 training and the rule (set before any result)
 
 Probe (job 775854): `CohereForCausalLM`, no missing, unexpected or mismatched weights; LoRA on all linear layers wraps
 224 modules (q, k, v, o, gate, up, down in 32 blocks), 41,943,040 trainable parameters; Cohere's chat template. The
@@ -2407,10 +2404,10 @@ three GPU prices of the version 1 table, cache share, finished runs and refused 
 finishes at least as many runs as bf16 at one slot, within 3 of 45; the fastest such setting then gets the blind judge.
 Speculative decoding from the prompt is next if the server build supports it (the tools job prints its flags).
 
-## 2026-11-19, 21:20: Stage 2 deliverable, two reviews of the plan, and Hatem's choices
+## 2026-11-19, 21:20: Phase 2 deliverable, two reviews of the plan, and Hatem's choices
 
-Stage 2 (organisers' email): a short paper in the latest EMNLP template, under 6 pages plus up to 6 pages of appendix,
-due 24 November 11:59 PM AoE (25 November 12:59 Milan). Two outside reviews of the plan were checked against the repo;
+Phase 2 deliverable: a short paper in the latest EMNLP template, under 6 pages plus up to 6 pages of appendix,
+due 25 November 12:59 Milan time. Two outside reviews of the plan were checked against the repo;
 what holds:
 - **Campaigns are kept apart.** 1.48 against 0.65 is the frozen first test, mean of two judges; 1.88, 0.88 and 1.41
   are development screens with one judge (codexsol170). They never share a column.
@@ -2480,7 +2477,7 @@ four; Gühring here reaches four). Earlier freezes unchanged (digests recomputed
 Freeze (`docs/test3_freeze.json`, `tests/test_test3_freeze.py`): digest 8570f7a6…, 5 companies, 10 cases, 99 records.
 Run once, on Monday 23 November afternoon: the configuration chosen on development only (adapter, guards, decision model
 if adopted), the prompted Aya Expanse 8B with the same scaffold, and version 1 (Tiny Aya 3.35B); 3 attempts per case,
-30 runs per arm; judged blind by codexsol170 and by Claude (Stage 1 settings and qualification), reported per judge and
+30 runs per arm; judged blind by codexsol170 and by Claude (Phase 1 settings and qualification), reported per judge and
 as the mean, paired by run, intervals by resampling cases; nothing about test set 3 is changed after this entry.
 
 ## 2026-11-19, 23:41: test set 3 refrozen at 12 companies with signed evidence (before A's scores were opened)
@@ -2556,8 +2553,8 @@ Run B's recovery rows are rule-built, a separate source labelled `recovery-rule`
 
 **Second teacher.** Two reviews suggest Qwen as an alternative teacher. Checked on the Hub: Qwen3.8-27B (Apache 2.0,
 model type `qwen3_5`, the architecture our llama.cpp build already serves; Unsloth GGUF available) and
-Qwen3.5-122B-A10B (Apache 2.0, MoE, needs an 80 GB slice at 4-bit). Lexsi permits other models as teachers while the
-trained agent stays Cohere's. First comparison: Qwen3.8-27B (Q8_0 on a 40 GB slice) and Command A+ answer the same
+Qwen3.5-122B-A10B (Apache 2.0, MoE, needs an 80 GB slice at 4-bit). Other models may serve as teachers; the
+trained agent stays a Cohere model. First comparison: Qwen3.8-27B (Q8_0 on a 40 GB slice) and Command A+ answer the same
 student failure states from the recovery round under the same correction protocol; compared on acceptance by the
 tools, the blind judge's view of a sample, and evidence-kind accuracy. Only if Qwen is at least as good does a matched
 adapter follow (same states, same token budget, seed 7). Qwen's weights are added to the permitted-teacher list
@@ -2585,7 +2582,7 @@ prompted Aya Expanse 8B on the compact prompt, with the same guards, context, bf
 finished (39 repeated errors, 2 turn limit), 265 refused calls, most of them a position stated before the favoured
 theory was challenged (140) and a simulated result cited in finish (51). Blind quality (codexsol170, 34 packets): 1.29.
 A minus it, paired by run: **+0.73 [+0.60, +0.85]**, ahead at all 6 companies (+0.51 to +0.93); finished 39 against 4.
-By dimension the gap is largest where Stage 1's student was weakest: recommendation 1.16 against 0.09, revision 2.33
+By dimension the gap is largest where Phase 1's student was weakest: recommendation 1.16 against 0.09, revision 2.33
 against 0.30, distinct theories 2.69 against 1.38, problem framing 2.36 against 1.40. Against the prompted 8B under
 its best prompt (staged, 1.41) the gain is +0.61 [+0.50, +0.72]; both are reported, the matched one as the primary
 "does fine-tuning help" row. The decision-model arm of this job follows.
@@ -2693,7 +2690,7 @@ reviews, adopted).
    companies and attempts, not between training runs; uncertainty with company dependence kept (12 companies,
    t-interval over company means and a company bootstrap); attempts and seeds are not counted as independent companies.
    *Primary comparison:* the chosen fine-tuned 8B against the unfine-tuned 8B on the same scaffold. *Secondary:*
-   against the Stage 1 system; development shows +0.14 to +0.31, and with 12 companies the test reliably detects only
+   against the Phase 1 system; development shows +0.14 to +0.31, and with 12 companies the test reliably detects only
    gaps of about 0.3, so this comparison may well be inconclusive, and the paper says so before the run.
 6. *Claims.* "Fine-tuning on the teacher's trajectories improves investigation quality" is the supported result.
    "The gain comes from learning the teacher's procedure" is an explanation the comparisons do not isolate
@@ -2725,7 +2722,7 @@ trajectories (a replay of the recorded tool calls; no model call is made).
 calls, looping), AuditKIT's number is the one reported, and any difference from the harness count, with both
 definitions and denominators, is reported in the appendix. Counts AuditKIT does not compute (runs finished, guard
 refusals by kind, simulated results cited as evidence) stay harness counts and are named as such.
-*Checks done:* Stage 1 is unaffected (all 152 earlier reports with an AuditKIT section were audited during the run;
+*Checks done:* Phase 1 is unaffected (all 152 earlier reports with an AuditKIT section were audited during the run;
 none logged a skip). Training used AgentTune: the trainer imports AgentTune's distillation trainer unconditionally
 (src/aemon/training/train.py), so no training job could have run without it; on Nour's account training ran in
 env_unsloth (AgentTune 1.1.3).
@@ -2741,7 +2738,7 @@ rubric rows for evidence judgement and recommendation (0 to 3, or not applicable
 kept outside the repository (`~/lexsi-backup/judge_keys/hand_check_key.json`). Reported per dimension: exact
 agreement, agreement within one point, Spearman correlation and the level difference (judge minus hand), overall and
 by arm (`scripts/judge_check/agreement.py`). One scorer, 30 packets: a check on the judge, not a human benchmark.
-Also added to the paper today (no new runs): the effect at two model sizes (Stage 1 test and Stage 2 development,
+Also added to the paper today (no new runs): the effect at two model sizes (Phase 1 test and Phase 2 development,
 reported side by side, not pooled), per-seed fine-tuning gains, an over-caution column (no arm declines a test or ends
 "insufficient evidence"; every fine-tuned arm proposes a test on all 6 runs of the two cases labelled as not
 warranting one), test set 3's freeze commit and hash with the nearest training or development record (character n-gram
@@ -2889,7 +2886,7 @@ justification names something in the state that the call acts on). Then rows fro
 correction rows), trained at seed 7 with A's schedule, screened on development with the guards arm. Exploratory, one
 seed, not eligible for test set 3 (14:05 point 1); reported against A at seed 7, paired by run.
 
-**Retrospective AuditKIT done (19:13, job 780733).** The 11 Stage 2 reports whose run skipped AuditKIT were
+**Retrospective AuditKIT done (19:13, job 780733).** The 11 Phase 2 reports whose run skipped AuditKIT were
 audited from their saved trajectories; each audit is a separate file beside the untouched report
 (`experiments/screen/*.auditkit.json`), carrying the input report's sha256 (all 11 match the local reports that were
 judged), AgentTune 1.1.3 and AuditKIT 1.1.3, and the code revision. Replay mismatches: 0 in all 11. A seed 11's
@@ -2901,8 +2898,8 @@ the same agent produce the same run (decide_kind not intervening), they share a 
 campaign: 75 packets twice, the two judgments differing by 0.13 on average (the judge's own noise). The report kept
 whichever line came last, so an arm's mean shifted slightly when a later campaign was appended (A seed 11: 2.153, then
 2.177). `aemon.evaluation.judging.report` now combines all of a packet's judgments by their mean, independent of line
-order; the single 'judgment' field keeps its old meaning, so Stage 1's frozen release scripts are unchanged. Every
-Stage 2 comparison was recomputed (`experiments/screen/judging/recomputed/`, table.txt): all move by at most 0.02 and
+order; the single 'judgment' field keeps its old meaning, so Phase 1's frozen release scripts are unchanged. Every
+Phase 2 comparison was recomputed (`experiments/screen/judging/recomputed/`, table.txt): all move by at most 0.02 and
 no conclusion changes. Changed at two decimals: A seed 11 against the prompted 8B +0.88 [+0.75, +1.00] (was +0.86),
 against version 1 +0.29 (was +0.27), against A seed 7 +0.15 (was +0.14), A seed 11's mean 2.17 (was 2.15); B minus A
 at seed 11 **−0.20 [−0.36, −0.06]** (was −0.18 [−0.34, −0.05]; B's exclusion under 14:12 (a) stands); B minus A at
@@ -2919,7 +2916,7 @@ one); bf16 at 16: 84.6/h, $0.0208; Q8_0 at 4: 73.8/h, $0.0239. Claude Haiku 5.5 
 investigation. So, as measured and priced, the self-hosted agent costs about 2.2 times Haiku per investigation; break-even
 is about $0.79 per GPU hour at the best throughput (the low aggregator price is $0.89). Quantization does not lower
 the finish rate in these runs (Q8_0 finished 15 of 15 at one at a time against bf16's 12), but quality per precision was
-not judged, and Haiku's quality on these cases was not judged in Stage 2: this is cost per investigation, not cost at
+not judged, and Haiku's quality on these cases was not judged in Phase 2: this is cost per investigation, not cost at
 equal quality.
 
 **Scheduling (19:55): A seed 13's screen moved ahead.** Its job on Hatem's account (779177) stayed pending
@@ -2933,13 +2930,13 @@ the move protects.
 **Registered (20:01; Hatem: "for the final test we'll use 2 judges"; before any test set 3 run): the two
 judges for test set 3 and how they combine.** Judges: `codexsol170` (gpt-6-sol, codex-cli 0.170.0) and `claudecode`
 (claude-opus-5-5, effort medium, Claude Code CLI print mode on the subscription login, no API key), the pair used on
-Stage 1's test set 2, each under its existing scoring qualification (`reports/judge/codexsol170_score_qualification.json`,
+Phase 1's test set 2, each under its existing scoring qualification (`reports/judge/codexsol170_score_qualification.json`,
 `reports/judge/claudecode_score_qualification.json`), the frozen judge prompt and rubric (judge-v1), one blind
 shuffled packet set for all three arms, keys outside the repository until both judges finish. *Primary score of a
 run:* the mean of the two judges' run scores (each the mean of its judged dimensions, unreached dimensions 0; a packet
 judged more than once by one judge takes that judge's mean, as of 19:2x). Runs one judge could not score validly are
 listed and left out of the primary comparison, never re-judged selectively. *Reported:* the primary comparisons
-(fine-tuned A against the prompted 8B; secondary, against the Stage 1 system) with the company-level interval of 14:05,
+(fine-tuned A against the prompted 8B; secondary, against the Phase 1 system) with the company-level interval of 14:05,
 each judge's own comparison beside it, and the judges' agreement (Spearman on runs, mean absolute difference). If the
 two judges disagree in sign on the primary comparison, that is reported as such, not resolved by picking one.
 *Cost:* `claudecode` runs on the subscription, so no per-token charge is expected; if it cannot run (login or usage
@@ -2949,15 +2946,15 @@ Hatem and approved.
 **Test set 3 tooling prepared (21:08; nothing run, test set 3 not opened).** `scripts/test3/analyze.py`
 implements the registered reading (mean of the two judges, Eq. 3's company t-interval with a company bootstrap and the
 case bootstrap beside it, each judge's comparison, agreement, sign disagreement flagged, unscored runs listed); run on
-Stage 1's two-judge test set 2 it reproduces the published numbers (+0.518; company t [0.253, 0.782] against
+Phase 1's two-judge test set 2 it reproduces the published numbers (+0.518; company t [0.253, 0.782] against
 [0.25, 0.78]; company bootstrap [0.294, 0.746] against [0.29, 0.75]; Spearman 0.954, mean absolute difference 0.295),
 `experiments/test3/validation_on_stage1_test2.json`. `scripts/test3/preflight.sh REV` checks, read-only, both
 accounts' code copy, test set 3 files against the local freeze, llama.cpp, the environments' AgentTune and AuditKIT,
-A's seed-7 adapter (sha256 490d47e3d607c193..., identical on both accounts) and the Stage 1 system's files; it passes
+A's seed-7 adapter (sha256 490d47e3d607c193..., identical on both accounts) and the Phase 1 system's files; it passes
 against code copy e3a19cc. `scripts/test3/run_test3.sh REV` submits the three registered arms (48 cases × 2
 attempts; the two 8B arms differ only in the adapter, as on development), waits, builds one blind packet set, runs
 both judges and the analysis. Two job fixes it needed: the screen job now takes SPLIT (it always loaded development
-cases), and the Stage 1 system's job (eval_switch) now checks the required tools and audits in-job. Monday needs a
+cases), and the Phase 1 system's job (eval_switch) now checks the required tools and audits in-job. Monday needs a
 fresh deploy of the code with these fixes, then the preflight against it.
 
 **Seed 13 judged (22:48); A meets the eligibility condition; B's rule fully evaluated.**
@@ -3014,24 +3011,24 @@ infrastructure one; with B seed 11's loops at one company, B's data gives agents
 and schedules, so its seed-7 gain was fragile. Condition (d) of B's rule (14:12) fails as well (−1.36 against the
 required +0.09): B fails (a), (b), (c) and (d). Nothing changes for test set 3 (A).
 
-**Is the gain more than finishing? (01:56; pasted review, adopted.)** Stage 1's reached-only comparison
+**Is the gain more than finishing? (01:56; pasted review, adopted.)** Phase 1's reached-only comparison
 (each pair compared only on the dimensions both runs were scored on; `scripts/paper/shared_stages.py`) on the 8B
 development results, one judge: A against the prompted 8B, full **+0.73, +0.87, +0.77** at seeds 7, 11, 13; shared
 stages only **+0.60 [+0.46, +0.73], +0.73 [+0.61, +0.85], +0.62 [+0.54, +0.68]** (45 of 45 pairs share stages; 7.2 to
 7.3 of 9 dimensions on average). About 0.13 to 0.15 of the gain is finishing more of the procedure; the rest is
-better work on the stages both reach. Against the Stage 1 system unchanged (+0.15, +0.29, +0.19).
+better work on the stages both reach. Against the Phase 1 system unchanged (+0.15, +0.29, +0.19).
 **Registered now, before any test set 3 run: a secondary analysis for test set 3**, the same shared-stages comparison
-per judge, then averaged over the two judges (as Stage 1), with the company t-interval; reported beside the primary,
+per judge, then averaged over the two judges (as Phase 1), with the company t-interval; reported beside the primary,
 never in place of it.
 **Also registered (pasted review):** results that arrive after the eligibility cutoff or with one seed (the decision
 head, the recovery-round retrain) go in the appendix as exploratory, whatever they score; the "two sizes" paragraph
 claims only that direction and rough size agree until test set 3 gives an 8B test result to compare with the 3B one.
 
-**Public release of Stage 2 (01:59; Hatem's choices).** Pushed to the public repository (HatemSaadallah/aemon)
+**Public release of Phase 2 (01:59; Hatem's choices).** Pushed to the public repository (HatemSaadallah/aemon)
 only after test set 3 is run and in the paper, and after Sunday's 1:1 says whether the submission must be anonymous.
 Contents: code, the paper (PDF and LaTeX), test set 3's data, all development and test reports with blind packets and
 judge predictions, and both hand-check exports. Built with `scripts/release/build_public_repo.py` (no history,
-identifiers replaced, working notes dropped). The Stage 2 decision log is published with the judges named (they are
+identifiers replaced, working notes dropped). The Phase 2 decision log is published with the judges named (they are
 the instruments) and the notes that an AI assistant reviewed a design reworded to what was checked. Nothing is pushed
 before Hatem's go.
 
@@ -3155,7 +3152,7 @@ Against A with all guards (2.01 on the latest merge, `stage2w_all`; 39 of 45 fin
 | none (no guards; primary row) | −0.44 [−0.67, −0.24] | 21 | 263 | 28 |
 | minus_repeats (refuse repeats, no resampling) | −0.50 [−0.72, −0.32] | 13 | 328 | 31 |
 | routed (base model for position, update, conclude) | −0.20 [−0.30, −0.11] | 18 | 197 | 42 |
-| staged_prompt (Stage 1's staged prompt, not compact) | −0.20 [−0.32, −0.07] | 26 | 62 | 17 |
+| staged_prompt (Phase 1's staged prompt, not compact) | −0.20 [−0.32, −0.07] | 26 | 62 | 17 |
 | minus_quote (quote menu off) | −0.06 [−0.13, +0.01] | 35 | 162 | 35 |
 | minus_ledger (grounded-beliefs ledger off) | −0.01 [−0.07, +0.04] | 40 | 133 | 35 |
 | minus_budget (budget guard off) | +0.01 [−0.00, +0.04] | 39 | 148 | 35 |
@@ -3240,7 +3237,7 @@ teacher corrections of the student's own failure states (and A's 51), seed 7: 36
 on repeated errors, 72 refused calls (146), median 28 turns (35); 36 packets. Quality **2.12 against A seed 7's 2.01:
 +0.12 [+0.02, +0.21]**, higher at 5 of 6 companies (Hellberg −0.06); by dimension, causal mechanism 2.91 against
 2.57, problem framing 2.71 against 2.33, recommendation 1.36 against 1.17, experiment design 1.31 against 1.16,
-revision 2.15 against 2.31, the rest within ±0.11. Against the prompted 8B +0.83 [+0.73, +0.92]; against the Stage 1
+revision 2.15 against 2.31, the rest within ±0.11. Against the prompted 8B +0.83 [+0.73, +0.92]; against the Phase 1
 system +0.24 [+0.15, +0.33]; against B seed 7 −0.07 [−0.19, +0.07]. Caution, registered before reading it (the 21
 November late-runs rule): one training seed, and B's recovery rows also gained at seed 7 (+0.17) and did not replicate
 (pooled +0.02), so this is a direction worth a three-seed test, not a finding. It cannot change test set 3 (A is
@@ -3326,10 +3323,10 @@ no result.
 
 **Hugging Face: a new organisation with credits, and Hatem's choices (04:05 Sunday).** Hatem was invited into
 `twoeyedravens` (Two-eyed Ravens; 3 members; about $100 of credits, balance visible only on its billing page), distinct
-from `two-eyed-ravens`, which holds the published Stage 1 model and dataset. His choices: (1) Stage 2's artifacts
+from `two-eyed-ravens`, which holds the published Phase 1 model and dataset. His choices: (1) Phase 2's artifacts
 (A's adapter, training rows, development reports, blind packets and judgments) go to `twoeyedravens` **public now**;
 test set 3's data stays private until Monday's run, so the test cannot leak before it is run; files are scrubbed as
-for the GitHub release (no personal data or paths, no notes about AI assistants' work). (2) Stage 1's model and
+for the GitHub release (no personal data or paths, no notes about AI assistants' work). (2) Phase 1's model and
 dataset are **copied** to `twoeyedravens` and also kept in `two-eyed-ravens`. (3) Credits: a demo Space running A on
 an L4 that sleeps when idle, and a free CPU Space to browse every development run and judgment. Running part of test
 set 3 on Hugging Face hardware is **not** done (Hatem: "skip the monday set up"): all three arms stay on the cluster's
@@ -3357,14 +3354,14 @@ Development is complete.
 against every registered condition, and every development result is in, so no other configuration can become
 eligible). Preflight on code e3a19cc passed all 16 checks: test cases and dossier identical on both accounts to the
 frozen local files (digest 068261a9), A's seed-7 adapter identical on both (490d47e3...), AgentTune and AuditKIT in
-both environments, the Stage 1 system's files present. The full configuration is `docs/test3_config.json`, committed
+both environments, the Phase 1 system's files present. The full configuration is `docs/test3_config.json`, committed
 here before the run. Arms, 48 cases x 2 attempts: A (Nour's account), the prompted 8B on the same scaffold and the
-Stage 1 system (Hatem's account); one blind shuffled packet set; both judges; `scripts/test3/analyze.py` as registered.
+Phase 1 system (Hatem's account); one blind shuffled packet set; both judges; `scripts/test3/analyze.py` as registered.
 
 **Test set 3, first attempt cancelled; rerun on a fresh deploy (13:50 Sunday).** The first attempt used code e3a19cc
 (the development screens' copy), but the screen job's split option (`SPLIT`, commit 9d42bad, Monday preparation) came
 after it: the A arm's runner was given test set 3's case names under the development split, found none and exited
-having run no investigation; the prompted arm had not started; the Stage 1 arm (whose job already took the split) had
+having run no investigation; the prompted arm had not started; the Phase 1 arm (whose job already took the split) had
 run 3 minutes. My error: the plan said to run on a fresh deploy, and I reused the old copy; the preflight did not check
 the split. Both remaining jobs were cancelled and every file of the attempt set aside unread
 (`runs/screen/test3_attempt1_cancelled/`, `runs/eval/test3_attempt1_cancelled/`, `experiments/test3/attempt1_cancelled/`);
@@ -3373,19 +3370,19 @@ so it moved on before the jobs ended; fixed with `ssh -n`. Fresh deploy 49fe311 
 and runner unchanged since e3a19cc); the preflight, now also checking the split, passed all 18 checks;
 `docs/test3_config.json` updated to 49fe311 and committed before the rerun. All three arms run again on this code.
 
-**Hugging Face access and the Stage 1 copy (14:03 Sunday).** Hatem re-authorised the local Hugging Face login with
-`twoeyedravens` ticked: role write, prepaid billing that can pay. Stage 1's model and dataset were copied as they are,
+**Hugging Face access and the Phase 1 copy (14:03 Sunday).** Hatem re-authorised the local Hugging Face login with
+`twoeyedravens` ticked: role write, prepaid billing that can pay. Phase 1's model and dataset were copied as they are,
 public, to `twoeyedravens/aemon` (10 files) and `datasets/twoeyedravens/aemon` (308 files); the originals in
 `two-eyed-ravens` are unchanged. Test set 3's rerun is running: A's first investigations were written with no runner
 error, so the split fix holds.
 
 **Everything moved to `twoeyedravens` (Hatem: "deploy everything to the new org because i want to delete the old
-one", 14:09 Sunday).** On Hugging Face: Stage 1's model and dataset copied (`twoeyedravens/aemon`), their cards'
-links pointed at the new org; Stage 2's adapter A and every development run and judgment published
+one", 14:09 Sunday).** On Hugging Face: Phase 1's model and dataset copied (`twoeyedravens/aemon`), their cards'
+links pointed at the new org; Phase 2's adapter A and every development run and judgment published
 (`twoeyedravens/aemon-8b`, model and dataset; built by `scripts/release/build_release_stage2.py`, 0 identifiers left, no
 test set 3 file, MANIFEST.json with sha256 of source and copy); a new collection holding both stages and the demo
 Space; and the organisation page (`spaces/twoeyedravens/README`, source `deploy/hf_org/README.md`, now covering
-Stage 2). Repository links (README, public README, cards, article text, Space README, paper) point to the new org;
+Phase 2). Repository links (README, public README, cards, article text, Space README, paper) point to the new org;
 this log keeps the old names as history. Not movable by API and left to Hatem: the posted article
 (blog/HatemSaadallah/aemon) links to `two-eyed-ravens`, so its links break once the old org is deleted unless edited
 by hand; deleting `two-eyed-ravens` also ends the redirects from the old names. The demo Space stays under Hatem's
@@ -3395,7 +3392,7 @@ account and is unaffected.
 14:25, 14:45); each is now its commit time (13:50, 14:03, 14:09). Hatem: keep `two-eyed-ravens` for now, for its
 redirects; it is not deleted, and its repos stay as they are alongside the copies in `twoeyedravens`.
 
-**Stage 2 paper published to the public repository (14:55 Sunday; Hatem: "Public repo, paper only, now").** Commit
+**Phase 2 paper published to the public repository (14:55 Sunday; Hatem: "Public repo, paper only, now").** Commit
 fbbecfc on github.com/Two-Eyed-Ravens/aemon (main) adds `docs/stage2/PAPER_STAGE2.pdf` with its LaTeX source and
 figures, everything up to now, with test set 3 marked pending; no other file changed. Scanned before the push: no
 cluster identifiers or home paths, no notes about AI assistants' work (the judges keep their names). Committed as
@@ -3404,7 +3401,7 @@ public snapshot follows after that, as planned.
 
 **Test set 3: runs complete, judging in parallel (17:31 Sunday).** All three arms ran on code 49fe311 with AuditKIT:
 finished investigations (mechanical, before any judgment) A 81 of 96, the prompted 8B on the same scaffold 2 of 96,
-the Stage 1 system 82 of 96. One blind shuffled packet set: 223 packets from 288 runs. Codex (codexsol170) started
+the Phase 1 system 82 of 96. One blind shuffled packet set: 223 packets from 288 runs. Codex (codexsol170) started
 from the run script; at Hatem's request the Claude Code judge (claudecode) runs at the same time on the same packets
 into the same output folder, instead of after it, which changes nothing in what either judge sees. Then
 `scripts/test3/analyze.py` as registered.
@@ -3421,34 +3418,34 @@ registered. Reported in the paper as a deviation. No result of test set 3 had be
 **TEST SET 3 RESULT (18:05 Sunday; read exactly as registered, `scripts/test3/analyze.py`; `experiments/test3/report.json`).**
 Twelve companies never used before, 48 cases, 2 attempts, 96 runs per arm, both judges (codexsol170 and claudecode),
 all 288 runs scored by both (the three claudecode answers that failed the instrument's format check were re-judged
-once at Hatem's request, all valid; recorded above as a deviation). Mean of judges per arm: **A 1.71, Stage 1 system
-1.58, prompted 8B on the same scaffold 1.01**; finished runs A 81, Stage 1 system 82, prompted 8B 2 (of 96).
+once at Hatem's request, all valid; recorded above as a deviation). Mean of judges per arm: **A 1.71, Phase 1 system
+1.58, prompted 8B on the same scaffold 1.01**; finished runs A 81, Phase 1 system 82, prompted 8B 2 (of 96).
 
 | Comparison (paired by case and attempt) | Mean of judges | Company t-interval (12) | Codex | Claude Code | Companies above 0 |
 |---|---|---|---|---|---|
 | **A minus prompted 8B** (primary) | **+0.70** | **[+0.61, +0.79]** | +0.79 [+0.66, +0.93] | +0.61 [+0.52, +0.70] | 12 of 12 |
-| A minus Stage 1 system | +0.12 | [+0.05, +0.20] | +0.19 [+0.04, +0.34] | +0.06 [+0.01, +0.11] | 10 of 12 |
+| A minus Phase 1 system | +0.12 | [+0.05, +0.20] | +0.19 [+0.04, +0.34] | +0.06 [+0.01, +0.11] | 10 of 12 |
 
 Company bootstrap: [+0.62, +0.78] and [+0.06, +0.19]; case bootstrap [+0.65, +0.76] and [+0.08, +0.17]. Secondary,
 shared stages only: +0.55 [+0.44, +0.66] and +0.13 [+0.04, +0.22]. The judges agree in sign on both comparisons;
 Spearman 0.78 between their run scores, mean absolute difference 0.45. Reading under the registered rule (interval over
 companies): fine-tuning Aya Expanse 8B on the teacher's trajectories improves judged investigation quality over the
 same model prompted with an identical scaffold on companies never seen in development or training, by about +0.7 on
-the 0 to 3 rubric (development: +0.72 to +0.88), and the 8B system is above Stage 1's Tiny Aya system by a small,
+the 0 to 3 rubric (development: +0.72 to +0.88), and the 8B system is above Phase 1's Tiny Aya system by a small,
 interval-clear margin. Run once; not re-run. Files: `experiments/test3/` (reports of the three arms, the blind packets,
 the key, both judges' predictions, the analysis).
 
 **Test set 3: Claude Haiku 5.5 as a fourth arm (Hatem, 22 November ~19:00; registered before the run; a comparison
 added after the three-arm result, reported as such and leaving that result unchanged).** Asked by an outside review:
 the open question is how the fine-tuned 8B compares with a closed model on these cases. Rule:
-- Haiku 5.5 through the same environment and tools, settings as Stage 1's registered Haiku baseline (13 November:
+- Haiku 5.5 through the same environment and tools, settings as Phase 1's registered Haiku baseline (13 November:
   `--backend claude --claude-model claude-haiku-5-5 --prompt staged`, default effort), on the same 48 test set 3
   cases x 2 attempts (`--split heldout3`), agent and environment code unchanged since 49fe311; cost capped at $5.
 - Packets rebuilt from all four arms' reports; judgments of packets already judged are reused by packet id, and only
   Haiku's new packets are judged, blind, by both judges (codexsol170 and claudecode). An answer that fails the
   instrument's format check is re-judged once, as for the three arms.
 - Reading: `scripts/test3/analyze.py` unchanged, comparisons Haiku minus A (primary of this addition) and Haiku minus
-  the Stage 1 system; mean of judges, company t-interval over 12 companies. Whatever it shows goes into the paper
+  the Phase 1 system; mean of judges, company t-interval over 12 companies. Whatever it shows goes into the paper
   and README, with cost per investigation.
 
 **Correction to the 17:42 re-judging entry (recorded 22 November, 18:55).** That entry named two invalid claudecode
@@ -3457,7 +3454,7 @@ campaign, before any test set 3 score was computed, and was re-judged once under
 all three. The paper says so.
 
 **Test set 3, Haiku arm: 22 of 96 episodes lost to Anthropic API errors (19:00 Sunday, before any Haiku packet was
-built or judged).** Every one ended in `anthropic.InternalServerError: 500` after the SDK's retries, as in Stage 1's
+built or judged).** Every one ended in `anthropic.InternalServerError: 500` after the SDK's retries, as in Phase 1's
 Haiku run (13 November), so they are rerun once each by the same rule (`experiments/test3/haiku/rerun.sh`, a copy of
 `experiments/haiku/rerun.sh`) and merged; any still lost are reported as lost. The 74 runs that ended normally (60
 finished) are kept as they are. AuditKIT was skipped at run time (the laptop environment lacks AgentTune, which its
@@ -3473,29 +3470,29 @@ Haiku report (cluster job 786076, training environment): 0 replay mismatches.
 
 **TEST SET 3, HAIKU ARM RESULT (23:00 Sunday; read as registered, `experiments/test3/haiku/analyze.sh` ->
 `scripts/test3/analyze.py`; `experiments/test3/haiku/report.json`).** Claude Haiku 5.5 through the same environment,
-Stage 1's settings: 91 of 96 runs (5 lost twice to API errors), 70 finished; AuditKIT 0 replay mismatches; $0.74 in
+Phase 1's settings: 91 of 96 runs (5 lost twice to API errors), 70 finished; AuditKIT 0 replay mismatches; $0.74 in
 all, $0.008 per investigation. After one re-judge of failed answers, 3 Haiku packets lacked a valid judgment from one
-judge and are left out (88 paired runs). Mean of judges: Haiku 1.92, A 1.71, Stage 1 system 1.58, prompted 8B 1.01.
+judge and are left out (88 paired runs). Mean of judges: Haiku 1.92, A 1.71, Phase 1 system 1.58, prompted 8B 1.01.
 
 | Comparison | Mean of judges | Company t-interval (12) | Codex | Claude Code | Companies above 0 |
 |---|---|---|---|---|---|
 | Haiku minus A | +0.20 | [+0.05, +0.35] | +0.12 [−0.08, +0.31] | +0.30 [+0.20, +0.41] | 9 of 12 |
-| Haiku minus Stage 1 system | +0.33 | [+0.17, +0.48] | +0.32 [+0.12, +0.52] | +0.36 [+0.27, +0.46] | 10 of 12 |
+| Haiku minus Phase 1 system | +0.33 | [+0.17, +0.48] | +0.32 [+0.12, +0.52] | +0.36 [+0.27, +0.46] | 10 of 12 |
 
 Shared stages: +0.44 and +0.56. Reading: the closed model is still ahead of the fine-tuned 8B on judged quality, by a
 small margin whose interval is clear of zero under the mean of judges but not under Codex alone; the gap is about a
-third of Stage 1's (final system minus Haiku −0.67 and −0.63). The fine-tuned 8B finishes more runs (81 of 96 against
+third of Phase 1's (final system minus Haiku −0.67 and −0.63). The fine-tuned 8B finishes more runs (81 of 96 against
 70 of 91). Added after the three-arm result, as registered.
 
 **Haiku arm: 11 runs ended on API refusals; a second reading, post hoc (23 November, after an outside review).** In
 11 of Haiku's 91 test set 3 runs the API returned `stop_reason: "refusal"` with no output on the last three or four
-turns; the harness logged each as invalid JSON and stopped the run as "repeated errors" (Stage 1's 120 Haiku runs had
+turns; the harness logged each as invalid JSON and stopped the run as "repeated errors" (Phase 1's 120 Haiku runs had
 none; for 9 of the 11 the other attempt at the same case finished). The registered result stands: Haiku minus A
 +0.20 [+0.05, +0.35]. They are not rerun: the HTTP 500 rule covers server errors, which are not the model's behaviour,
 and a refusal is the model's own response, so rerunning until it answers would bias the comparison toward Haiku. Read
 post hoc, with those 11 runs left out (77 pairs): Haiku minus A +0.42 [+0.32, +0.52] (Codex +0.35 [+0.21, +0.50],
-Claude Code +0.49), higher at all twelve companies; Haiku minus the Stage 1 system +0.55 [+0.46, +0.63]; Haiku then
-finishes 70 of 80. Both readings are reported. Haiku ran with Stage 1's registered settings: the staged prompt, effort
+Claude Code +0.49), higher at all twelve companies; Haiku minus the Phase 1 system +0.55 [+0.46, +0.63]; Haiku then
+finishes 70 of 80. Both readings are reported. Haiku ran with Phase 1's registered settings: the staged prompt, effort
 medium, none of the six decoding guards. `experiments/test3/haiku/report_without_refusals.json`.
 
 **Test set 3: the fine-tuned 8B without guards as a fifth arm (Hatem, 23 November; registered before the run; added
@@ -3517,7 +3514,7 @@ Rule:
 -> `scripts/test3/analyze.py`; `experiments/test3/noguards/report.json`).** A without guards, 96 runs (job 786573, code
 49fe311): 34 finished (57 stopped on repeated errors, 5 at the turn limit), 77.1% of calls accepted. 86 new packets,
 all judged validly by both judges at the first attempt; all 384 runs scored by both. Mean of judges: A 1.71, A without
-guards 1.23, prompted 8B 1.01, Stage 1 system 1.58.
+guards 1.23, prompted 8B 1.01, Phase 1 system 1.58.
 
 | Comparison | Mean of judges | Company t-interval (12) | Codex | Claude Code | Companies above 0 |
 |---|---|---|---|---|---|
@@ -3747,13 +3744,13 @@ protocol says. Reading: the loop ran end to end and refused changes that did not
 worth a follow-up is that every candidate finished the run the baseline did not, at a token cost. Results in
 `experiments/harness/recovery_v1/results/`, shown on the app's harness page.
 
-**Stage 2 submission prepared (28 November; organisers' reminder: deadline Sunday 29 November 11:59 UTC).** Hatem lost
+**Phase 2 release prepared (28 November; deadline Sunday 29 November 11:59 UTC).** Hatem lost
 write access to `twoeyedravens` and asked for everything in `two-eyed-ravens`. Copied there: model and dataset
 `aemon-8b` (cards' links rewritten, data untouched), the 4-bit `aemon-8b-GGUF` (transferred by Hatem; sha256 5ad8d535...
-checked), the Stage 1 cards. The live demo stays at `spaces/twoeyedravens/aemon-8b`: a Docker Space in
+checked), the Phase 1 cards. The live demo stays at `spaces/twoeyedravens/aemon-8b`: a Docker Space in
 `two-eyed-ravens` needs a paid Team plan (HTTP 402), and the existing Space still runs. New public collections:
 `two-eyed-ravens/aemon-models-6b0ad51a03322d756e80547e` and `two-eyed-ravens/aemon-datasets-6b0ad51c08e24bb8c2b8ee1b`.
-Paper checked against the email: main body 6 pages; Limitations and Ethics sections added after the conclusion;
+Paper checked against the format requirements: main body 6 pages; Limitations and Ethics sections added after the conclusion;
 Aya Expanse and Tiny Aya now cited beside AgentTune and AuditKIT. Public GitHub snapshot 05c7636 (no personal data,
 tokens or cluster identifiers found by scan); every README link returns 200.
 
@@ -3765,7 +3762,7 @@ changes an earlier reading; all are additions after the result, and the first is
    `jobs/screen_bases.sbatch` on the second account) plus `name_refused`: a finish refused for citing a simulated
    result names the ids to remove. All 15 of A's unfinished runs stopped at that refusal. Read: finished runs against
    A's 81, and A_named minus A.
-2. **haiku_guards**: Claude Haiku 5.5 on our harness (compact prompt and the six guards, as A), instead of Stage 1's
+2. **haiku_guards**: Claude Haiku 5.5 on our harness (compact prompt and the six guards, as A), instead of Phase 1's
    staged prompt without guards. Read: haiku_guards minus haiku (do the guards add to a strong model?) and
    haiku_guards minus A.
 3. **prompted_fewshot**: the prompted 8B exactly as the prompted arm, plus two Command A+ investigations of training

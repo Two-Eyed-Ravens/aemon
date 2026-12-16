@@ -8,7 +8,7 @@ back byte for byte. What CuratorKIT does here:
 - its secrets gate (credentials or keys in a row are refused). Its hex-entropy detector is off (limit above the 4 bits
   a hex character can carry): on aemon's states it fired only on record and episode hashes, 7 false positives in the
   4,302 v1 rows; the keyword, private-key and base64 detectors stay on;
-- the run record: manifest.json, lexsi_provenance.json, checksums.txt and a dataset card.
+- the run record: manifest.json, its provenance file, checksums.txt and a dataset card.
 Near-duplicate (MinHash) matching stays off: consecutive turns of one investigation share most of their state and
 would be merged although each teaches a different call.
 

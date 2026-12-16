@@ -20,10 +20,10 @@ pipeline_tag: text-generation
 
 *weigh what is known. test what is not.*
 
-Team Two-eyed Ravens (Hatem Saadallah, Nour Jennane), Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning), Stage 2.
+Team Two-eyed Ravens (Hatem Saadallah, Nour Jennane), Phase 2.
 Video: [the presentation](https://youtu.be/ChovfdwBemo). Live demo: [spaces/HatemSaadallah/aemon-8b](https://huggingface.co/spaces/HatemSaadallah/aemon-8b). Article: [Weights and Harness Are Complements](https://huggingface.co/blog/HatemSaadallah/aemon-v2). Data and every judged run: [datasets/two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b).
 One-file 4-bit version (5.1 GB, twice as fast, $0.019 per investigation): [two-eyed-ravens/aemon-8b-GGUF](https://huggingface.co/two-eyed-ravens/aemon-8b-GGUF).
-Stage 1 (Tiny Aya Global 3.35B): [two-eyed-ravens/aemon](https://huggingface.co/two-eyed-ravens/aemon). Code and paper: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).
+Phase 1 (Tiny Aya Global 3.35B): [two-eyed-ravens/aemon](https://huggingface.co/two-eyed-ravens/aemon). Code and paper: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).
 
 A LoRA adapter for [Aya Expanse 8B](https://huggingface.co/CohereLabs/aya-expanse-8b) that runs a structured
 strategy investigation through twelve guarded tools: frame the decision, state rival causal theories, weigh quoted
@@ -56,18 +56,18 @@ over the 12 companies.
 |---|---|---|
 | Claude Haiku 5.5 (closed model, same environment; added after, rule registered before its run) | 1.92 | 70 of 91 |
 | **This adapter (A, seed 7)** | **1.71** | **81 of 96** |
-| Stage 1 system (Tiny Aya Global 3.35B, two adapters) | 1.58 | 82 of 96 |
+| Phase 1 system (Tiny Aya Global 3.35B, two adapters) | 1.58 | 82 of 96 |
 | Aya Expanse 8B prompted with the same scaffold | 1.01 | 2 of 96 |
 
 - **Fine-tuned minus prompted: +0.70 [+0.61, +0.79]**, higher at all twelve companies; Codex +0.79, Claude Code
   +0.61; +0.55 [+0.44, +0.66] on the rubric stages both reach.
 - Fine-tuned minus the prompted 8B under its best prompt (staged, with guards; 48 of 96 finished): +0.54 [+0.46,
   +0.62], at all twelve companies.
-- Fine-tuned minus the Stage 1 system: +0.12 [+0.05, +0.20], higher at ten of twelve companies.
+- Fine-tuned minus the Phase 1 system: +0.12 [+0.05, +0.20], higher at ten of twelve companies.
 - The two judges agree in sign on both comparisons (Spearman 0.78 between their run scores).
 - The guards matter on held-out data: without them this adapter scores 1.23 and finishes 34 of 96; with them, +0.48
   [+0.31, +0.65] higher at all twelve companies.
-- Claude Haiku 5.5 (Stage 1's staged prompt, no guards) minus this adapter: +0.20 [+0.05, +0.35] as registered; 11 of
+- Claude Haiku 5.5 (Phase 1's staged prompt, no guards) minus this adapter: +0.20 [+0.05, +0.35] as registered; 11 of
   its 91 runs ended on API refusals, and without them, post hoc, +0.42 [+0.32, +0.52]. $0.008 per investigation.
 
 ## Files

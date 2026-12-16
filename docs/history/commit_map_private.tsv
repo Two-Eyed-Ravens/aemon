@@ -170,7 +170,7 @@ c38dfeec7a93fb9bd32de36a058d2ab4fd2aeb6b	53caa03e01d70480ab333d6233d0d49f35c1b55
 d3da28e79a25572b80fc2ed1ad99aa501a0fe2b1	3a25b006d210cecfc922527d8a91489390968754	Submission abstract (under 500 words)
 102853333b593e796e8111883da19d2d2bb36928	353ba36946e0449a86e99de18e214e41080affa8	Cost comparison: self-hosted fine-tuned agent against Claude Opus, Sonnet and Haiku 5.5, from measured runs and dated prices
 c236223db3346175295ad4b7695043088308142e	ac67d5396a09bf54071b75c3a14ad5aca52b81c7	Decisions: the public repository and the release policy
-3bd028fd42a551287d4a3d713f57f0d890a6bdfa	b2d5c95d91de6a172f2a57d66d4aaa5858582df1	Apache 2.0 licence for the code; article names the Track 3 problem statements; public snapshot scrubs identifiers in .sha256 files
+3bd028fd42a551287d4a3d713f57f0d890a6bdfa	b2d5c95d91de6a172f2a57d66d4aaa5858582df1	Apache 2.0 licence for the code; article names the problem statements; public snapshot scrubs identifiers in .sha256 files
 094a6fce23691400243c528aaa617328578baeda	fe63dda8df37d5e8fd597bd2244556f3555be24d	README: result and reproducibility notes; freeze test skips on the redacted public copy
 4fc912f3b66e3a986090382d752720d23f26edea	6615ebe26e35ccc431a3bdca4cb2ecd95a78ca2d	scripts/build_public_repo.py: clean public snapshot (no history, no papers, excerpts cut to short quotes)
 d61649e7ffca67e8da6c4739a41deed599e37b02	9f2c7501177b75a12180ff29cfea4f7ce6ed6e65	scripts/build_release.py: the public data release with third-party excerpts cut to one short quote everywhere, hashes of originals in a manifest
@@ -275,7 +275,7 @@ cb213f984f27f0cd7e983bf2d1e0350ec08345b2	d929841a6d9310f78361bbd6effb13b4dc78746
 9aa3e08c2334b73bab8e9c468dd326d0319f56a7	0f8a32325db2a909d65b16bd68b4b30493576f0e	Record the teacher's generation settings in the model identity and every manifest entry
 2cb9108db3357ee405f7b83e8429bf3a9e38f1fc	97c9bb8854bcc76dadcc9618d0156dc2227cf7bc	Record which teacher batches used which thinking budget
 c9fc7551bf9299d8f4a2b74a74456938ae0391bd	a958b30920f007bbff097fdc378f24d94aa64919	Corrections: 2400 tokens per answer, not 900
-0cb07041be8b06ed67a68c07667f56453caf555c	409929d7c6757e9e25b9529ffd6fda8a8c0d334e	Add dataset card, model card, and Hugging Face article draft for Track 3
+0cb07041be8b06ed67a68c07667f56453caf555c	409929d7c6757e9e25b9529ffd6fda8a8c0d334e	Add dataset card, model card, and Hugging Face article draft
 154ef35d0f5fba71844e59b86f74ab7ee59d98d4	45465278b2f3be7a00eeeb010e6a18415fcdc8b6	Final evaluation plan, written before training, and a row-coverage gate in the training job
 80f423a31a4900762f2f519dc83962b3847ebad2	3e99aefb4381af19bd5cffcd19c40d9540e22b27	Brief for the agents on this repository: ownership, shared rules, current state, agy's tasks
 b4857895cf736c402aa90405cc40fce9fe2c286e	0c48bb3757b40f443d9c7900f9e4ff08cf905b75	Final training job: skip correction outputs as episodes, and mix kept corrections in at a token share
@@ -341,8 +341,8 @@ edc9d95857f1b693361e7d89bf1349e65a99b9cf	ad1ad3f894864b9eb27abb0ef963623e1ba1d66
 f1384b381f5182684198bb2edeea0822813a5798	6aedc5f88d1b836304c6b0a0b750bb8c80af47b2	Run teacher episodes in parallel against one batched server
 848a51b51bf71c02cb3b8bfb5e7baba390d0f6de	c7fa920e0fb2311fe1cf77cc0bd9c8cc7e1fd27f	Bind provenance to the exact reply stream, and close Codex's two row holes
 9c421fdde60db31a6a6e2fcd4d50d115f50262dd	c2d6d7613a6c08345bd27205cb98345bb1bb494a	Merge pull request #20 from HatemSaadallah/codex/coach-and-row-integrity
-fff2aace3c10645a7ef7dfc5bb8c9ef752b3c1c6	7f63bcb07140723e6f1bc8ee635828ad3f905464	Leave eligibility to Hatem, and drop the organizer follow-ups
-536b3b453dfa0c255bd1a500db5aa70db359529d	c0f1aad5e2619866341d00e318e91f028bf786eb	Permit Command A+ as teacher after Lexsi's confirmation
+fff2aace3c10645a7ef7dfc5bb8c9ef752b3c1c6	7f63bcb07140723e6f1bc8ee635828ad3f905464	Leave eligibility to Hatem, and drop the follow-ups
+536b3b453dfa0c255bd1a500db5aa70db359529d	c0f1aad5e2619866341d00e318e91f028bf786eb	Permit Command A+ as teacher after confirmation
 539215f83421cd85e2fa09e7258ff36b4857ff96	65262650fb0bb7abf855373602c0a2ccdd377e5f	Pass validation companies to the training job
 c41c1d85cab07a6e9e04a69a18029aea22422632	6e63d8bb4a8ed16e01b01ed38fa3077831200f12	Separate eligibility from provider terms, and correct two claims
 6aa01927a6859329ef7740524d38d60a0b126d5d	f607e76d97a234c9273e773ca8867074321df937	Drop the Anthropic approval question, as Hatem asked

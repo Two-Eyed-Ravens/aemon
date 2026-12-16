@@ -2,7 +2,7 @@
 license: cc-by-nc-4.0
 language:
 - en
-pretty_name: aemon-8b Stage 2 runs, judgments and data
+pretty_name: aemon-8b Phase 2 runs, judgments and data
 tags:
 - agentic
 - tool-use
@@ -27,13 +27,13 @@ configs:
   data_files: judging/keys/stage2ab_all_key.jsonl
 ---
 
-# aemon-8b: Stage 2 runs, judgments and data
+# aemon-8b: Phase 2 runs, judgments and data
 
-Team Two-eyed Ravens, Lexsi AI Hackathon, Track 3, Stage 2. Model:
-[two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b). Stage 1 data (dossier, cases, version 1
-training rows, Stage 1 evaluations): [datasets/two-eyed-ravens/aemon](https://huggingface.co/datasets/two-eyed-ravens/aemon). Code: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).
+Team Two-eyed Ravens, Phase 2. Model:
+[two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b). Phase 1 data (dossier, cases, version 1
+training rows, Phase 1 evaluations): [datasets/two-eyed-ravens/aemon](https://huggingface.co/datasets/two-eyed-ravens/aemon). Code: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).
 
-Everything behind the Stage 2 paper's numbers, development and test set 3, so each can be recomputed without running
+Everything behind the Phase 2 paper's numbers, development and test set 3, so each can be recomputed without running
 a model.
 
 | Folder | Contents |
@@ -55,5 +55,5 @@ of its judgments.
 copy. Cluster account numbers, the cluster address and home folders are replaced by placeholders; nothing else is
 changed.
 
-Dossier excerpts are quotations of public sources, as in Stage 1; teacher outputs are Command A+'s (Apache 2.0);
+Dossier excerpts are quotations of public sources, as in Phase 1; teacher outputs are Command A+'s (Apache 2.0);
 judge outputs are evaluation only and were never trained on. CC-BY-NC-4.0, research use.

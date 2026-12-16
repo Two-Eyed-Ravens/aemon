@@ -2,15 +2,15 @@
 
 *weigh what is known. test what is not.*
 
-Team Two-Eyed Ravens · Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning) · November 2026
+Team Two-Eyed Ravens · November 2026
 
 **One-line claim.** Agentic distillation with AgentTune takes a 3B open model from unable to finish a strategy investigation to **+0.83** blind quality over its best-prompted self on a frozen test run once, with every step replayable through AuditKIT; a closed model still does better, and we say by how much.
 
-**Tracks and problem statements covered**
+**Problems addressed**
 
-- Track 3, Agentic Fine-Tuning, problem statement 3: **Agentic distillation**.
-- Track 3, problem statement 7: **Business workflow and decision agents**.
-- Problem statement 2, Efficient trajectories, is measured (39 tool calls per finished investigation against the base model's 242) but was a result, not a goal.
+- **Agentic distillation**.
+- **Business workflow and decision agents**.
+- Efficient trajectories are measured (39 tool calls per finished investigation against the base model's 242) but was a result, not a goal.
 
 **Headline, before → after.** Blind quality **0.65 → 1.48** (0–3 rubric, mean of two blind judges; +0.83, 95% interval 0.69 to 0.97 over cases, 0.44 to 1.23 resampling whole companies) and finished investigations **4 → 28 of 48**, on four companies never seen, run once. The final system, built afterwards and measured on the same cases, so not held out: **0.61 → 1.62** and **4 → 46 of 48**.
 
@@ -32,7 +32,7 @@ Aemon can run locally on a laptop or GPU, giving teams control over their model 
 
 Our goal is to help teams move from "we think this will work" to "here is the evidence, here is the uncertainty, and here is what we should test next."
 
-> **For judges: one minute.**
+> **In one minute.**
 > - **What:** a 3B open model taught, by distillation from Command A+ with AgentTune, to run a strategy investigation through twelve guarded tools, with AuditKIT replaying every evaluated run.
 > - **Result:** blind quality 0.65 → 1.48 (+0.83 [0.69, 0.97]) on a frozen test run once; +0.52 [0.33, 0.70] on a second; the final system reaches 1.62 and finishes 46 of 48 investigations in 39 tool calls each (base model: 4 of 48, 242 calls).
 > - **The caveat we state ourselves:** Claude Haiku 5.5 scores 2.28 through the same tools for a quarter of the cost. The small model's case is offline, open-weights, auditable use.
@@ -43,7 +43,7 @@ Our goal is to help teams move from "we think this will work" to "here is the ev
 
 Ask a language model whether a maker of professional espresso machines should sell one for the home, and you get consulting prose: a list of factors, a confident market size with no source, and evidence collected only for the answer it started with. Strategy research describes a better habit (Camuffo, Cordova, Gambardella and Spina, 2020, *Management Science*; Camuffo, Gambardella and Pignataro, 2024, *Strategy Science*). Frame the decision and its real alternatives. State rival causal theories of who would change their behaviour and why. Look for the evidence that would prove your favourite wrong. Run a test with a decision rule when the information is worth its cost. Revise when new evidence arrives.
 
-We wanted to know whether a 3B open model could be taught that habit as an agent, with the Lexsi tools, and whether the result would be worth running. So we built an environment in which the habit is the only way through. **aemon** has twelve guarded tools over a dossier of public records (`read_brief`, `frame_problem`, `search_evidence`, `read_source`, `add_theory`, `assess_evidence`, `challenge_theory`, `propose_test`, `decline_test`, `state_position`, `revise_theory`, `finish`), and a stage controller that offers the tools of the current stage. The environment refuses what a careless analyst would do: a quote that is not word for word in its source, two theories that are one explanation in different words, a recommendation resting on a simulated what-if result instead of real evidence. Every refusal returns its reason, and every call can be replayed.
+We wanted to know whether a 3B open model could be taught that habit as an agent, with AgentTune and AuditKIT, and whether the result would be worth running. So we built an environment in which the habit is the only way through. **aemon** has twelve guarded tools over a dossier of public records (`read_brief`, `frame_problem`, `search_evidence`, `read_source`, `add_theory`, `assess_evidence`, `challenge_theory`, `propose_test`, `decline_test`, `state_position`, `revise_theory`, `finish`), and a stage controller that offers the tools of the current stage. The environment refuses what a careless analyst would do: a quote that is not word for word in its source, two theories that are one explanation in different words, a recommendation resting on a simulated what-if result instead of real evidence. Every refusal returns its reason, and every call can be replayed.
 
 A stronger teacher, Command A+, ran investigations through those tools. Only the investigations that replayed exactly and reached an accepted finish became training data. We distilled them into a LoRA adapter on Tiny Aya Global with AgentTune, replayed every evaluation run with AuditKIT, and scored runs with executable checks and two blind LLM judges.
 
@@ -53,15 +53,15 @@ A stronger teacher, Command A+, ran investigations through those tools. Only the
 
 **Afterwards.** The final system, built after both tests and measured on the same cases, so not held out, finishes **46 of 48** investigations with **39 tool calls** each, where the base model needs 242. A closed model, Claude Haiku 5.5, still does better through the same tools, and for less; section 7 says by how much, and what aemon offers instead.
 
-**Track 3 problem statements:** 3, agentic distillation, and 7, business workflow and decision agents. Efficient trajectories (2) came out of it as a measured result rather than a goal.
+**Problems addressed:** agentic distillation, and business workflow and decision agents. Efficient trajectories came out of it as a measured result rather than a goal.
 
 **Why this problem, and who would use it.** Adjacent-market decisions of this kind are made every year by mid-sized manufacturers that have no strategy department: whether a maker of professional kitchen equipment, water filters or hearing protection should sell to consumers. The people who make them are the owner, a product lead and a consultant's slide deck. An investigation that cites only checked quotes, shows what the evidence does not support, and can be replayed is useful to them exactly because the recommendation can be argued with. It also has to run on their own machine, since the dossier for a real decision is often confidential; that is why the student is a 3B model and not an API call.
 
 ![The reasoning map of one investigation: question, rival hypotheses, the evidence weighed for each, the challenge, the proposed test and the recommendation](https://raw.githubusercontent.com/Two-Eyed-Ravens/aemon/main/docs/figures/ui/redesign/after/map.png)
 
-## 2. Hackathon repositories used
+## 2. Toolkits used
 
-Three Lexsi repositories, connected: AgentTune trains on rows built from teacher runs that replay exactly in our environment; every evaluated run is converted to AgentTune's event-log format and replayed by AuditKIT against the same environment; CuratorKIT filters the rows.
+Three toolkits, connected: AgentTune trains on rows built from teacher runs that replay exactly in our environment; every evaluated run is converted to AgentTune's event-log format and replayed by AuditKIT against the same environment; CuratorKIT filters the rows.
 
 - **AgentTune** (`src/aemon/training/train.py`, `training/masking_gate.py`). `agenttune.agentic.distill_trainer.create_distill_trainer` builds the distillation trainer (TRL SFT with PEFT LoRA) from our rows, and `agenttune.agentic.events` (`Event`, `EventLog`) is the format every evaluated run is converted to. Loss is computed on the target tool call only, with the context masked; a masking gate checks that on real rows before any training run.
 - **AuditKIT** (`src/aemon/evaluation/diagnostics/audit.py`). `AgentEvalRunner`, `AgentCase`, `AgentEvalSpec` and `episode_from_eventlog` run every evaluation episode; a `CustomPredicate` replays the full event log through our environment and requires every tool result to reproduce. Four diagnostic scorers run on every run (`tool_call_validity`, `redundant_tool_calls`, `agent_loop_detection`, `tool_permission`). All 22 run reports show 0 replay mismatches.
@@ -130,7 +130,7 @@ The metrics, with their direction:
 - **Latency and cost per investigation**: lower is better; 66 seconds and about $0.03 for version 1 on one A100 slice.
 - **Checking the judges**: the two judges of the frozen tests (Claude, Codex) each ranked the sound investigation above the flawed one in 20 of 20 matched pairs, Claude after its output limit was raised and it was requalified; the final system's judges (Claude Code, Codex on `gpt-6-sol`) in 19 of 20 and 20 of 20. The two judges agree on the order of runs (Spearman 0.94 on the first test). No human has scored a run, which is the first limit listed below.
 
-**The Track 3 metrics by name**, per company, from the saved runs (`scripts/release/track3_metrics.py`): task success is the share of runs that finish with an accepted recommendation; tool-call accuracy is accepted calls over all calls; latency is 66 seconds per investigation for version 1 on one A100 40 GB slice (the other arms were not timed).
+**The agent metrics by name**, per company, from the saved runs (`scripts/release/track3_metrics.py`): task success is the share of runs that finish with an accepted recommendation; tool-call accuracy is accepted calls over all calls; latency is 66 seconds per investigation for version 1 on one A100 40 GB slice (the other arms were not timed).
 
 | First test | Base model | Version 1 | Final system | Base model | Version 1 | Final system |
 |---|---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Against the base model, the final system scores **+1.02 [0.92, 1.10]** on the fi
 
 ### Against a closed model: Claude Haiku 5.5
 
-Lexsi asks for an ROI comparison, so we ran the cheapest current closed model through the same environment, tools, stage controller and limits, on both test sets, registered before it ran and judged blind alongside the base model, version 1 and the final system by the same two judges.
+To compare return on investment, we ran the cheapest current closed model through the same environment, tools, stage controller and limits, on both test sets, registered before it ran and judged blind alongside the base model, version 1 and the final system by the same two judges.
 
 | Mean of judges (0–3) | Base model | Version 1 | Final system | **Claude Haiku 5.5** | Final system minus Haiku |
 |---|---|---|---|---|---|
@@ -294,7 +294,7 @@ If the recommendation dimension does not move, the plan has failed in the way th
 
 Team Two-Eyed Ravens: [Hatem Saadallah](https://huggingface.co/HatemSaadallah) (@HatemSaadallah) and [Nour Jennane](https://huggingface.co/Nour1928) (@Nour1928), Master's students in artificial intelligence and AI researchers.
 
-Built with AgentTune, AuditKIT and CuratorKIT (Lexsi Labs), Tiny Aya and Command A+ (Cohere), PEFT, TRL and llama.cpp, on NVIDIA A100 GPUs. Claude (Anthropic) and Codex (OpenAI) served as blind judges and as coding assistants. Code: Apache 2.0; the adapters derive from Tiny Aya Global and are CC-BY-NC-4.0.
+Built with AgentTune, AuditKIT and CuratorKIT, Tiny Aya and Command A+ (Cohere), PEFT, TRL and llama.cpp, on NVIDIA A100 GPUs. Claude (Anthropic) and Codex (OpenAI) served as blind judges and as coding assistants. Code: Apache 2.0; the adapters derive from Tiny Aya Global and are CC-BY-NC-4.0.
 
 ### Reproduction
 
@@ -304,9 +304,9 @@ The repository's [README](https://github.com/Two-Eyed-Ravens/aemon#readme) has t
 - **Layout**: `src/aemon/environment/` the tools, stage controller, cases and dossier search; `src/aemon/agent/` the runner and model clients; `src/aemon/teacher/` the teacher runs; `src/aemon/rows/` row building, provenance and CuratorKIT curation; `src/aemon/training/` AgentTune training and the masking gate; `src/aemon/evaluation/` AuditKIT replay, the conversion gate and blind judging; `app/` the interface; `jobs/` the Slurm scripts for every stage; `reports/` and `experiments/` every result, packet and judgment; `docs/` the decision log and the plans frozen before each test.
 - **Commands**: `./run_tests.sh` for the suites; `jobs/command_a_plus.sbatch` for teacher investigations; `NAME=final COMPACT=1 ROW_PROMPT=compact EPOCHS=2 sbatch jobs/train_after_teacher.sbatch` for rows and training; `jobs/diagnose_conversion.sbatch` for the GGUF gate; `jobs/eval_adapter.sbatch` with `SPLIT=heldout ATTEMPTS=3` for the frozen test, once with the adapter and once without; `python -m aemon.evaluation.judging.report` for the judge report; `./app/run.sh` for the app.
 
-### Declaration of work done outside the hackathon
+### Declaration of earlier work
 
-None. The first commit is dated 1 November 2026, the day the hackathon opened, and everything here (the environment, the dossier and cases, the teacher runs, the training, the evaluations, the app, the paper and this write-up) was done between then and the deadline. What we brought in was public: the Lexsi kits, Cohere's models, PEFT, TRL and llama.cpp, and the strategy literature cited in section 1.
+None. The first commit is dated 1 November 2026, and everything here (the environment, the dossier and cases, the teacher runs, the training, the evaluations, the app, the paper and this write-up) was done between then and 15 November 2026. What we brought in was public: AgentTune, AuditKIT and CuratorKIT, Cohere's models, PEFT, TRL and llama.cpp, and the strategy literature cited in section 1.
 
 ### References
 

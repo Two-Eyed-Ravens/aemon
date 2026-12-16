@@ -265,7 +265,7 @@ the development cases (they could not run on the held-out cases, which we report
 
 Tooling, tested for a later training run that was not made: **Unsloth** (the same rows, LoRA and seed through
 AgentTune's trainer, 60 steps: 23% faster per step, 8.1 GB peak memory against 11.6, losses within 0.003) and
-**CuratorKIT** row curation ([README](../README.md#2-hackathon-repositories-used), section 2). A further teacher run with the status check was started and stopped before it
+**CuratorKIT** row curation ([Phase 1 write-up](STAGE1.md#2-toolkits-used), section 2). A further teacher run with the status check was started and stopped before it
 produced data. A version 4, recovery training for the reasoner from a free teacher (Command A+ on the cluster), was
 registered and then stopped (`docs/DECISIONS.md`, 12 November 16:30): the loop guards had already removed the failure it
 targeted, and one day of teacher time gave 30 usable corrections, too few to move a 45-run screen. No version 4 was

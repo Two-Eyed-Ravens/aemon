@@ -1,23 +1,23 @@
 # Weights and Harness Are Complements: aemon-8b, a strategy investigator distilled into Aya Expanse 8B
 
-*Watch it: [the presentation video](https://youtu.be/ChovfdwBemo) · Try it: [the live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) (any username, no password; it sleeps when idle, so the first visit takes a few minutes) · Paper: [Weights and Harness Are Complements](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/PAPER_STAGE2.pdf) · [Slides](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf) · Code, every run and every decision: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon) · Model: [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b) · Data: [datasets/two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b) · [Collection](https://huggingface.co/collections/two-eyed-ravens/aemon-models-6b0ad51a03322d756e80547e)*
+*Watch it: [the presentation video](https://youtu.be/ChovfdwBemo) · Try it: [the live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) (any username, no password; it sleeps when idle, so the first visit takes a few minutes) · Technical report: [Weights and Harness Are Complements](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/PAPER_STAGE2.pdf) · [Slides](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf) · Code, every run and every decision: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon) · Model: [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b) · Data: [datasets/two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b) · [Collection](https://huggingface.co/collections/two-eyed-ravens/aemon-models-6b0ad51a03322d756e80547e)*
 
 *weigh what is known. test what is not.*
 
-Team Two-Eyed Ravens · Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning), Stage 2 · November 2026
+Team Two-Eyed Ravens · Phase 2 · November 2026
 
-> **Two stages, one project.** The Lexsi hackathon ran in two rounds. In **Stage 1** (1–15 November) we built aemon: an agent that investigates a strategy question through twelve guarded tools over verified dossiers of real manufacturers, distilled from a teacher (Command A+) into a small open student, Tiny Aya 3.35B, with AgentTune. It beat its prompted base by +0.83 and +0.52 on two frozen tests ([Stage 1 article](https://huggingface.co/blog/HatemSaadallah/aemon)). **Stage 2** (19–24 November), this article, moves the student to Aya Expanse 8B, tests it on twelve companies it has never seen, and measures which parts of the agent earn their place.
+> **Two phases, one project.** In **Phase 1** (1–15 November) we built aemon: an agent that investigates a strategy question through twelve guarded tools over verified dossiers of real manufacturers, distilled from a teacher (Command A+) into a small open student, Tiny Aya 3.35B, with AgentTune. It beat its prompted base by +0.83 and +0.52 on two frozen tests ([Phase 1 article](https://huggingface.co/blog/HatemSaadallah/aemon)). **Phase 2** (19–24 November), this article, moves the student to Aya Expanse 8B, tests it on twelve companies it has never seen, and measures which parts of the agent earn their place.
 
 **One-line claim.** Distilling a teacher's investigations into Aya Expanse 8B with AgentTune makes it a far better strategy investigator on twelve companies it has never seen, **+0.70 [0.61, 0.79]** in blind quality over the same model prompted with the same tools, at all twelve, and the fine-tuned weights still need the harness around them: each part adds to the other.
 
-[![The Stage 2 slides: fine-tuning holds on new companies](https://raw.githubusercontent.com/Two-Eyed-Ravens/aemon/main/docs/stage2/figures/slides_preview.png)](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf)
+[![The Phase 2 slides: fine-tuning holds on new companies](https://raw.githubusercontent.com/Two-Eyed-Ravens/aemon/main/docs/stage2/figures/slides_preview.png)](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf)
 
-*The Stage 2 slides: [open the full deck (PDF)](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf).*
+*The Phase 2 slides: [open the full deck (PDF)](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf).*
 
-**Tracks and problem statements covered**
+**Problems addressed**
 
-- Track 3, Agentic Fine-Tuning, problem statement 3: **Agentic distillation**.
-- Track 3, problem statement 7: **Business workflow and decision agents**.
+- **Agentic distillation**.
+- **Business workflow and decision agents**.
 
 **Headline, before → after** (test set 3: twelve new companies, 96 runs per arm, run once, two blind LLM judges, 0–3 rubric)
 
@@ -33,7 +33,7 @@ Team Two-Eyed Ravens · Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning), Stage
 
 Asked whether a manufacturer should take its technology to a new kind of customer, language models write consulting prose. Good strategy work does something else: it frames the decision, states rival causal theories, weighs evidence for and against each, designs a test that separates them, and revises when new evidence arrives. aemon is an agent that does this through twelve guarded tools. A quote that is not word for word in its source is refused, a second theory that restates the first is refused, and a simulated result can never stand in as evidence.
 
-In Stage 1 we distilled that procedure into Tiny Aya Global (3.35B). In Stage 2 we asked two questions with a stronger Cohere student, Aya Expanse 8B: does fine-tuning on the teacher's trajectories still help a larger model on companies it has never seen, and which parts of the agent actually earn their place?
+In Phase 1 we distilled that procedure into Tiny Aya Global (3.35B). In Phase 2 we asked two questions with a stronger Cohere student, Aya Expanse 8B: does fine-tuning on the teacher's trajectories still help a larger model on companies it has never seen, and which parts of the agent actually earn their place?
 
 The answer to the first is yes, clearly. On development, fine-tuning lifts the 8B from finishing 9% of investigations to 87% and raises judged quality by +0.72, +0.88 and +0.77 at three training seeds, with general ability unchanged. On a fresh test set of twelve companies, run once, the fine-tuned 8B beats the same model prompted with an identical scaffold by +0.70 [0.61, 0.79] at every company.
 
@@ -49,11 +49,11 @@ aemon-8b is fully open: the weights, every run and judgment, and the code. Again
 
 **The approach.** aemon turns the investigation into a procedure an environment can check. Twelve tools (read the brief, frame the decision, add a rival theory, search and read sources, assess a quote for or against a theory, design a test, take a position, revise it, finish) each enforce rules: quotes must match their source exactly, theories must differ, a simulated study result is labelled and refused as evidence. A teacher, Command A+, ran investigations through these tools; only those whose every call replays exactly became training rows; AgentTune distilled them into a LoRA adapter.
 
-**What is new in Stage 2.** A larger student (Aya Expanse 8B); every design choice measured against one reference with matched training seeds; ablations of the guards, the adapter and four kinds of training data; and a new test set of twelve companies with simulated evidence that supports or undermines a theory, to test revision.
+**What is new in Phase 2.** A larger student (Aya Expanse 8B); every design choice measured against one reference with matched training seeds; ablations of the guards, the adapter and four kinds of training data; and a new test set of twelve companies with simulated evidence that supports or undermines a theory, to test revision.
 
-## 2. Hackathon repositories used
+## 2. Toolkits used
 
-- **AgentTune** 1.1.3 (commit `d4db4c1`). Its distillation trainer (`agenttune.agentic.distill_trainer.create_distill_trainer`) trains every Stage 2 adapter, with Unsloth building the model (a training step 4.3 times faster than our earlier trainer in a matched test). Loss is on the target tool call only. Its event-log format (`agenttune.agentic.events`) is what every evaluated run is converted to.
+- **AgentTune** 1.1.3 (commit `d4db4c1`). Its distillation trainer (`agenttune.agentic.distill_trainer.create_distill_trainer`) trains every Phase 2 adapter, with Unsloth building the model (a training step 4.3 times faster than our earlier trainer in a matched test). Loss is on the target tool call only. Its event-log format (`agenttune.agentic.events`) is what every evaluated run is converted to.
 - **AuditKIT** 1.1.3 (commit `71316da`). Replays every recorded investigation through the guarded tools and scores its calls (replay mismatches, valid tool names, redundant calls, loops, guards cleared). All four test set 3 arms, including Haiku, replay with zero mismatches. For eleven development reports the audit was skipped at run time, because one account's evaluation environment lacked AgentTune, which AuditKIT's replay imports; those audits were run afterwards on the saved trajectories, and every evaluation job now stops if either package is missing.
 
 ## 3. Models and licences
@@ -62,7 +62,7 @@ aemon-8b is fully open: the weights, every run and judgment, and the code. Again
 |---|---|---|
 | Aya Expanse 8B (CohereLabs, revision `5062468b`) | the student | CC-BY-NC-4.0 |
 | Command A+ (Cohere) | the teacher | Apache 2.0 |
-| Tiny Aya Global (CohereLabs) | Stage 1's student, compared here | CC-BY-NC-4.0 |
+| Tiny Aya Global (CohereLabs) | Phase 1's student, compared here | CC-BY-NC-4.0 |
 | Codex (`gpt-6-sol`, codex-cli 0.170.0) and Claude Code (`claude-opus-5-5`) | blind judges | proprietary; evaluation only, never training data |
 | Claude Haiku 5.5 | closed-model comparison arm | proprietary; evaluation only |
 
@@ -71,7 +71,7 @@ The trained adapter is CC-BY-NC-4.0, following Aya Expanse: research and non-com
 ## 4. Datasets and benchmarks, with licences
 
 - **Dossier**: short verbatim excerpts of public pages about real manufacturers, each with its URL and date, checked mechanically against the live page. 2,188 records, including test set 3's 230.
-- **Training data**: 3,891 replay-exact Command A+ rows from 158 investigations on 57 training companies, plus 51 correction rows; the same teacher data as Stage 1.
+- **Training data**: 3,891 replay-exact Command A+ rows from 158 investigations on 57 training companies, plus 51 correction rows; the same teacher data as Phase 1.
 - **Development**: 15 cases of six validation companies, 3 attempts each (45 runs per arm), one judge.
 - **Test set 3**: twelve companies never used before (Biesse, Brembo, Eberspächer, Gühring, Kardex, Krones, Lapp, MULTIVAC, Nabtesco, Rieter, Sika, Tomra), seven drawn by a rule committed before any research; four cases per company, including a pair of simulated randomized tests whose mirrored outcomes support or undermine one theory; frozen by digest. 48 cases x 2 attempts = 96 runs per arm.
 
@@ -94,13 +94,13 @@ Every rule (which configuration to test, how to read it, what counts as a gain) 
 | Arm | Mean quality (two judges) | Finished | Tool calls accepted | Calls per finished run | Median model seconds per run |
 |---|---|---|---|---|---|
 | Prompted Aya Expanse 8B | 1.01 | 2 of 96 | 79.8% | 1,135 | 73 |
-| Stage 1 system (Tiny Aya 3.35B, two adapters) | 1.58 | 82 of 96 | 91.2% | 44 | 105 |
+| Phase 1 system (Tiny Aya 3.35B, two adapters) | 1.58 | 82 of 96 | 91.2% | 44 | 105 |
 | **Fine-tuned Aya Expanse 8B** | **1.71** | **81 of 96** | **92.4%** | **44** | **125** |
 | Claude Haiku 5.5 | 1.92 | 70 of 91 | 87.2% | 25 | 49 |
 
 - **Fine-tuned minus prompted: +0.70 [0.61, 0.79]** over companies, higher at all twelve. Codex +0.79, Claude Code +0.61. On the stages both runs reach, still +0.55 [0.44, 0.66], so the gain is not only finishing more.
-- **Against the Stage 1 system: +0.12 [0.05, 0.20]**, near zero at four companies, and the two finish as often. Against a fine-tuned 3.35B with the same guards, the larger model adds little: most of the gain comes from fine-tuning and the guards.
-- **Against Claude Haiku 5.5** (added after the main result, rule registered before its run; Stage 1's settings: its staged prompt, none of the six guards): Haiku leads by **+0.20 [0.05, 0.35]** as registered, +0.44 on shared stages. 11 of its 91 runs ended on API refusals (empty responses with stop reason "refusal"), stopped by the harness as repeated errors; read post hoc without them, Haiku leads by **+0.42 [0.32, 0.52]** at all twelve companies and finishes 70 of 80. Claude Code, of Haiku's own model family, gives it +0.30 as registered; Codex +0.12. Haiku costs $0.008 per investigation; the 8B about $0.02 self-hosted.
+- **Against the Phase 1 system: +0.12 [0.05, 0.20]**, near zero at four companies, and the two finish as often. Against a fine-tuned 3.35B with the same guards, the larger model adds little: most of the gain comes from fine-tuning and the guards.
+- **Against Claude Haiku 5.5** (added after the main result, rule registered before its run; Phase 1's settings: its staged prompt, none of the six guards): Haiku leads by **+0.20 [0.05, 0.35]** as registered, +0.44 on shared stages. 11 of its 91 runs ended on API refusals (empty responses with stop reason "refusal"), stopped by the harness as repeated errors; read post hoc without them, Haiku leads by **+0.42 [0.32, 0.52]** at all twelve companies and finishes 70 of 80. Claude Code, of Haiku's own model family, gives it +0.30 as registered; Codex +0.12. Haiku costs $0.008 per investigation; the 8B about $0.02 self-hosted.
 - **Against the strongest baseline**: under its own best prompt (staged, with guards) the prompted 8B finishes 48 of 96 test investigations and scores 1.17; the fine-tuned agent still leads it by **+0.54 [0.46, 0.62]**, at all twelve companies, under both judges.
 - **What still fails**: all 15 of the fine-tuned 8B's unfinished runs end the same way: the environment refuses `finish` because the recommendation cites a simulated result as evidence, and the agent does not recover.
 - **Runs and packets**: decoding is greedy, so the second attempt often repeats the first (the fine-tuned 8B has 81 distinct runs of 96). Identical runs share one blind packet; intervals are over companies, so repeats do not narrow them.
@@ -134,7 +134,7 @@ Fine-tuning alone finishes fewer runs than prompting alone, and guards alone don
 |---|---|---|
 | Resampling a repeated call (refuse it instead) | −0.49 [−0.70, −0.31] | 13 |
 | All six decoding guards | −0.43 [−0.66, −0.23] | 21 |
-| The compact prompt it was trained in (Stage 1's staged prompt) | −0.20 [−0.32, −0.07] | 26 |
+| The compact prompt it was trained in (Phase 1's staged prompt) | −0.20 [−0.32, −0.07] | 26 |
 | The adapter in the late stages (base weights there) | −0.19 [−0.29, −0.10] | 18 |
 | Quote menu · belief ledger · budget guard | −0.05 · −0.01 · +0.01 | |
 
@@ -177,12 +177,12 @@ We used Hugging Face credits to host the 8B agent as a live GPU demo. With more 
 
 Team Two-Eyed Ravens: [Hatem Saadallah](https://huggingface.co/HatemSaadallah) (@HatemSaadallah) and [Nour Jennane](https://huggingface.co/Nour1928) (@Nour1928), Master's students in artificial intelligence and AI researchers.
 
-Built with AgentTune and AuditKIT (Lexsi Labs), Aya Expanse, Tiny Aya and Command A+ (Cohere), Unsloth, PEFT, TRL and llama.cpp, on NVIDIA A100 GPUs. Code: Apache 2.0; the adapter is CC-BY-NC-4.0.
+Built with AgentTune and AuditKIT, Aya Expanse, Tiny Aya and Command A+ (Cohere), Unsloth, PEFT, TRL and llama.cpp, on NVIDIA A100 GPUs. Code: Apache 2.0; the adapter is CC-BY-NC-4.0.
 
 ### Reproduction
 
-The repository's [README](https://github.com/Two-Eyed-Ravens/aemon#stage-2-in-detail) has the commands. `scripts/test3/analyze.py` recomputes test set 3 from the published key and judgments; `scripts/paper/check_numbers.py` recomputes every development comparison in the paper; `scripts/test3/track3_metrics.py` computes the Track 3 metrics. Training and evaluation: `jobs/train_base.sbatch` and `jobs/screen_bases.sbatch`.
+The repository's [README](https://github.com/Two-Eyed-Ravens/aemon#phase-2-in-detail) has the commands. `scripts/test3/analyze.py` recomputes test set 3 from the published key and judgments; `scripts/paper/check_numbers.py` recomputes every development comparison in the paper; `scripts/test3/track3_metrics.py` computes the agent metrics. Training and evaluation: `jobs/train_base.sbatch` and `jobs/screen_bases.sbatch`.
 
 ### References
 
-Camuffo, A., Cordova, A., Gambardella, A. and Spina, C. (2020). A scientific approach to entrepreneurial decision making. *Management Science* 66(2). · Camuffo, A., Gambardella, A. and Pignataro, A. (2024). Theory-driven strategic management decisions. *Strategy Science*. · Lexsi Labs: [AgentTune](https://agenttune.lexsi.ai/), [AuditKIT](https://auditkit.lexsi.ai/). · Cohere Labs: [Aya Expanse 8B](https://huggingface.co/CohereLabs/aya-expanse-8b), Command A+. · [Unsloth](https://github.com/unslothai/unsloth), Hugging Face [PEFT](https://github.com/huggingface/peft) and [TRL](https://github.com/huggingface/trl), [llama.cpp](https://github.com/ggml-org/llama.cpp). · Stage 1 article: [aemon](https://huggingface.co/blog/HatemSaadallah/aemon).
+Camuffo, A., Cordova, A., Gambardella, A. and Spina, C. (2020). A scientific approach to entrepreneurial decision making. *Management Science* 66(2). · Camuffo, A., Gambardella, A. and Pignataro, A. (2024). Theory-driven strategic management decisions. *Strategy Science*. · Lexsi Labs: [AgentTune](https://agenttune.lexsi.ai/), [AuditKIT](https://auditkit.lexsi.ai/). · Cohere Labs: [Aya Expanse 8B](https://huggingface.co/CohereLabs/aya-expanse-8b), Command A+. · [Unsloth](https://github.com/unslothai/unsloth), Hugging Face [PEFT](https://github.com/huggingface/peft) and [TRL](https://github.com/huggingface/trl), [llama.cpp](https://github.com/ggml-org/llama.cpp). · Phase 1 article: [aemon](https://huggingface.co/blog/HatemSaadallah/aemon).

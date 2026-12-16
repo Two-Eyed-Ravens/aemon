@@ -16,7 +16,7 @@ ASK = (
 # Permission is recorded in docs/DECISIONS.md. These hashes only bind it to the exact weights, so a label cannot launder a run.
 TEACHER_WEIGHTS = {
     '47eed19801ed865fabad06f7c0eb4b079b874281a8caac486f99300c7bf525f9': 'aya-expanse-32b-Q4_K_M',
-    # first part of bartowski's split GGUF at revision a26ba92, Apache 2.0, confirmed eligible by Lexsi on 2026-11-02
+    # first part of bartowski's split GGUF at revision a26ba92, Apache 2.0, confirmed for use on 2026-11-02
     '03cf0669f0a6f338a064f264b7c54df1bb882d16860ea513727b199c1ff05b8f': 'command-a-plus-05-2026-Q4_K_M',
     # DeepSeek V4-Pro through its API (DECISIONS 2026-11-10 22:55 UTC): MIT weights, and DeepSeek's terms allow training other
     # models on its outputs (copy in docs/terms/). There are no weights to hash, so this is the sha256 of the model label.

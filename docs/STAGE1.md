@@ -1,10 +1,10 @@
-# aemon, Stage 1: Tiny Aya 3.35B
+# aemon, Phase 1: Tiny Aya 3.35B
 
-*The first round of the Lexsi AI Hackathon (1–15 November 2026). Stage 2, the current headline, is on the
+*The first phase of the project (1–15 November 2026). Phase 2, the current headline, is on the
 [main page](../README.md).*
 
-The rest of this page is the Stage 1 write-up (Tiny Aya Global 3.35B), kept as submitted apart from links and the
-corrections marked; its numbered sections 1–9 describe Stage 1.
+The rest of this page is the Phase 1 write-up (Tiny Aya Global 3.35B), kept as written apart from links and the
+corrections marked; its numbered sections 1–9 describe Phase 1.
 
 > **Result, run once.** On four companies it never saw, with the same environment, tools, stage controller and
 > budgets for both arms, the fine-tuned Tiny Aya agent scored **1.48** against the best-prompted base model's **0.65**
@@ -16,7 +16,7 @@ corrections marked; its numbered sections 1–9 describe Stage 1.
 > numbers are not held out, scores **+1.02** and **+1.11** over the base model on the same cases and finishes **46 of
 > 48** and **65 of 72** investigations (the base model 4 and 2).
 
-**Stage 1: version 1, frozen tests run once**
+**Phase 1: version 1, frozen tests run once**
 
 | **+0.83** | **+0.52** | **$0.03** |
 |:---:|:---:|:---:|
@@ -32,9 +32,9 @@ corrections marked; its numbered sections 1–9 describe Stage 1.
 
 | | What it is | Files | Numbers |
 |---|---|---|---|
-| **aemon-8b (Stage 2)** | one LoRA on Aya Expanse 8B (adapter A, training seed 7), distilled from Command A+, served with the same guards | `aemon-8b-adapter.gguf` on the [8B model page](https://huggingface.co/two-eyed-ravens/aemon-8b) (with the PEFT adapter); the [live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) runs it | +0.70 over the prompted 8B on test set 3, run once ([paper](stage2/PAPER_STAGE2.pdf)) |
+| **aemon-8b (Phase 2)** | one LoRA on Aya Expanse 8B (adapter A, training seed 7), distilled from Command A+, served with the same guards | `aemon-8b-adapter.gguf` on the [8B model page](https://huggingface.co/two-eyed-ravens/aemon-8b) (with the PEFT adapter); the [live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) runs it | +0.70 over the prompted 8B on test set 3, run once ([paper](stage2/PAPER_STAGE2.pdf)) |
 | **Version 1** | the evaluated adapter: one LoRA on Tiny Aya Global, distilled from Command A+ | `tiny-aya-global-strategy-lora-bf16.gguf` on the [model page](https://huggingface.co/two-eyed-ravens/aemon) (with the PEFT adapter) | +0.83 and +0.52 on the two frozen tests, run once (section 7) |
-| **Final system (Stage 1)** | what the Stage 1 app and its live demo run: version 1 gathers the evidence, version 3 (continued on a second teacher's runs) reasons, with decoding-time guards that remove failing actions | both adapters (`v3_adapter.gguf` added); `app/run_model.sh` serves them and `app/server.py` sets the guards ([Run it](../README.md#run-it)) | +1.02 and +1.11 over the base model on the same cases, measured after the tests (not held out) |
+| **Final system (Phase 1)** | what the Phase 1 app and its live demo run: version 1 gathers the evidence, version 3 (continued on a second teacher's runs) reasons, with decoding-time guards that remove failing actions | both adapters (`v3_adapter.gguf` added); `app/run_model.sh` serves them and `app/server.py` sets the guards ([Run it](../README.md#run-it)) | +1.02 and +1.11 over the base model on the same cases, measured after the tests (not held out) |
 | Experimental variants | adapter-switching rules, a company status check, a recovery controller, corrective distillation, a verification layer, grounded beliefs | runs and judgments under `experiments/` | [docs/FINAL_SYSTEM.md](FINAL_SYSTEM.md); none is in the app |
 
 <picture>
@@ -44,7 +44,7 @@ corrections marked; its numbered sections 1–9 describe Stage 1.
 
 ![The reasoning map of one investigation: question, rival hypotheses, the evidence weighed for each, the challenge, the proposed test and the recommendation](figures/ui/redesign/after/map.png)
 
-**A judge's 60-second view**
+**A 60-second view**
 1. Open the [first test's run gallery](replays/final/README.md): every case, base and fine-tuned side by side, with
    how each run ended and its blind scores.
 2. Click the filter "fine-tuned finished, base did not" (25 of 48 pairs) and open any pair.
@@ -58,7 +58,7 @@ cases** and in 44 of 47 paired runs (exact sign test, p = 2.5e-10); on the secon
 runs (`reports/judge/*/paired_counts.json`, mean of two judges).
 
 **In brief**
-- **What it is.** In Stage 1, a small open-weights model (3.35B; CC-BY-NC 4.0, non-commercial) that runs a strategy investigation
+- **What it is.** In Phase 1, a small open-weights model (3.35B; CC-BY-NC 4.0, non-commercial) that runs a strategy investigation
   as an auditable procedure, locally: it frames the decision, states rival causal explanations, weighs evidence for and
   against each, designs a test with a decision rule, and recommends. The environment checks every step: a quote that
   is not word for word in its source is refused, rival explanations must differ, and a simulated result cannot stand
@@ -79,7 +79,7 @@ The name is a nod to Maester Aemon, a counsellor known for sound judgement in un
 situations.
 
 
-**Contents:** [1 Problem and approach](#1-problem-and-approach) · [2 Hackathon repositories used](#2-hackathon-repositories-used) ·
+**Contents:** [1 Problem and approach](#1-problem-and-approach) · [2 Toolkits used](#2-toolkits-used) ·
 [3 Models and licences](#3-models-and-licences) · [4 Data, cases and licences](#4-data-cases-and-licences) ·
 [5 Model artifacts](#5-model-artifacts) · [6 Data artifacts](#6-data-artifacts) ·
 [7 Experiments and findings](#7-experiments-and-findings) · [8 With more credits](#8-with-more-credits) ·
@@ -98,9 +98,9 @@ theories of who would change their behaviour and why; derive predictions that te
 evidence against the favoured theory; design a test with a decision rule when information is worth its cost; and
 revise when new evidence arrives.
 
-**Track 3 problem statements:** 3, *agentic distillation* (a stronger teacher's agent trajectories distilled into a
-small local student), and 7, *business workflow and decision agents* (a multi-step investigation with rules and a full
-audit trail). *Efficient trajectories* (2) came out as a measured result: 61 tool calls per finished investigation
+**Problems addressed:** *agentic distillation* (a stronger teacher's agent trajectories distilled into a
+small local student), and *business workflow and decision agents* (a multi-step investigation with rules and a full
+audit trail). *Efficient trajectories* came out as a measured result: 61 tool calls per finished investigation
 against the base model's 242, and 39 for the final system.
 
 **The question we test:** can agentic fine-tuning teach that procedure to a small model, beyond what a stage controller
@@ -127,7 +127,7 @@ very likely, a signal within one run rather than a calibrated probability. The f
 - **The student**, Tiny Aya Global, fine-tuned with AgentTune (LoRA) on the teacher's tool calls, then evaluated with
   AuditKIT, executable checks and two blind LLM judges.
 
-## 2. Hackathon repositories used
+## 2. Toolkits used
 
 **AgentTune** (`src/aemon/training/train.py`, `training/masking_gate.py`)
 - `agenttune.agentic.distill_trainer.create_distill_trainer` builds the distillation trainer (TRL SFT with PEFT LoRA)
@@ -170,7 +170,7 @@ CuratorKIT filters the rows.
 - **Dossier** (`data/dossier/evidence.json`): public records, each with its URL, date and an excerpt. Version 1 was
   trained and first tested on 1,334 of them (935 independent observations, such as standards, regulatory filings,
   studies and trade press; 399 company claims, kept apart so a theory cannot rest only on what a company says about
-  itself). With the second test's companies and the later training cases it held 1,958 (1,246 and 712); Stage 2's test set 3
+  itself). With the second test's companies and the later training cases it held 1,958 (1,246 and 712); Phase 2's test set 3
   added 230 verified records, 2,188 in all. Records
   written after a decision date are flagged.
 - **Cases**: when version 1 was trained, 137 development cases on 64 companies, plus 16 held-out cases on 4 companies
@@ -224,7 +224,7 @@ Dataset: [two-eyed-ravens/aemon](https://huggingface.co/datasets/two-eyed-ravens
 (in the same collection):
 - the training rows: 4,302 from the Command A+ teacher, 51 correction rows, and 3,611 (plus 262 for validation) from
   the DeepSeek V4-Pro teacher, each bound to its teacher episode;
-- the dossier in full as of Stage 1 (1,958 records; this repository's copy adds test set 3's 230) and every case: 207 development,
+- the dossier in full as of Phase 1 (1,958 records; this repository's copy adds test set 3's 230) and every case: 207 development,
   16 final-test and 24 second-test cases, with both freeze files;
 - the second teacher's investigations (transcripts, provenance, request logs);
 - evaluation runs, blinded judge packets, judge outputs and reports for every campaign: development, both frozen
@@ -312,7 +312,7 @@ bootstrap; second test from +0.25); and scoring each pair only on the rubric dim
 removes the base model's 25 context-limit stops from the comparison, makes the difference larger, **+0.92 [0.83, 1.01]**
 and **+0.90 [0.81, 0.99]**.
 
-### The Track 3 metrics by name: task success, tool-call accuracy, latency
+### The agent metrics by name: task success, tool-call accuracy, latency
 
 Per company, from the saved runs (`scripts/release/track3_metrics.py`, `reports/track3_metrics.json`). Task success
 is the share of runs that finish with an accepted recommendation; tool-call accuracy is accepted calls over all calls
@@ -506,7 +506,7 @@ companies. What we already tried beyond the final system is in [docs/FINAL_SYSTE
 Team Two-eyed Ravens: Hatem Saadallah and Nour Jennane, Master's students in artificial intelligence and AI
 researchers.
 
-Built with AgentTune, AuditKIT and CuratorKIT (Lexsi Labs), Tiny Aya, Aya Expanse and Command A+ (Cohere), Unsloth, PEFT, TRL and llama.cpp,
+Built with AgentTune, AuditKIT and CuratorKIT, Tiny Aya, Aya Expanse and Command A+ (Cohere), Unsloth, PEFT, TRL and llama.cpp,
 on NVIDIA A100 GPUs (40 GB and 80 GB slices, Slurm). Claude (Anthropic) and Codex (OpenAI) served as blind judges.
 
 ---

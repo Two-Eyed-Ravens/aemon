@@ -61,7 +61,7 @@ Next is a stronger teacher: Command A+, tested under the same controller with th
 
 ## Command A+, first real runs
 
-Command A+ Q4_K_M (Apache 2.0, revision `a26ba92`), code `b9cd4a6`, teacher prompt, on the same three cases with the current controller. Files are `tooling/real_model/strategy/teacher/cap_b.*`. One reader on three runs. **These are evaluation-only until the organizers confirm an out-of-list teacher.** The earlier `cap_first_three` job is a harness failure, because the parser rejected the thinking block before each valid call.
+Command A+ Q4_K_M (Apache 2.0, revision `a26ba92`), code `b9cd4a6`, teacher prompt, on the same three cases with the current controller. Files are `tooling/real_model/strategy/teacher/cap_b.*`. One reader on three runs. **These are evaluation-only until the teacher's use is confirmed.** The earlier `cap_first_three` job is a harness failure, because the parser rejected the thinking block before each valid call.
 
 **Verdict: the first teacher whose reasoning is worth learning from, pending the gates.**
 
@@ -80,4 +80,4 @@ Command A+ Q4_K_M (Apache 2.0, revision `a26ba92`), code `b9cd4a6`, teacher prom
 
 **Weaknesses:** test thresholds reappear in the recommendation, which `no_invented_numbers` flags. Theory predictions carry analyst thresholds, such as €45. One test does not discriminate.
 
-**Before any row is used:** the organizers must confirm an out-of-list teacher, and the protocol's row screener must be qualified. At about 29 minutes a run, one cluster day gives about 48 runs, so a pilot of 50 to 100 investigations is feasible.
+**Before any row is used:** the teacher's use must be confirmed, and the protocol's row screener must be qualified. At about 29 minutes a run, one cluster day gives about 48 runs, so a pilot of 50 to 100 investigations is feasible.

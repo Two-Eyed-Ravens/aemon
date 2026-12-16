@@ -1,4 +1,4 @@
-"""The Track 3 metrics on test set 3 for every arm, with Stage 1's definitions (scripts/release/track3_metrics.py): task
+"""The agent metrics on test set 3 for every arm, with Stage 1's definitions (scripts/release/track3_metrics.py): task
 success (finished investigations), tool-call accuracy (accepted calls over all calls), calls per finished run, and
 latency as the model time each run recorded (the sum of its turns' seconds; median over runs). The arms ran on
 different hardware and serving setups (A100 slices for the local models, Anthropic's API for Haiku), so latency is

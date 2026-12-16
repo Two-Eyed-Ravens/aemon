@@ -1,5 +1,5 @@
 # aemon-8b as a hosted demo on one L4 GPU: the React interface, the FastAPI app and llama.cpp serving Aya Expanse 8B
-# with adapter A (Stage 2's evaluated configuration), in one container (port 7860, user 1000).
+# with adapter A (Phase 2's evaluated configuration), in one container (port 7860, user 1000).
 FROM node:22-slim AS web
 WORKDIR /web
 COPY app/web/package.json app/web/package-lock.json ./

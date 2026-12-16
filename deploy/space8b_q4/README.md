@@ -27,9 +27,9 @@ Every quote is checked word for word against its source.
   password, so a username is not private.
 - **Speed.** This Space runs on one GPU and sleeps when idle; the first visit after a pause takes a few minutes to wake.
   An investigation stops after 45 steps, the budget of the evaluated runs.
-- **What runs.** The 4-bit configuration judged on Stage 2's test set 3: adapter A merged into the base and quantized
+- **What runs.** The 4-bit configuration judged on Phase 2's test set 3: adapter A merged into the base and quantized
   to Q4_K_M, the compact prompt and the six decoding guards, served with llama.cpp. On the twelve held-out companies it
   scores 1.59 against 1.71 for full precision and 1.01 for the same model prompted.
 
-Built for the Lexsi AI Hackathon, Track 3 (Agentic Fine-Tuning), by Team Two-eyed Ravens.
+Built by Team Two-eyed Ravens.
 Code: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).

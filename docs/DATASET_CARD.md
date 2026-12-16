@@ -36,7 +36,7 @@ configs:
 
 # Dataset Card: Strategic Opportunity-Analysis Demonstrations (training and evaluation data for aemon)
 
-Team Two-eyed Ravens | Lexsi AI Hackathon Track 3 (Agentic Fine-Tuning) | November 2026
+Team Two-eyed Ravens | November 2026
 
 ## 1. Dataset Summary
 
@@ -145,7 +145,7 @@ The version 1 demonstrations (`training/rows.jsonl`, `training/validation_rows.j
 * **GGUF Release:** `bartowski/command-a-plus-05-2026-GGUF`
 * **Revision:** `a26ba921242484b5e1a8ac8519169fe7421c3ab3`
 * **File Stem:** `command-a-plus-05-2026-Q4_K_M`
-* **License:** Apache 2.0 (confirmed eligible for Lexsi Track 3)
+* **License:** Apache 2.0
 * **Weights Checksum (Part 1 SHA-256):** `03cf0669f0a6f338a064f264b7c54df1bb882d16860ea513727b199c1ff05b8f` (registered in `TEACHER_WEIGHTS`, `src/aemon/common/constants/pipeline.py`)
 
 ### Teacher Runtime and Prompting
