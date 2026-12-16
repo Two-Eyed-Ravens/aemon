@@ -3,7 +3,7 @@
 # guarded arm; then both judges on every packet, packets already judged reused (identical runs share a packet).
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-O=experiments/loop_guards/test2 R=$HOME/lexsi-backup/judge_results/loop_guards_test2 K=$HOME/lexsi-backup/judge_keys
+O=experiments/loop_guards/test2 R=$HOME/aemon-backup/judge_results/loop_guards_test2 K=$HOME/aemon-backup/judge_keys
 ROUTE=default=3,brief=0,frame=0,evidence=0 F=no_repeats,quote_menu,resample_repeats,budget
 until [ -s $O/guarded.json ]; do sleep 120; done
 echo "arm3 start $(date +%T)"

@@ -27,7 +27,7 @@ REPO = Path(__file__).resolve().parents[2]
 # Personal and internal identifiers, replaced by the same placeholders as scripts/release/build_public_repo.py
 SCRUB = {
     'CLUSTER_ACCOUNT': 'CLUSTER_ACCOUNT', 'CLUSTER_ACCOUNT_2': 'CLUSTER_ACCOUNT_2', 'CLUSTER_HOST': 'CLUSTER_HOST', '/home/USER': '/home/USER', '/home/USER': '/home/USER',
-    '-home-hatem-': '-home-USER-',  # the same home folder inside a temporary-folder name
+    '-home-USER-': '-home-USER-',  # the same home folder inside a temporary-folder name
 }
 SURROGATE = re.compile(r'[\ud800-\udfff]')
 EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}')

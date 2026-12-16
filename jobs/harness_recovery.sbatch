@@ -12,7 +12,7 @@
 # baseline on 6 training cases, the selected one on the 15 validation cases at 3 attempts. SNAPSHOT is the deployed
 # code (with tests/, data/ and experiments/harness/), CODE_REVISION its commit.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 : "${SNAPSHOT:?path to the immutable experiment snapshot}"
 : "${CODE_REVISION:?source revision label}"
 PY=${PY:-$L/env/bin/python}

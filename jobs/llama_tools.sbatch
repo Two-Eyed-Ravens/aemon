@@ -10,7 +10,7 @@
 # bench's 4-bit file, and prints the server's flags for batching, caching and speculative decoding. cmake is installed
 # into node memory; only the quantize binary (a few MB) goes to home. Set TAG (the server's build, b12032).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 D=/dev/shm/tools-$SLURM_JOB_ID
 trap 'rm -rf "$D"' EXIT
 mkdir -p $D

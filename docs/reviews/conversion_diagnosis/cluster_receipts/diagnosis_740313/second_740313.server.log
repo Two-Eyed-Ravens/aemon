@@ -3,7 +3,7 @@
 0.00.456.636 I srv  init_listene: The UI is disabled
 0.00.456.638 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
 0.00.457.818 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.462.547 I srv    load_model: loading model '/home/CLUSTER_ACCOUNT/lexsi/models/tiny-aya-global-bf16.gguf'
+0.00.462.547 I srv    load_model: loading model '/home/CLUSTER_ACCOUNT/aemon/models/tiny-aya-global-bf16.gguf'
 0.01.403.601 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
 0.14.360.148 W llama_context: n_ctx_seq (12288) > n_ctx_train (8192) -- possible training context overflow
 0.14.379.996 I cmn          init: llama threadpool init, n_threads = 24

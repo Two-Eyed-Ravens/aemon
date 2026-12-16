@@ -3,7 +3,7 @@
  "seed": 20261109,
  "created": "2026-11-09T12:19:12",
  "sources": {
-  "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json": {
+  "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json": {
    "sha256": "21ce76512d451ce9dd557ffa453a1245f46b69e4c7e8abe31214299e7880314e",
    "code_revision": "d3aa608",
    "protocol": "3415c59103e8",
@@ -19,7 +19,7 @@
     "id": "2e1ec3d022f2"
    }
   },
-  "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json": {
+  "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json": {
    "sha256": "e03461c79ad5689fa972d407d7a8b30ea97352ff0a5d4872ede73db968a5ec39",
    "code_revision": "d3aa608",
    "protocol": "3415c59103e8",
@@ -35,7 +35,7 @@
     "id": "2e1ec3d022f2"
    }
   },
-  "/home/USER/lexsi-transfer-scratchpad/dev3/dev3_asevaluated.jsonl": {
+  "/home/USER/aemon-transfer-scratchpad/dev3/dev3_asevaluated.jsonl": {
    "sha256": "fe6ba1cbfeb4080b8f65404d6a0f566c9987b6fb44dcbe0044cd6f9ea8e1f9b1",
    "note": "development (validation) runs, exploratory stratum only"
   }
@@ -69,7 +69,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 5,
    "prefix": [
     {
@@ -393,7 +393,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 11,
    "prefix": [
     {
@@ -712,7 +712,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -1165,7 +1165,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -1634,7 +1634,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -2166,7 +2166,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -2551,7 +2551,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -2893,7 +2893,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -3307,7 +3307,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -3753,7 +3753,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 2,
    "prefix": [
     {
@@ -4283,7 +4283,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 17,
    "prefix": [
     {
@@ -4667,7 +4667,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 3,
    "prefix": [
     {
@@ -5166,7 +5166,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 5,
    "prefix": [
     {
@@ -5596,7 +5596,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 16,
    "prefix": [
     {
@@ -6000,7 +6000,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 2,
    "prefix": [
     {
@@ -6511,7 +6511,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -6757,7 +6757,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 8,
    "prefix": [
     {
@@ -6865,7 +6865,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 6,
    "prefix": [
     {
@@ -6974,7 +6974,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -7261,7 +7261,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 6,
    "prefix": [
     {
@@ -7368,7 +7368,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -7655,7 +7655,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -7867,7 +7867,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -8061,7 +8061,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 33,
    "prefix": [
     {
@@ -8255,7 +8255,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train_adapter.json",
    "original_calls_after": 24,
    "prefix": [
     {
@@ -8534,7 +8534,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 20,
    "prefix": [
     {
@@ -8861,7 +8861,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 13,
    "prefix": [
     {
@@ -9285,7 +9285,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/v2_harvest_train2_adapter.json",
+   "source": "/home/USER/aemon-transfer-scratchpad/v2_harvest_train2_adapter.json",
    "original_calls_after": 26,
    "prefix": [
     {
@@ -9563,7 +9563,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/dev3/dev3_asevaluated.jsonl",
+   "source": "/home/USER/aemon-transfer-scratchpad/dev3/dev3_asevaluated.jsonl",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -10023,7 +10023,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/dev3/dev3_asevaluated.jsonl",
+   "source": "/home/USER/aemon-transfer-scratchpad/dev3/dev3_asevaluated.jsonl",
    "original_calls_after": 4,
    "prefix": [
     {
@@ -10483,7 +10483,7 @@
     "staged": true,
     "quote_marks": true
    },
-   "source": "/home/USER/lexsi-transfer-scratchpad/dev3/dev3_asevaluated.jsonl",
+   "source": "/home/USER/aemon-transfer-scratchpad/dev3/dev3_asevaluated.jsonl",
    "original_calls_after": 4,
    "prefix": [
     {

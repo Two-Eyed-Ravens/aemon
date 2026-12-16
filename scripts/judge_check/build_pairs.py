@@ -3,7 +3,7 @@
 companies, shown as 20 shuffled packets labelled P01..P20, so neither the arm nor the pairing is visible. Scored on
 problem framing and evidence judgement, which the prompted model does reach. The key stays outside the repository.
 
-Usage: python scripts/judge_check/build_pairs.py --out experiments/judge_check --key ~/lexsi-backup/judge_keys/hand_pairs_key.json
+Usage: python scripts/judge_check/build_pairs.py --out experiments/judge_check --key ~/aemon-backup/judge_keys/hand_pairs_key.json
 """
 
 import argparse
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from build_sample import JUDGING, TEMPLATE
 
-KEY = Path.home() / 'lexsi-backup/judge_keys/stage2k_all_key.jsonl'
+KEY = Path.home() / 'aemon-backup/judge_keys/stage2k_all_key.jsonl'
 PREDICTIONS = JUDGING / 'codexsol170_predictions_stage2k_all.jsonl'
 PACKET_FILES = ('packets_stage2_A7_guards.jsonl', 'packets_stage2_Pc_guards.jsonl')
 ARMS = ('ayaA7_guards', 'ayaP_compact_guards')

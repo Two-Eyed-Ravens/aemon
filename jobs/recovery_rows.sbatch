@@ -11,7 +11,7 @@
 # jobs/train_base.sbatch. CPU only. Set REVISION; the teacher reports and their manifest are in $L/teacher_reports,
 # with used.txt naming the 52 reports rows/final.jsonl was built from (rows/final.decisions.json).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 R=$L/teacher_reports
 cd $L/code_$REVISION
 export PYTHONPATH=$L/code_$REVISION/src PYTHONDONTWRITEBYTECODE=1

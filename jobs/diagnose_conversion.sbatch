@@ -16,7 +16,7 @@ set -euo pipefail
 : "${REFERENCE_REPORT:?original conversion JSON required}"
 : "${ROWS:?archived source row file required}"
 : "${NAME:?diagnostic label required}"
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_$REVISION/src
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK OPENBLAS_NUM_THREADS=$SLURM_CPUS_PER_TASK

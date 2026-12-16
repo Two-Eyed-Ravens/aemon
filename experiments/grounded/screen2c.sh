@@ -2,9 +2,9 @@
 # Evidence first screen: the gpt-6-sol half and the reports, started as soon as Claude Code had judged C and D.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-O=experiments/grounded/screen2 K=$HOME/lexsi-backup/judge_keys/grounded_screen2_key.jsonl R=$HOME/lexsi-backup/judge_results/grounded_screen2
-R1=$HOME/lexsi-backup/judge_results/grounded_screen
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+O=experiments/grounded/screen2 K=$HOME/aemon-backup/judge_keys/grounded_screen2_key.jsonl R=$HOME/aemon-backup/judge_results/grounded_screen2
+R1=$HOME/aemon-backup/judge_results/grounded_screen
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 mkdir -p $O $R
 # judged earlier: A and B by both judges in the 18:15 screen (gpt-6-sol may still be running there)
 reuse() {  # judge, files...

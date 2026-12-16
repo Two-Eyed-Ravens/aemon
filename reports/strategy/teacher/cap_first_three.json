@@ -11,7 +11,7 @@
   "max_errors": 4,
   "max_tokens": 520,
   "context": 12288,
-  "output": "/home/CLUSTER_ACCOUNT/lexsi/runs/teacher/cap_first_three.json",
+  "output": "/home/CLUSTER_ACCOUNT/aemon/runs/teacher/cap_first_three.json",
   "backend": "llama",
   "model_label": "command-a-plus-05-2026-Q4_K_M a26ba92 code 8a27c1f",
   "training_eligible": false,

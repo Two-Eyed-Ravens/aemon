@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 one() {  # NAME judge
-  local N=$1 b=$2 O=experiments/haiku/$1 R=$HOME/lexsi-backup/judge_results/haiku_$1 want n
+  local N=$1 b=$2 O=experiments/haiku/$1 R=$HOME/aemon-backup/judge_results/haiku_$1 want n
   want=$(grep -c . $O/packets_new_$b.jsonl)
   for round in 1 2 3; do
     n=$(cat $R/$b/*/result.json 2>/dev/null | grep -c '"judgment"')
@@ -20,7 +20,7 @@ one() {  # NAME judge
 }
 one final claudecode & one final codexsol & one test2 claudecode & one test2 codexsol & wait
 for N in final test2; do
-  O=experiments/haiku/$N R=$HOME/lexsi-backup/judge_results/haiku_$N K=$HOME/lexsi-backup/judge_keys/haiku_${N}_key.jsonl
+  O=experiments/haiku/$N R=$HOME/aemon-backup/judge_results/haiku_$N K=$HOME/aemon-backup/judge_keys/haiku_${N}_key.jsonl
   for j in claudecode codexsol; do cat $O/${j}_reused.jsonl $R/$j/predictions.jsonl > $O/${j}_predictions.jsonl; done
   for c in final_system,haiku v1,haiku haiku,base; do
     .venv/bin/python -W ignore -m aemon.evaluation.judging.report --key $K --judge claudecode=$O/claudecode_predictions.jsonl \

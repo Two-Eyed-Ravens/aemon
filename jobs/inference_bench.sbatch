@@ -17,7 +17,7 @@
 # ADAPTER_DIR (the PEFT adapter), REVISION, PY (transformers and peft: env_train on the second account).
 # Optional: PRECISIONS, SLOTS, CASES, SPLIT (default development) and ATTEMPTS (default 3, 1 at one slot).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 PY=${PY:-$L/env/bin/python}
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
 module load cuda/12.8

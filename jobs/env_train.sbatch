@@ -10,7 +10,7 @@
 # locked requirements (requirements.lock.txt), at $L/env_train. Built on a compute node; the marker is written only
 # after a complete install. Set REVISION (the code copy holding the lock file).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 E=$L/env_train
 [ -f $E/.installed ] && { echo "already installed"; exit 0; }
 rm -rf $E

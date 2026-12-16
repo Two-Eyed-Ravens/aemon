@@ -2,7 +2,7 @@
 agreement within one point, Spearman correlation, and the mean difference in level (judge minus hand), overall and by
 arm. Reads the exported page scores, the private key and the judge's saved predictions.
 
-Usage: python scripts/judge_check/agreement.py --scores hand_check_scores.json --key ~/lexsi-backup/judge_keys/hand_check_key.json
+Usage: python scripts/judge_check/agreement.py --scores hand_check_scores.json --key ~/aemon-backup/judge_keys/hand_check_key.json
 """
 
 import argparse

@@ -12,7 +12,7 @@
 # Shows how much of the Q4 stalling comes from quantization, and is the runtime an adapter would later use.
 set -euo pipefail
 PORT=$((20000 + SLURM_JOB_ID % 20000))  # each job its own port, so two jobs on one node never share a server
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_${REVISION:-unset}/src  # the package, from this job's own copy of the code
 G=$L/models/tiny-aya-global-bf16.gguf
 OUT=$L/runs/base

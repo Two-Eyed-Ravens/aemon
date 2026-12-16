@@ -20,7 +20,7 @@ from aemon.environment.stages import current_stage
 from aemon.rl.reward import replay_to, run_rewards, score_call, step_reward
 
 STUDENT = Path('experiments/screen/aya-expanse-8b-s7-student_none.json')
-KEY = Path.home() / 'lexsi-backup/judge_keys/stage2i_all_key.jsonl'
+KEY = Path.home() / 'aemon-backup/judge_keys/stage2i_all_key.jsonl'
 PREDICTIONS = Path('experiments/screen/judging/codexsol170_predictions_stage2i_all.jsonl')
 MIN_SPEARMAN = 0.3
 PROBES_PER_RUN = 3

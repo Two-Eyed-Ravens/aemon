@@ -32,7 +32,7 @@ COPY --chown=1000:1000 . .
 COPY --chown=1000:1000 --from=web /web/dist app/web/dist
 RUN chmod +x start.sh && chown 1000:1000 /home/aemon
 USER 1000
-ENV HOME=/home/aemon AEMON_SEED=/home/aemon/seed/history.json LEXSI_DATA=/tmp/aemon-data LIVE_MODEL=aemon8b \
+ENV HOME=/home/aemon AEMON_SEED=/home/aemon/seed/history.json AEMON_DATA=/tmp/aemon-data LIVE_MODEL=aemon8b \
     MAX_TURNS=45 PYTHONDONTWRITEBYTECODE=1 CROSS_SITE_COOKIE=1
 EXPOSE 7860
 CMD ["./start.sh"]

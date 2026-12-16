@@ -23,7 +23,7 @@
   "backend": "claudecode",
   "model_label": "tiny-aya-global-q4_k_m.gguf a602ea7",
   "weights_sha256": null,
-  "manifest": "/home/USER/Desktop/lexsi-ai-hackathon/reports/strategy/provenance.jsonl",
+  "manifest": "/home/USER/Desktop/aemon/reports/strategy/provenance.jsonl",
   "temperature": 0,
   "attempts": 1,
   "workers": 1,

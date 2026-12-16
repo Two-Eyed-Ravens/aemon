@@ -80,4 +80,4 @@
 {"judge": "codexsol", "packet": "ab47e7800458ed79", "valid": false}
 {"judge": "codexsol", "packet": "3977dd275d8ce2a8", "valid": false}
 {"judge": "codexsol", "packet": "282fbb03d7f9ee3d", "valid": false}
-{"predictions": "/home/USER/lexsi-backup/judge_results/screen_round1/codexsol/predictions.jsonl", "diagnostic_only": false}
+{"predictions": "/home/USER/aemon-backup/judge_results/screen_round1/codexsol/predictions.jsonl", "diagnostic_only": false}

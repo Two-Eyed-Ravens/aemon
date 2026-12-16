@@ -39,10 +39,10 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'src'))
 from aemon.evaluation.judging.report import episode_scores, load  # noqa: E402
 
-HOME = Path.home() / 'lexsi-backup/mlflow'
+HOME = Path.home() / 'aemon-backup/mlflow'
 TRACKING = os.environ.get('MLFLOW_TRACKING_URI', f'sqlite:///{HOME}/mlflow.db')
 ARTIFACTS = f'file://{HOME}/artifacts'
-TRAINING_STATES = Path.home() / 'lexsi-backup/cluster/training_states'
+TRAINING_STATES = Path.home() / 'aemon-backup/cluster/training_states'
 # run folder on the cluster -> (name in the docs, training report written at its last step)
 TRAINED = {
     'final_pilot': ('v1 (submitted adapter)', 'report-step1971.json'),

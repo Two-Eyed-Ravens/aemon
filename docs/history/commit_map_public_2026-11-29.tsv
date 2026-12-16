@@ -38,7 +38,7 @@ f5bc72d0ae8796d9bcf166253a7f339267a50e6b	47e362ebe6985d2169d62c2431a7c0ad4c1aa9f
 29d5aa91629e83e03850505369d1226d7da74c41	30594ce4d74ef62c7218a1d10a390faa67f90476	Link the Hugging Face article
 92d602bb49ffafe4a9375fd6c60bcc3fe2136960	9dabda1490db9a0e2194335b96cfb62943d78d40	Sign-in works inside the Hugging Face Space page (partitioned cross-site cookie)
 90f021ac037b7b849b3a3bfc2b7d98445e0ffb59	2e91f911efb4da264756f0315d7ed14bba329c3a	Hugging Face model and dataset renamed to HatemSaadallah/aemon
-553edfd2ef44c7c3ca937ea5660231a3cad295f6	9a60c41900bf8ca788448734332bcc11581ca733	Two outside reviews answered: dataset split published as trained, which-aemon-is-which tables, the app section first, licence beside 'open', metric labels, the article rewritten in Lexsi's nine sections; model and dataset under the organisation two-eyed-ravens
+553edfd2ef44c7c3ca937ea5660231a3cad295f6	9a60c41900bf8ca788448734332bcc11581ca733	Two outside reviews answered: dataset split published as trained, which-aemon-is-which tables, the app section first, licence beside 'open', metric labels, the article rewritten in nine sections; model and dataset under the organisation two-eyed-ravens
 53b32e295830ac5faae6654753580e8c4a6bd6b6	c7fc5a88665733ccf56f45bba9d95bbedcfd767d	docs: add aemon demo video to README
 97445277065819e44e33198482cf28f7965eb890	7171838662c93b43d3c169ae2888dfec7fb78e85	docs: use high-resolution thumbnail for demo video
 d9267bd2be88a8e404127f2655bc9355a8943898	07921043f178659f4bc98dbff7e2ed4547dc84e2	Article checked against a write-up checklist: front matter, languages and leak check, metric directions, training table, compute and cost per 1,000, expected before and after, reproduction, declaration, LLM usage, references, appendix

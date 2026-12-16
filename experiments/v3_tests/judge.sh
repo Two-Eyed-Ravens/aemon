@@ -5,13 +5,13 @@
 # version 3 minus version 1, and each minus base. The key stays outside the repository while judging.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 one() {  # set, job, split, v1 folder, v1 prefix
   local SET=$1 JOB=$2 SPLIT=$3 V1=$4 PRE=$5
-  local OUT=reports/judge/${SET}_v3 KEY=$HOME/lexsi-backup/judge_keys/${SET}_v3_key.jsonl RES=$HOME/lexsi-backup/judge_results/${SET}_v3/claudecode_${SET}_v3
-  mkdir -p $OUT $HOME/lexsi-backup/judge_keys
+  local OUT=reports/judge/${SET}_v3 KEY=$HOME/aemon-backup/judge_keys/${SET}_v3_key.jsonl RES=$HOME/aemon-backup/judge_results/${SET}_v3/claudecode_${SET}_v3
+  mkdir -p $OUT $HOME/aemon-backup/judge_keys
   until python3 scripts/cluster/cluster.py status 2>/dev/null | grep -q "^$JOB .*\(COMPLETED\|FAILED\|CANCELLED\|TIMEOUT\)"; do sleep 300; done
-  rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/eval/${PRE}_v3_adapter.json $OUT/ || { echo "$SET: no version 3 report"; return 1; }
+  rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/eval/${PRE}_v3_adapter.json $OUT/ || { echo "$SET: no version 3 report"; return 1; }
   .venv/bin/python -c "import json; s=json.load(open('$OUT/${PRE}_v3_adapter.json'))['summary']; print('$SET v3', json.dumps({k: s[k] for k in ('episodes', 'finished', 'end_to_end_success', 'stop_reasons', 'refused_calls', 'mean_calls')}))"
   .venv/bin/python -W ignore -m aemon.evaluation.judging.packets --split $SPLIT --report base=$V1/${PRE}_base_base.json \
     --report v1=$V1/${PRE}_trained_adapter.json --report v3=$OUT/${PRE}_v3_adapter.json --packets $OUT/packets.jsonl --key $KEY

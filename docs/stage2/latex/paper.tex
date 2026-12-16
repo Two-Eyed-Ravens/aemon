@@ -84,7 +84,7 @@ its kind and what it does not show; challenge the favoured theory; propose a tes
 decision rule, or decline one; state a position with a belief per theory; revise after new evidence; finish. A stage
 controller opens only the current step's tools. Guards refuse what the procedure forbids: a quote that is not in the
 source, a theory that repeats another, a simulated result cited as support or in the recommendation. Every run is
-recorded and replayed with AuditKIT \citep{lexsi_auditkit}, which re-executes every recorded tool call through the
+recorded and replayed with AuditKIT \citep{auditkit2026}, which re-executes every recorded tool call through the
 guarded tools and scores the calls; eleven development audits skipped at run time were run afterwards on the saved
 trajectories (Section~\ref{sec:analysis}).
 
@@ -121,7 +121,7 @@ model, as the track requires. The data are 3,891 replay-exact Command~A+ tool-ca
 training companies plus 51 correction rows (3,942 in all), about 410,000 supervised tokens, with the loss on the target call only.
 LoRA \citep{hu2022lora} has rank 16, alpha 32 and dropout 0.05 on all seven linear projections of each block (224
 modules, 41.9M trainable parameters); training runs two epochs, 1,971 optimizer steps, at learning rate $10^{-4}$,
-through AgentTune's distillation trainer \citep{lexsi_agenttune,hinton2015distilling}, with Unsloth building the model
+through AgentTune's distillation trainer \citep{agenttune2026,hinton2015distilling}, with Unsloth building the model
 and adapters. Each row $r$ pairs the context $x_r$ the student saw with the teacher's next call $y_r$, and only the call's
 tokens carry loss:
 \begin{equation}
@@ -499,7 +499,7 @@ building the model. The trainer imports it unconditionally, so no adapter could 
 scores its tool calls (replay mismatches, known tool names, redundant calls, looping, guards cleared). For eleven
 Phase~2 development reports it was skipped at run time and run retrospectively on the saved trajectories, written
 beside the untouched reports with their sha256 and the tool versions (zero replay mismatches); evaluation jobs now stop
-if AgentTune or AuditKIT cannot be imported. \textbf{CuratorKIT} 0.1.25 \citep{lexsi_curatorkit} was tested in Phase~1 for row curation and
+if AgentTune or AuditKIT cannot be imported. \textbf{CuratorKIT} 0.1.25 \citep{curatorkit2026} was tested in Phase~1 for row curation and
 used for no reported model. Other models and software: the teacher Command A+ \citep{cohere2025commanda}, served
 from GGUF with llama.cpp \citep{llamacpp}, which also serves every student; Unsloth \citep{unsloth} and PEFT
 \citep{peft} for training and merging; MMLU \citep{hendrycks2021mmlu} and ARC-Challenge \citep{clark2018arc} for the

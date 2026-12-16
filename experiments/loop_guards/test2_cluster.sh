@@ -5,14 +5,14 @@
 # laptop ran out of memory (laptop_aborted_*). Packets identical to ones already judged keep those judgments.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-O=experiments/loop_guards/test2 K=$HOME/lexsi-backup/judge_keys R=$HOME/lexsi-backup/judge_results/loop_guards_test2
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+O=experiments/loop_guards/test2 K=$HOME/aemon-backup/judge_keys R=$HOME/aemon-backup/judge_results/loop_guards_test2
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 mkdir -p $O $R
 active() { python3 scripts/cluster/cluster.py status 2>/dev/null | grep -E "^75627[34] " | grep -c "RUNNING\|PENDING"; }
 sleep 600; until [ "$(active)" -eq 0 ]; do sleep 600; done
 echo "jobs ended $(date +%T)"
 for a in guarded guarded_budget; do
-  rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/eval/lg_test2_$a.json $O/$a.json || { echo "no report for $a"; exit 1; }
+  rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/eval/lg_test2_$a.json $O/$a.json || { echo "no report for $a"; exit 1; }
   .venv/bin/python -c "import json; s=json.load(open('$O/$a.json'))['summary']; print('$a', json.dumps({k: s[k] for k in ('episodes', 'finished', 'end_to_end_success', 'stop_reasons', 'refused_calls', 'mean_calls')}))"
 done
 cp reports/judge/system_test2/system_test2_dig.json $O/plain.json

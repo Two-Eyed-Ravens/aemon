@@ -23,7 +23,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PY = str(REPO / '.venv/bin/python')
-RESULTS = Path.home() / 'lexsi-backup/judge_results'
+RESULTS = Path.home() / 'aemon-backup/judge_results'
 JUDGE = os.environ.get('JUDGE', 'codex')  # codexsol: gpt-6-sol, a separate judge (DECISIONS 2026-11-11); never mixed with codex scores
 RECEIPT = {'codex': 'reports/judge/codex_score_qualification_bound.json', 'codexsol': 'reports/judge/codexsol_score_qualification.json'}[JUDGE]
 SETS = [
@@ -109,7 +109,7 @@ def report(name: str, folder: str, res: Path, compares: list[tuple[str, str]]) -
         time.sleep(120)
     key = REPO / folder / 'key.jsonl'  # copied into the repository only once every judge has finished
     if not key.exists():
-        key = Path.home() / f'lexsi-backup/judge_keys/{name}_key.jsonl'
+        key = Path.home() / f'aemon-backup/judge_keys/{name}_key.jsonl'
     for a, b in compares:
         for tag, judges in ((JUDGE, [f'{JUDGE}={res}/predictions.jsonl']),
                             ('both' if JUDGE == 'codex' else f'{other}_{JUDGE}', [f'{other}={path}', f'{JUDGE}={res}/predictions.jsonl'])):

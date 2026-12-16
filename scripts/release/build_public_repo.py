@@ -3,7 +3,12 @@ identifiers replaced by placeholders. The dossier is published as it is (Hatem, 
 publish them"), so public runs read the same excerpts as the evaluated ones. The earlier cut to one short quote per
 excerpt is removed from this build.
 
+The public copy is a research project's repository: the rewording table also takes out every reference to the
+setting the work was first done in, maps the working paths and identifiers to neutral names, and the build stops if any
+such reference is left outside a bibliographic entry (Hatem, 16 December).
+
 Usage: python scripts/release/build_public_repo.py --out DIR
+       python scripts/release/build_public_repo.py --in-place DIR   # apply the same rules to an existing public clone
 """
 
 from __future__ import annotations
@@ -49,6 +54,8 @@ DROP = (
     'docs/SIMULATION_DESIGN.md',
     'docs/RIGHTS_AUDIT.md',
     'reports/labelling/',
+    # the description of the setting the work was first done in, not of the study
+    'docs/TRACK3.md',
 )
 # the source papers and their extracted text are the publishers', not ours; internal working notes stay private too
 # Personal and internal identifiers, replaced by placeholders in the public copy (named in the README)
@@ -68,6 +75,14 @@ PERSONAL_EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@(gmail\.com|studbocconi\.it)')
 PUBLIC_EDITS = json.loads((REPO / 'scripts/release/public_rewording.json').read_text())
 REWORD = PUBLIC_EDITS['reword']
 CUT_SECTIONS = PUBLIC_EDITS['cut_sections']
+# File-scoped prose patterns, then whole-line prose rewrites per file (any number of matches), then the path and identifier
+# names applied to every text file, in order; what may still name the original setting is only a bibliographic entry
+PROSE = PUBLIC_EDITS['prose']
+PROSE_PATTERNS = [(re.compile(rule['pattern']), rule['replacement'], rule['files']) for rule in PUBLIC_EDITS['prose_patterns']]
+NAMES = PUBLIC_EDITS['names']
+NAME_PATTERNS = [(re.compile(pattern), replacement) for pattern, replacement in PUBLIC_EDITS['name_patterns']]
+LEFT = re.compile(PUBLIC_EDITS['left_pattern'], re.IGNORECASE)
+LEFT_ALLOWED = [re.compile(pattern) for pattern in PUBLIC_EDITS['left_allowed']]
 
 
 # Raw run records over this size live only in the Hugging Face dataset (its experiments/ folder holds every file); the
@@ -92,7 +107,7 @@ def slim_experiments(out: Path) -> None:
         '# Large run records, in the Hugging Face dataset\n\n'
         f'These {len(moved)} raw run records (over 2 MB each) are kept in the dataset '
         '[two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b), whose `experiments/` folder '
-        'mirrors this one file for file. Answer keys, judges\' predictions and reports stay here, so every number can be '
+        "mirrors this one file for file. Answer keys, judges' predictions and reports stay here, so every number can be "
         'recomputed from a clone.\n\n' + '\n'.join(lines) + '\n'
     )
 
@@ -114,7 +129,9 @@ def cut_section(text: str, heading: str, path: str) -> str:
     return '\n'.join(lines[:start] + lines[end:])
 
 
+TEXT_NAMES = {'Dockerfile'}
 TEXT = {
+    '.tsv',
     '.sha256',
     '.sha',
     '.jinja',
@@ -144,11 +161,83 @@ TEXT = {
 }
 
 
-def main() -> None:
-    a = argparse.ArgumentParser()
-    a.add_argument('--out', required=True)
-    args = a.parse_args()
-    out = Path(args.out)
+def replace_lines(text: str, before: str, after: str) -> str:
+    """Replace `before` wherever it stands as whole lines (it ends with its newline, or at the end of the file)."""
+    end = '' if before.endswith('\n') else r'\Z'
+    return re.sub('(?m)^' + re.escape(before) + end, lambda _: after, text)
+
+
+def scrub(path: str, text: str, strict: bool = True) -> str:
+    """The public text of one file. `strict` (a fresh build) requires each exact reword to match once; on an existing
+    public clone (`strict=False`) a reword or section already applied is skipped."""
+    new = text
+    for old, placeholder in SCRUB.items():
+        new = new.replace(old, placeholder)
+    new = PERSONAL_EMAIL.sub('USER_EMAIL', new)
+    for before, after in REWORD.get(path, []):
+        count = new.count(before)
+        if count == 0 and not strict:
+            continue
+        if count != 1:
+            raise SystemExit(f'reword not found exactly once in {path}: {before[:60]}')
+        new = new.replace(before, after)
+    for heading in CUT_SECTIONS.get(path, []):
+        if strict or heading in new.split('\n'):
+            new = cut_section(new, heading, path)
+    for pattern, replacement, files in PROSE_PATTERNS:
+        if path in files:
+            new = pattern.sub(replacement, new)
+    for before, after in PROSE.get(path, []):
+        new = replace_lines(new, before, after)
+    for old, replacement in NAMES:
+        new = new.replace(old, replacement)
+    for pattern, replacement in NAME_PATTERNS:
+        new = pattern.sub(replacement, new)
+    return new
+
+
+def is_text(path: Path) -> bool:
+    return path.suffix in TEXT or path.name in TEXT_NAMES
+
+
+def readable(path: Path) -> str | None:
+    """The file's text, or None for a binary file."""
+    try:
+        return path.read_text()
+    except UnicodeDecodeError:
+        return None
+
+
+def left_lines(root: Path, files: list[str]) -> list[str]:
+    """Lines that still name the original setting, outside the bibliographic entries allowed to."""
+    found = []
+    for f in files:
+        text = readable(root / f) or ''
+        for number, line in enumerate(text.split('\n'), 1):
+            if LEFT.search(line) and not any(allowed.search(line) for allowed in LEFT_ALLOWED):
+                found.append(f'{f}:{number}: {line.strip()[:100]}')
+    return found
+
+
+def pdfs_left(root: Path, files: list[str]) -> list[str]:
+    """PDFs whose text still names the original setting: they are copied as they are, so their sources need the fix."""
+    if shutil.which('pdftotext') is None:
+        return ['(pdftotext not installed: PDFs not checked)']
+    found = []
+    for f in (f for f in files if f.endswith('.pdf')):
+        text = subprocess.run(['pdftotext', str(root / f), '-'], capture_output=True, text=True).stdout
+        if any(LEFT.search(line) and not any(allowed.search(line) for allowed in LEFT_ALLOWED) for line in text.split('\n')):
+            found.append(f)
+    return found
+
+
+def check_left(root: Path, files: list[str]) -> None:
+    left = left_lines(root, files)
+    if left:
+        raise SystemExit(f'{len(left)} lines still name the original setting; add rules to public_rewording.json:\n' + '\n'.join(left[:40]))
+
+
+def build(out: Path) -> dict[str, int | str]:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -160,18 +249,9 @@ def main() -> None:
             continue
         src, dst = REPO / f, out / f
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if src.suffix in TEXT:
+        if is_text(src):
             text = src.read_text(errors='surrogateescape')
-            new = text
-            for old, placeholder in SCRUB.items():
-                new = new.replace(old, placeholder)
-            new = PERSONAL_EMAIL.sub('USER_EMAIL', new)
-            for before, after in REWORD.get(f, []):
-                if new.count(before) != 1:
-                    raise SystemExit(f'reword not found exactly once in {f}: {before[:60]}')
-                new = new.replace(before, after)
-            for heading in CUT_SECTIONS.get(f, []):
-                new = cut_section(new, heading, f)
+            new = scrub(f, text)
             changed += new != text
             dst.write_text(new, errors='surrogateescape')
             shutil.copymode(src, dst)  # keep scripts executable after the rewrite
@@ -179,11 +259,48 @@ def main() -> None:
             shutil.copy2(src, dst)
     slim_experiments(out)
     # The public README is its own document: results and how to run them, without the internal working notes
-    (out / 'README.md').write_text((REPO / 'docs/PUBLIC_README.md').read_text())
-    text_files = [p for p in out.rglob('*') if p.is_file()]  # every file, so a type missing from TEXT is caught
-    unscrubbed = sum(p.read_text(errors='ignore').count(k) for p in text_files for k in SCRUB)
-    unscrubbed += sum(len(PERSONAL_EMAIL.findall(p.read_text(errors='ignore'))) for p in text_files)
-    print(json.dumps({'files': len(files) - dropped, 'dropped': dropped, 'redacted_files': changed, 'excerpts': 'as they are', 'identifiers_left': unscrubbed}))
+    (out / 'README.md').write_text(scrub('README.md', (REPO / 'docs/PUBLIC_README.md').read_text()))
+    return {'files': len(files) - dropped, 'dropped': dropped, 'redacted_files': changed, 'excerpts': 'as they are'}
+
+
+def in_place(root: Path) -> dict[str, int | str]:
+    """Apply the rules to an existing public clone without rebuilding it from this repository's current files."""
+    files = subprocess.run(['git', 'ls-files'], cwd=root, capture_output=True, text=True, check=True).stdout.splitlines()
+    changed = removed = 0
+    for f in files:
+        path = root / f
+        if f.startswith(DROP):
+            path.unlink()
+            removed += 1
+        elif is_text(path):
+            text = path.read_text(errors='surrogateescape')
+            new = scrub(f, text, strict=False)
+            if new != text:
+                path.write_text(new, errors='surrogateescape')
+                changed += 1
+    return {'files': len(files), 'removed': removed, 'redacted_files': changed}
+
+
+def main() -> None:
+    a = argparse.ArgumentParser()
+    target = a.add_mutually_exclusive_group(required=True)
+    target.add_argument('--out')
+    target.add_argument('--in-place')
+    args = a.parse_args()
+    if args.out:
+        root = Path(args.out)
+        summary = build(root)
+        files = [p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()]  # every file, so a type missing from TEXT is caught
+    else:
+        root = Path(args.in_place)
+        summary = in_place(root)
+        files = subprocess.run(['git', 'ls-files'], cwd=root, capture_output=True, text=True, check=True).stdout.splitlines()
+        files = [f for f in files if (root / f).is_file()]
+    texts = [(root / f).read_text(errors='ignore') for f in files]
+    unscrubbed = sum(text.count(k) for text in texts for k in SCRUB) + sum(len(PERSONAL_EMAIL.findall(text)) for text in texts)
+    report: dict[str, object] = {**summary, 'identifiers_left': unscrubbed, 'pdfs_naming_the_setting': pdfs_left(root, files)}
+    print(json.dumps(report))
+    check_left(root, files)
 
 
 if __name__ == '__main__':

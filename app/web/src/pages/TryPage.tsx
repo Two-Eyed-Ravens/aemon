@@ -69,7 +69,7 @@ export function TryPage({ workspace: w, onError, onMemory, running = [] }: { wor
   const [starting, setStarting] = useState(false);
   const [live, setLive] = useState(false);
   const [guard, setGuard] = useState(false);  // experimental step-budget guard (docs/RECOVERY_EXPERIMENT.md), off by default
-  const [depth, setDepth] = useState<string>(() => { try { return localStorage.getItem('lexsi.depth') || 'standard'; } catch { return 'standard'; } });
+  const [depth, setDepth] = useState<string>(() => { try { return localStorage.getItem('aemon.depth') || 'standard'; } catch { return 'standard'; } });
   const [loaded, setLoaded] = useState(false);
   const [attached, setAttached] = useState<Attached[]>([]);
   const watching = useRef<string | null>(null);
@@ -244,7 +244,7 @@ export function TryPage({ workspace: w, onError, onMemory, running = [] }: { wor
             <div className="seg" role="radiogroup" aria-label="How deep to investigate">
               {(data.depths ?? []).map((d) => (
                 <button key={d.id} type="button" role="radio" aria-checked={depth === d.id} title={`${d.searches} searches, up to ${d.turns} steps`}
-                  onClick={() => { setDepth(d.id); try { localStorage.setItem('lexsi.depth', d.id); } catch { /* not remembered */ } }}>{d.label}</button>
+                  onClick={() => { setDepth(d.id); try { localStorage.setItem('aemon.depth', d.id); } catch { /* not remembered */ } }}>{d.label}</button>
               ))}
             </div>
             <span className="opt-help">{DEPTH_HINT[depth] ?? ''}</span>

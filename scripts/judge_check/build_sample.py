@@ -3,7 +3,7 @@ arms, shown under neutral labels H01..H30 in a self-contained page for scoring t
 judgement, recommendation). The key mapping labels to packets and arms is written outside the repository, so the
 scorer stays blind until the scores are exported.
 
-Usage: python scripts/judge_check/build_sample.py --out experiments/judge_check --key ~/lexsi-backup/judge_keys/hand_check_key.json
+Usage: python scripts/judge_check/build_sample.py --out experiments/judge_check --key ~/aemon-backup/judge_keys/hand_check_key.json
 """
 
 import argparse
@@ -12,7 +12,7 @@ import random
 from pathlib import Path
 
 JUDGING = Path('experiments/screen/judging')
-KEY = Path.home() / 'lexsi-backup/judge_keys/stage2i_all_key.jsonl'
+KEY = Path.home() / 'aemon-backup/judge_keys/stage2i_all_key.jsonl'
 PREDICTIONS = JUDGING / 'codexsol170_predictions_stage2i_all.jsonl'
 PACKET_FILES = ('packets_stage2_A7_guards.jsonl', 'packets_stage2_B7_guards.jsonl', 'packets_stage2_B11_guards.jsonl', 'packets.jsonl')
 ARMS = {'ayaA7_guards': 8, 'ayaB7_guards': 8, 'ayaB11_guards': 7, 'final_system': 7}

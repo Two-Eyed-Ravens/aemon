@@ -2,12 +2,12 @@
 # The fine-tuned 8B in its cost configuration (Q4_K_M, merged, 8 at once) as a test set 3 arm (DECISIONS 27 November,
 # registered before the run): wait for the job, fetch the report, judge only the new packets with both judges, analyse.
 # Usage: run_after.sh ARM ACCOUNT CONTROLPATH JOB REPORT COMPARE...
-#   e.g. run_after.sh P_compact_none CLUSTER_ACCOUNT_2 cm-lexsi2 787455 test3-prompted-compact-noguards_none.json A,P_compact_none
+#   e.g. run_after.sh P_compact_none CLUSTER_ACCOUNT_2 cm-aemon2 787455 test3-prompted-compact-noguards_none.json A,P_compact_none
 set -uo pipefail
 cd "$(dirname "$0")/../../.."
 ARM=$1 ACCT=$2 CP=$3 JOB=$4 REPORT=$5; shift 5
 O=experiments/test3/q4 T=experiments/test3 G=experiments/test3/noguards
-K=$HOME/lexsi-backup/judge_keys/test3_${ARM}_key.jsonl R=$HOME/lexsi-backup/judge_results/test3_$ARM
+K=$HOME/aemon-backup/judge_keys/test3_${ARM}_key.jsonl R=$HOME/aemon-backup/judge_results/test3_$ARM
 SSH="ssh -n -o ControlMaster=no -o ConnectTimeout=20 -o ControlPath=$HOME/.ssh/$CP $ACCT@CLUSTER_HOST"
 mkdir -p $O $R
 while true; do
@@ -16,7 +16,7 @@ while true; do
   sleep 300
 done
 echo "$(date +%H:%M) $ARM job done"
-timeout 300 scp -q -o ControlMaster=no -o ControlPath=$HOME/.ssh/$CP $ACCT@CLUSTER_HOST:lexsi/runs/bench_test3-q4/$REPORT $O/ || { echo "fetch failed"; exit 1; }
+timeout 300 scp -q -o ControlMaster=no -o ControlPath=$HOME/.ssh/$CP $ACCT@CLUSTER_HOST:aemon/runs/bench_test3-q4/$REPORT $O/ || { echo "fetch failed"; exit 1; }
 PYTHONPATH=src .venv/bin/python -W ignore -m aemon.evaluation.judging.packets --split heldout3 --report A=$T/A.json \
   --report prompted=$T/prompted.json --report A_noguards=$G/test3-A-noguards_none.json --report $ARM=$O/$REPORT \
   --packets $O/packets.jsonl --key $K || exit 1
@@ -45,7 +45,7 @@ judge codexsol170 & judge claudecode & wait
 cp $K $O/test3_${ARM}_key.jsonl
 mkdir -p $O/judging
 for j in codexsol170 claudecode; do
-  cat $T/judging/${j}_predictions.jsonl $HOME/lexsi-backup/judge_results/test3_noguards/$j/predictions.jsonl $R/$j/predictions.jsonl > $O/judging/${j}_predictions.jsonl
+  cat $T/judging/${j}_predictions.jsonl $HOME/aemon-backup/judge_results/test3_noguards/$j/predictions.jsonl $R/$j/predictions.jsonl > $O/judging/${j}_predictions.jsonl
 done
 CMP=(); for c in "$@"; do CMP+=(--compare "$c"); done
 PYTHONPATH=src .venv/bin/python scripts/test3/analyze.py --key $O/test3_${ARM}_key.jsonl \

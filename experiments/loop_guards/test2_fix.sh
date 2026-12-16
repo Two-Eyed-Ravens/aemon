@@ -4,14 +4,14 @@
 # (system_test2 and the 10:35 loop-guard campaign) keep those judgments; the rest go to both judges.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-O=experiments/loop_guards/test2_fix K=$HOME/lexsi-backup/judge_keys R=$HOME/lexsi-backup/judge_results/loop_guards_test2_fix
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+O=experiments/loop_guards/test2_fix K=$HOME/aemon-backup/judge_keys R=$HOME/aemon-backup/judge_results/loop_guards_test2_fix
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 mkdir -p $O $R
 # a failed status read (master down) counts as still running, never as ended
 active() { local s; s=$(python3 scripts/cluster/cluster.py status 2>/dev/null) || { echo 1; return; }; echo "$s" | grep -E "^756932 " | grep -c "RUNNING\|PENDING"; }
 sleep 600; until [ "$(active)" -eq 0 ]; do sleep 600; done
 echo "job ended $(date +%T)"
-for try in 1 2 3; do rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/eval/lg_test2_guarded_budget_fix.json $O/guarded_budget_fix.json && break; sleep 1200; done
+for try in 1 2 3; do rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/eval/lg_test2_guarded_budget_fix.json $O/guarded_budget_fix.json && break; sleep 1200; done
 [ -s $O/guarded_budget_fix.json ] || { echo "no report"; exit 1; }
 .venv/bin/python -c "import json; s=json.load(open('$O/guarded_budget_fix.json'))['summary']; print('fix', json.dumps({k: s[k] for k in ('episodes', 'finished', 'end_to_end_success', 'stop_reasons', 'refused_calls', 'mean_calls')}))"
 cp experiments/loop_guards/test2/plain.json experiments/loop_guards/test2/guarded_budget.json $O/

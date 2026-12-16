@@ -1,9 +1,9 @@
 {
  "config": {
   "model": "/dev/shm/train-774270/model",
-  "rows": "/home/CLUSTER_ACCOUNT_2/lexsi/rows/final.jsonl",
+  "rows": "/home/CLUSTER_ACCOUNT_2/aemon/rows/final.jsonl",
   "fixture_rows": null,
-  "out": "/home/CLUSTER_ACCOUNT_2/lexsi/runs/base_qwen3.5-4b-unsloth",
+  "out": "/home/CLUSTER_ACCOUNT_2/aemon/runs/base_qwen3.5-4b-unsloth",
   "max_steps": 1971,
   "epochs": 2.0,
   "warmup": 0.05,
@@ -29,7 +29,7 @@
   ],
   "validation_rows_per_company": 40,
   "validation_rows": null,
-  "extra_rows": "/home/CLUSTER_ACCOUNT_2/lexsi/rows/final_corrections.jsonl",
+  "extra_rows": "/home/CLUSTER_ACCOUNT_2/aemon/rows/final_corrections.jsonl",
   "extra_token_share": 0.2,
   "init_adapter": null,
   "unsloth": true,
@@ -38,7 +38,7 @@
  "code_revision": "6cf2f44",
  "lora_targets": "all-linear",
  "trained": true,
- "source": "/home/CLUSTER_ACCOUNT_2/lexsi/rows/final.jsonl",
+ "source": "/home/CLUSTER_ACCOUNT_2/aemon/rows/final.jsonl",
  "rows": 3942,
  "resumed_from": null,
  "global_step": 1971,
@@ -3224,7 +3224,7 @@
    0.3263
   ]
  ],
- "best_checkpoint": "/home/CLUSTER_ACCOUNT_2/lexsi/runs/base_qwen3.5-4b-unsloth/checkpoints/checkpoint-1971",
+ "best_checkpoint": "/home/CLUSTER_ACCOUNT_2/aemon/runs/base_qwen3.5-4b-unsloth/checkpoints/checkpoint-1971",
  "peak_gpu_gb": 11.86,
  "step_seconds": [
   4.16,

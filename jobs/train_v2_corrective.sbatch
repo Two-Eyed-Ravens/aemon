@@ -14,7 +14,7 @@
 # Set REVISION, NAME and MIX: the continuation set built by scripts/oneoff/v2_training_set.py from the rows that
 # scripts/oneoff/v2_reviewed_rows.py rebuilt from the reviewed batches (plan section 7), with its .manifest.json beside it.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 [ -f $L/reviews/V2_APPROVED ] || { echo "no approval file: the examples and the plan have not been approved, nothing trains"; exit 2; }
 [ -s "${MIX:-}" ] && [ -s "${MIX%.jsonl}.manifest.json" ] || { echo "MIX or its manifest is missing"; exit 2; }
 export PYTHONPATH=$L/code_${REVISION:-unset}/src

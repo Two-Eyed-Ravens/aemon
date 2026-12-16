@@ -199,7 +199,7 @@ Raw run records over 2 MB live in the Hugging Face dataset, whose `experiments/`
 file ([experiments/MOVED.md](experiments/MOVED.md) lists them); keys, predictions and reports stay here. `scripts/paper/check_numbers.py` recomputes every development comparison printed in the paper. Training and evaluation:
 `jobs/train_base.sbatch` and `jobs/screen_bases.sbatch` (paper, appendix "Reproducing"). The other `jobs/*.sbatch` and the
 shell drivers under `experiments/` are kept as the exact records of what ran on our Slurm cluster (its account, host
-and home folder appear as `CLUSTER_ACCOUNT`, `CLUSTER_HOST` and `$HOME/lexsi`); they are not needed to reproduce any
+and home folder appear as `CLUSTER_ACCOUNT`, `CLUSTER_HOST` and `$HOME/aemon`); they are not needed to reproduce any
 number. The frozen judge's paths (`judge_v1/`) are inside its sandbox and are part of the qualified instrument.
 
 **Runs and packets.** Decoding is greedy, so the second attempt at a case often repeats the first: of 96 runs, the
@@ -287,9 +287,9 @@ like this (Linux; on macOS `brew install llama.cpp` replaces the llama.cpp step)
 
 ```bash
 # llama.cpp, the release the evaluated runs used
-mkdir -p ~/.cache/lexsi/llama-b12032 ~/.cache/lexsi/adapters
+mkdir -p ~/.cache/aemon/llama-b12032 ~/.cache/aemon/adapters
 curl -L https://github.com/ggml-org/llama.cpp/releases/download/b12032/llama-b12032-bin-ubuntu-x64.tar.gz \
-  | tar -xz -C ~/.cache/lexsi/llama-b12032 --strip-components=1   # or the vulkan/cuda build for a GPU
+  | tar -xz -C ~/.cache/aemon/llama-b12032 --strip-components=1   # or the vulkan/cuda build for a GPU
 
 # the 4-bit base model, at the revision the app expects
 .venv/bin/hf download CohereLabs/tiny-aya-global-GGUF tiny-aya-global-q4_k_m.gguf \
@@ -298,8 +298,8 @@ curl -L https://github.com/ggml-org/llama.cpp/releases/download/b12032/llama-b12
 # the adapters, saved under the names the app loads
 .venv/bin/hf download two-eyed-ravens/aemon tiny-aya-global-strategy-lora-bf16.gguf \
   v3_adapter.gguf --local-dir /tmp/aemon-adapters
-cp /tmp/aemon-adapters/tiny-aya-global-strategy-lora-bf16.gguf ~/.cache/lexsi/adapters/final_adapter.gguf   # version 1
-cp /tmp/aemon-adapters/v3_adapter.gguf ~/.cache/lexsi/adapters/v3_adapter.gguf                  # version 3
+cp /tmp/aemon-adapters/tiny-aya-global-strategy-lora-bf16.gguf ~/.cache/aemon/adapters/final_adapter.gguf   # version 1
+cp /tmp/aemon-adapters/v3_adapter.gguf ~/.cache/aemon/adapters/v3_adapter.gguf                  # version 3
 
 ./app/run_model.sh                                        # the model server, port 8091
 ./app/run.sh                                              # the app, at http://127.0.0.1:8000 (needs Node once, to build);

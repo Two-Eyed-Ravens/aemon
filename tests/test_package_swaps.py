@@ -218,7 +218,7 @@ def test_the_route_array_job_picks_its_arm_by_task_id(task, arm, route):
     import subprocess
     from pathlib import Path
     script = (Path(__file__).resolve().parents[1] / 'jobs' / 'eval_routes.sbatch').read_text()
-    head = script[script.index('IFS='):script.index('L=$HOME/lexsi')]
+    head = script[script.index('IFS='):script.index('L=$HOME/aemon')]
     env = {'ROUTES': 'v1:default=0;v3:default=1;v3_rescue:default=1,stuck=0;default=1,brief=0,evidence=0', 'NAME_PREFIX': 'switch',
            'SLURM_ARRAY_TASK_ID': str(task), 'PATH': '/usr/bin:/bin'}
     out = subprocess.run(['bash', '-c', 'set -euo pipefail\n' + head + 'echo "$ARM|$ROUTE|$NAME"'], env=env, capture_output=True, text=True, check=True)

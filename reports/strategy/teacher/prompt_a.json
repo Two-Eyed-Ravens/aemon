@@ -11,7 +11,7 @@
   "max_errors": 4,
   "max_tokens": 520,
   "context": 12288,
-  "output": "/home/CLUSTER_ACCOUNT/lexsi/runs/teacher/prompt_a.json",
+  "output": "/home/CLUSTER_ACCOUNT/aemon/runs/teacher/prompt_a.json",
   "backend": "llama",
   "model_label": "aya-expanse-32b-Q4_K_M 3acdc28 code 7e056ea",
   "training_eligible": true,

@@ -10,8 +10,8 @@ uv pip install --python .venv/bin/python -r ops/mlflow/requirements.txt   # once
 
 The cluster has no route to this laptop, so jobs don't log directly. Their outputs are fetched as before, and the
 backfill reads them: `trainer_state.json` and `adapter_config.json` for training (copied to
-`~/lexsi-backup/cluster/training_states/`), runner reports and judge reports under `reports/`. The store (SQLite and
-artifacts) lives in `~/lexsi-backup/mlflow`, outside the repository.
+`~/aemon-backup/cluster/training_states/`), runner reports and judge reports under `reports/`. The store (SQLite and
+artifacts) lives in `~/aemon-backup/mlflow`, outside the repository.
 
 | Experiment | One run per | Metrics |
 |---|---|---|

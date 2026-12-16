@@ -19,8 +19,8 @@
 # Submit with: KEY=... PORT=... sbatch --nodelist=gnode04 --export=ALL command_a_plus_remote.sbatch
 set -uo pipefail
 PORT=${PORT:-$((20000 + SLURM_JOB_ID % 20000))}
-D=/dev/shm/lexsi-remote-$SLURM_JOB_ID  # the model: data only. /dev/shm is mounted noexec on these nodes
-X=/tmp/lexsi-remote-$SLURM_JOB_ID      # cmake and the build: programs must run from the node's own disk
+D=/dev/shm/aemon-remote-$SLURM_JOB_ID  # the model: data only. /dev/shm is mounted noexec on these nodes
+X=/tmp/aemon-remote-$SLURM_JOB_ID      # cmake and the build: programs must run from the node's own disk
 REPO=bartowski/command-a-plus-05-2026-GGUF
 REVISION_HF=a26ba921242484b5e1a8ac8519169fe7421c3ab3
 STEM=command-a-plus-05-2026-Q4_K_M

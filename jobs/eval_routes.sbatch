@@ -22,7 +22,7 @@ ENTRY=${ARMS[$SLURM_ARRAY_TASK_ID]:?no arm $SLURM_ARRAY_TASK_ID in ROUTES}
 if [[ $ENTRY == *:* ]]; then ARM=${ENTRY%%:*}; ROUTE=${ENTRY#*:}; else ARM=$SLURM_ARRAY_TASK_ID; ROUTE=$ENTRY; fi
 NAME=${NAME_PREFIX:?set NAME_PREFIX}_$ARM
 echo "array task $SLURM_ARRAY_TASK_ID: arm $ARM, route $ROUTE, output $NAME"
-L=$HOME/lexsi
+L=$HOME/aemon
 G=$L/models/tiny-aya-global-bf16.gguf
 OUT=$L/runs/eval
 V1=$OUT/final_test_trained_adapter.gguf

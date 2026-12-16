@@ -6,7 +6,7 @@
 #   2. states: loops that start in the stages version 3 writes, built here from the fetched reports;
 #   3. teacher: Command A+ answers each state (command_a_plus*.sbatch queue mode, batches of 20 states, MIN_KEPT=0 so
 #      low acceptance does not stop a worker), then `corrections rows` builds rows/v4_corrections.jsonl, copied to
-#      ~/lexsi/rows/ on the cluster.
+#      ~/aemon/rows/ on the cluster.
 # Training (jobs/train_v4.sbatch) is NOT submitted here. Every step writes a marker under state/, so rerunning this
 # script resumes where it stopped. Job state is read at most every 5 minutes, through scripts/cluster/cluster.py.
 # Usage: nohup experiments/v4_recovery/driver.sh REVISION >> experiments/v4_recovery/driver.log 2>&1 &
@@ -18,8 +18,8 @@ mkdir -p $S $D/harvest $D/teacher $D/batches
 [ -s $S/REVISION ] || { [ -n "${1:-}" ] || { echo "give the code revision"; exit 2; }; echo "$1" > $S/REVISION; }
 REV=$(cat $S/REVISION)
 R=CLUSTER_ACCOUNT@CLUSTER_HOST
-L=/home/CLUSTER_ACCOUNT/lexsi
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+L=/home/CLUSTER_ACCOUNT/aemon
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 ROUTE=default=1,brief=0,frame=0,evidence=0
 # The stage names (aemon.environment.stages; the 'stage' field of each call) after evidence, so the ones version 3 writes
 # under this route. aemon.agent.records.STAGES lists tool names, not stages. status and status_reading are absent
@@ -48,7 +48,7 @@ submit() {  # script, then KEY=VALUE pairs; prints the job id
 log "driver start, code $REV"
 # Code copy, as earlier jobs did (experiments/hosted_investigations/chain_v3.sh)
 if [ ! -e $S/code_uploaded ]; then
-  git archive $REV src jobs scripts data/dossier | gzip | $SSHO $R "mkdir -p ~/lexsi/code_$REV && tar -xz -C ~/lexsi/code_$REV" || { log "code upload failed"; exit 1; }
+  git archive $REV src jobs scripts data/dossier | gzip | $SSHO $R "mkdir -p ~/aemon/code_$REV && tar -xz -C ~/aemon/code_$REV" || { log "code upload failed"; exit 1; }
   touch $S/code_uploaded; log "code $REV copied to $L/code_$REV"
 fi
 
@@ -88,7 +88,7 @@ until [ -e $S/harvest_done ]; do
     J=$(cat $S/harvest_$i.job)
     echo "$Q" | grep -q "^$J " && { waiting=1; continue; }
     [ -s $D/harvest/v4_harvest_$i.json ] && continue
-    rsync -az -e "$SSHO" $R:lexsi/runs/eval/v4_harvest_$i.json $R:lexsi/runs/eval/v4_harvest_$i.log $D/harvest/ 2>/dev/null
+    rsync -az -e "$SSHO" $R:aemon/runs/eval/v4_harvest_$i.json $R:aemon/runs/eval/v4_harvest_$i.log $D/harvest/ 2>/dev/null
     if [ -s $D/harvest/v4_harvest_$i.json ]; then
       log "harvest $i: $(.venv/bin/python -c "import json; s=json.load(open('$D/harvest/v4_harvest_$i.json'))['summary']; print(json.dumps({k: s[k] for k in ('episodes', 'finished', 'stop_reasons', 'refused_calls')}))")"
     elif [ ! -e $S/harvest_$i.retried ]; then  # one resubmission of a chunk that ended without a report
@@ -127,7 +127,7 @@ for n in range(0, len(states), size):
     print(f'{name} {remote}/{name}.json 0 0')
 PY
   [ -s $D/batches/queue.txt ] || { log "no states, nothing to ask"; exit 1; }
-  $SSHO $R "mkdir -p $L/queue/recovery_v4" && rsync -az --partial -e "$SSHO" $D/batches/correct_v4_*.json $R:lexsi/queue/recovery_v4/ \
+  $SSHO $R "mkdir -p $L/queue/recovery_v4" && rsync -az --partial -e "$SSHO" $D/batches/correct_v4_*.json $R:aemon/queue/recovery_v4/ \
     && $SSHO $R "test ! -e $QUEUE && cat > $QUEUE" < $D/batches/queue.txt || { log "queue upload failed"; exit 1; }
   touch $S/queue_uploaded; log "queue: $(wc -l < $D/batches/queue.txt) batches of up to $BATCH states in $QUEUE"
 fi
@@ -175,8 +175,8 @@ done
 log "teacher done"
 
 # Corrections and rows
-rsync -az -e "$SSHO" --include='v4t*_correct_v4_*' --include='v4t*.server.log' --include='v4t*.build.log' --exclude='*' $R:lexsi/runs/teacher/ $D/teacher/
-rsync -az -e "$SSHO" $R:lexsi/runs/teacher/provenance.jsonl $D/teacher/provenance.jsonl
+rsync -az -e "$SSHO" --include='v4t*_correct_v4_*' --include='v4t*.server.log' --include='v4t*.build.log' --exclude='*' $R:aemon/runs/teacher/ $D/teacher/
+rsync -az -e "$SSHO" $R:aemon/runs/teacher/provenance.jsonl $D/teacher/provenance.jsonl
 .venv/bin/python - $D <<'PY' > $D/corrections_summary.json || { log "merge failed"; exit 1; }
 import collections, glob, json, sys
 from pathlib import Path
@@ -199,6 +199,6 @@ PY
 PYTHONPATH=src .venv/bin/python -W ignore -m aemon.teacher.corrections rows --corrections $D/corrections.json --manifest $D/teacher/provenance.jsonl \
   --output rows/v4_corrections.jsonl > $D/rows.log 2>&1 || { log "rows failed: $(tail -3 $D/rows.log)"; exit 1; }
 log "corrections: $(.venv/bin/python -c "import json; s=json.load(open('$D/corrections_summary.json')); print(json.dumps({k: s[k] for k in ('states', 'answered', 'kept')}))"); rows $(tail -1 $D/rows.log)"
-rsync -az -e "$SSHO" rows/v4_corrections.jsonl $R:lexsi/rows/v4_corrections.jsonl
+rsync -az -e "$SSHO" rows/v4_corrections.jsonl $R:aemon/rows/v4_corrections.jsonl
 log "rows/v4_corrections.jsonl local $(sha256sum rows/v4_corrections.jsonl | cut -c1-16), cluster $($SSHO $R "sha256sum $L/rows/v4_corrections.jsonl" | cut -c1-16)"
 log "step 3 done; training (jobs/train_v4.sbatch) is not submitted"

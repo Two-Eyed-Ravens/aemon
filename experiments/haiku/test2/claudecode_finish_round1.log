@@ -7,4 +7,4 @@
 {"judge": "claudecode", "packet": "b914811740950a57", "valid": true}
 {"judge": "claudecode", "packet": "3256f041bd33b926", "valid": true}
 {"judge": "claudecode", "packet": "4aba56f5fa53d5bc", "valid": true}
-{"predictions": "/home/USER/lexsi-backup/judge_results/haiku_test2/claudecode/predictions.jsonl", "diagnostic_only": false}
+{"predictions": "/home/USER/aemon-backup/judge_results/haiku_test2/claudecode/predictions.jsonl", "diagnostic_only": false}

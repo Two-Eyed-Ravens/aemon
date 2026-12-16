@@ -22,7 +22,7 @@
 # UNSLOTH=1 builds the model and LoRA with Unsloth (its environment from jobs/env_unsloth.sbatch, its standard gradient
 # checkpointing): 4.3 times faster per step on Qwen3.5-4B with matching losses (DECISIONS, 19 November).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 PY=${PY:-$L/env/bin/python}
 CHECKPOINTING=; [ "${GC:-1}" = 1 ] && CHECKPOINTING=--gradient-checkpointing
 UNSLOTH_ARGS=

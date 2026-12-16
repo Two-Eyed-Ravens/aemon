@@ -32,4 +32,4 @@
 {"judge": "codexsol170", "packet": "470127ee620056d4", "valid": true}
 {"judge": "codexsol170", "packet": "40071496dcf9d48e", "valid": true}
 {"judge": "codexsol170", "packet": "3353818c634809b5", "valid": true}
-{"predictions": "/home/USER/lexsi-backup/judge_results/stage2_NC7_guards/codexsol170/predictions.jsonl", "diagnostic_only": false}
+{"predictions": "/home/USER/aemon-backup/judge_results/stage2_NC7_guards/codexsol170/predictions.jsonl", "diagnostic_only": false}

@@ -5,8 +5,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 JA=${1:?} JB=${2:?}
-O=experiments/grounded/screen2 K=$HOME/lexsi-backup/judge_keys/grounded_screen2_key.jsonl R=$HOME/lexsi-backup/judge_results/grounded_screen2
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+O=experiments/grounded/screen2 K=$HOME/aemon-backup/judge_keys/grounded_screen2_key.jsonl R=$HOME/aemon-backup/judge_results/grounded_screen2
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 mkdir -p $O $R
 active() { local s; s=$(python3 scripts/cluster/cluster.py status 2>/dev/null) || { echo 1; return; }; echo "$s" | grep -E "^($JA|$JB) " | grep -c "RUNNING\|PENDING"; }
 sleep 600; until [ "$(active)" -eq 0 ]; do sleep 600; done
@@ -14,7 +14,7 @@ echo "jobs ended $(date +%T)"
 until grep -q "^judged" experiments/grounded/screen.out; do sleep 300; done
 cp experiments/grounded/A.json experiments/grounded/B.json $O/
 for a in C D; do
-  for try in 1 2 3; do rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/eval/grounded_$a.json $O/$a.json && break; sleep 1200; done
+  for try in 1 2 3; do rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/eval/grounded_$a.json $O/$a.json && break; sleep 1200; done
   [ -s $O/$a.json ] || { echo "no report for $a"; exit 1; }
   .venv/bin/python -c "import json; s=json.load(open('$O/$a.json'))['summary']; print('$a', json.dumps({k: s[k] for k in ('episodes', 'finished', 'end_to_end_success', 'stop_reasons', 'refused_calls', 'mean_calls')}))"
 done

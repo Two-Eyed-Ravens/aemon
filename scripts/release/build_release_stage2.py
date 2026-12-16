@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-KEYS = Path.home() / 'lexsi-backup' / 'judge_keys'
+KEYS = Path.home() / 'aemon-backup' / 'judge_keys'
 SCRUB = {
     'CLUSTER_ACCOUNT': 'CLUSTER_ACCOUNT',
     'CLUSTER_ACCOUNT_2': 'CLUSTER_ACCOUNT_2',

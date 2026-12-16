@@ -4,7 +4,7 @@
 # differs. Then both are judged together blind by the Claude Code judge. The key stays outside the repository.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-OUT=experiments/loop_guards KEY=$HOME/lexsi-backup/judge_keys/loop_guards_key.jsonl RES=$HOME/lexsi-backup/judge_results/loop_guards/claudecode
+OUT=experiments/loop_guards KEY=$HOME/aemon-backup/judge_keys/loop_guards_key.jsonl RES=$HOME/aemon-backup/judge_results/loop_guards/claudecode
 CASES=hellberg-base,hellberg-new-evidence-looks,hellberg-new-evidence-comfort,hellberg-new-evidence-favours-looks,hellberg-new-evidence-irrelevant,neumann-base,neumann-new-evidence-irrelevant,jotun-base,jotun-new-evidence-irrelevant,tanita-base,tanita-new-evidence-irrelevant,deere-base,deere-new-evidence-irrelevant,acr-base,acr-new-evidence-irrelevant
 ROUTE=default=3,brief=0,frame=0,evidence=0
 mkdir -p $(dirname $KEY) $RES

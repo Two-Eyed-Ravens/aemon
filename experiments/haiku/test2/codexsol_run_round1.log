@@ -70,4 +70,4 @@
 {"judge": "codexsol", "packet": "92779d93f6b1c60f", "valid": true}
 {"judge": "codexsol", "packet": "4aba56f5fa53d5bc", "valid": true}
 {"judge": "codexsol", "packet": "355b5ed3139dc4e2", "valid": true}
-{"predictions": "/home/USER/lexsi-backup/judge_results/haiku_test2/codexsol/predictions.jsonl", "diagnostic_only": false}
+{"predictions": "/home/USER/aemon-backup/judge_results/haiku_test2/codexsol/predictions.jsonl", "diagnostic_only": false}

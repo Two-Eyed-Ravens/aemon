@@ -1,9 +1,9 @@
 {
  "config": {
   "model": "/dev/shm/train-776343/model",
-  "rows": "/home/CLUSTER_ACCOUNT_2/lexsi/rows/final.jsonl",
+  "rows": "/home/CLUSTER_ACCOUNT_2/aemon/rows/final.jsonl",
   "fixture_rows": null,
-  "out": "/home/CLUSTER_ACCOUNT_2/lexsi/runs/base_aya-expanse-8b-recovery",
+  "out": "/home/CLUSTER_ACCOUNT_2/aemon/runs/base_aya-expanse-8b-recovery",
   "max_steps": 2172,
   "epochs": 2.0,
   "warmup": 0.05,
@@ -29,7 +29,7 @@
   ],
   "validation_rows_per_company": 40,
   "validation_rows": null,
-  "extra_rows": "/home/CLUSTER_ACCOUNT_2/lexsi/rows/extras_39d147a.jsonl",
+  "extra_rows": "/home/CLUSTER_ACCOUNT_2/aemon/rows/extras_39d147a.jsonl",
   "extra_token_share": 0.2,
   "init_adapter": null,
   "unsloth": true,
@@ -38,7 +38,7 @@
  "code_revision": "2b34435",
  "lora_targets": "all-linear",
  "trained": true,
- "source": "/home/CLUSTER_ACCOUNT_2/lexsi/rows/final.jsonl",
+ "source": "/home/CLUSTER_ACCOUNT_2/aemon/rows/final.jsonl",
  "rows": 4343,
  "resumed_from": null,
  "global_step": 2172,
@@ -3541,7 +3541,7 @@
    0.3903
   ]
  ],
- "best_checkpoint": "/home/CLUSTER_ACCOUNT_2/lexsi/runs/base_aya-expanse-8b-recovery/checkpoints/checkpoint-1950",
+ "best_checkpoint": "/home/CLUSTER_ACCOUNT_2/aemon/runs/base_aya-expanse-8b-recovery/checkpoints/checkpoint-1950",
  "peak_gpu_gb": 20.05,
  "step_seconds": [
   5.34,

@@ -14,7 +14,7 @@
 # (runs/final_pilot) is read, never written. A stopped job resumes from its latest checkpoint when resubmitted.
 # Set REVISION, NAME, EXTRA (DeepSeek training rows) and VALROWS (DeepSeek validation rows).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 [ -s "${EXTRA:-}" ] && [ -s "${VALROWS:-}" ] || { echo "EXTRA or VALROWS is missing"; exit 2; }
 export PYTHONPATH=$L/code_${REVISION:-unset}/src
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh

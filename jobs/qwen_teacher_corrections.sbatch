@@ -13,7 +13,7 @@
 # something in the state it acts on) and the same reasoning budget. NO TRAINING. Its answers go to their own output and
 # provenance entries, labelled with this teacher. Set STATES (a states file), NAME, REVISION; W slots (default 2).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 OUT=$L/runs/teacher
 REPO=unsloth/Qwen3.8-27B-GGUF
 REV_HF=4af51b3542f775b0a8e4b310bfb3f17e01c306c9

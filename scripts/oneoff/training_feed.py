@@ -13,12 +13,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'reports' / 'live' / 'training.json'
-SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ControlMaster=no', '-o', f'ControlPath={Path.home()}/.ssh/cm-lexsi', 'CLUSTER_ACCOUNT@CLUSTER_HOST']
+SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ControlMaster=no', '-o', f'ControlPath={Path.home()}/.ssh/cm-aemon', 'CLUSTER_ACCOUNT@CLUSTER_HOST']
 PROGRESS = re.compile(r'(\d+)/(\d+) \[([\d:]+)<([\d:]+),\s*([\d.]+)(s/it|it/s)\]')
 
 
 REMOTE = r"""
-L=$(ls ~/lexsi/logs/*-JOB.out | head -1)
+L=$(ls ~/aemon/logs/*-JOB.out | head -1)
 sacct -j JOB --format=State -n -X | tr -d ' '
 echo ===
 sed -n '/overfit gate passed/,$p' $L | grep -oE "\{'(loss|eval_loss)'[^}]*\}"

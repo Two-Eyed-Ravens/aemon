@@ -4,11 +4,11 @@
 # packets with both judges (a failed answer re-judged once), merge all earlier judgments by packet id, and analyse.
 set -uo pipefail
 cd "$(dirname "$0")/../../.."
-O=experiments/test3/review T=experiments/test3 R=$HOME/lexsi-backup/judge_results/test3_review
-K=$HOME/lexsi-backup/judge_keys/test3_review_key.jsonl
+O=experiments/test3/review T=experiments/test3 R=$HOME/aemon-backup/judge_results/test3_review
+K=$HOME/aemon-backup/judge_keys/test3_review_key.jsonl
 mkdir -p $O $R
-H() { timeout 40 ssh -n -o ControlMaster=no -o ConnectTimeout=20 -o ControlPath=$HOME/.ssh/cm-lexsi CLUSTER_ACCOUNT@CLUSTER_HOST "$1"; }
-N() { timeout 40 ssh -n -o ControlMaster=no -o ConnectTimeout=20 -o ControlPath=$HOME/.ssh/cm-lexsi2 CLUSTER_ACCOUNT_2@CLUSTER_HOST "$1"; }
+H() { timeout 40 ssh -n -o ControlMaster=no -o ConnectTimeout=20 -o ControlPath=$HOME/.ssh/cm-aemon CLUSTER_ACCOUNT@CLUSTER_HOST "$1"; }
+N() { timeout 40 ssh -n -o ControlMaster=no -o ConnectTimeout=20 -o ControlPath=$HOME/.ssh/cm-aemon2 CLUSTER_ACCOUNT_2@CLUSTER_HOST "$1"; }
 wait_job() {  # account function, job
   local s
   while true; do
@@ -22,8 +22,8 @@ wait_job H 797405 || exit 1
 # The Haiku arm is run by hand (API credit); it leaves haiku_guards.done when its report is complete.
 until [ -e $O/haiku_guards.done ]; do sleep 60; done
 echo "$(date +%H:%M) all three arms done"
-timeout 300 scp -q -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi2 CLUSTER_ACCOUNT_2@CLUSTER_HOST:lexsi/runs/screen/test3-A-named_name_refused.json $O/A_named.json || { echo "fetch A_named failed"; exit 1; }
-timeout 300 scp -q -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/screen/test3-fewshot_guards.json $O/prompted_fewshot.json || { echo "fetch fewshot failed"; exit 1; }
+timeout 300 scp -q -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon2 CLUSTER_ACCOUNT_2@CLUSTER_HOST:aemon/runs/screen/test3-A-named_name_refused.json $O/A_named.json || { echo "fetch A_named failed"; exit 1; }
+timeout 300 scp -q -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/screen/test3-fewshot_guards.json $O/prompted_fewshot.json || { echo "fetch fewshot failed"; exit 1; }
 [ -s $O/haiku_guards.json ] || { echo "haiku_guards.json missing"; exit 1; }
 PYTHONPATH=src .venv/bin/python -W ignore -m aemon.evaluation.judging.packets --split heldout3 --report A=$T/A.json \
   --report prompted=$T/prompted.json --report haiku=$T/haiku/haiku_merged.json --report A_named=$O/A_named.json \

@@ -12,7 +12,7 @@
 # check (reports/retention/), through one server. The base is converted to bf16 in node memory from the pinned weights,
 # as in jobs/screen_bases.sbatch. Set NAME, HF_REPO, HF_REV, ADAPTER, REVISION; PY needs transformers.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 PY=${PY:-$L/env/bin/python}
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
 module load cuda/12.8

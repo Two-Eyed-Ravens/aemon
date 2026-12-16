@@ -4,7 +4,7 @@
 # scripts/test3/analyze.py unchanged with Haiku minus A and Haiku minus the Stage 1 system.
 set -uo pipefail
 cd "$(dirname "$0")/../../.."
-O=experiments/test3/haiku T=experiments/test3 K=$HOME/lexsi-backup/judge_keys/test3_haiku_key.jsonl R=$HOME/lexsi-backup/judge_results/test3_haiku
+O=experiments/test3/haiku T=experiments/test3 K=$HOME/aemon-backup/judge_keys/test3_haiku_key.jsonl R=$HOME/aemon-backup/judge_results/test3_haiku
 mkdir -p $R
 PYTHONPATH=src .venv/bin/python -W ignore -m aemon.evaluation.judging.packets --split heldout3 --report A=$T/A.json \
   --report prompted=$T/prompted.json --report stage1=$T/stage1.json --report haiku=$O/haiku_merged.json \

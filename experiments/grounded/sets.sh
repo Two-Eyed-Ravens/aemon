@@ -5,13 +5,13 @@
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 JOB=$1 SPLIT=$2 NAME=$3 DEF=$4 REUSE=$5
-O=experiments/grounded/$NAME K=$HOME/lexsi-backup/judge_keys/evfirst_${NAME}_key.jsonl R=$HOME/lexsi-backup/judge_results/evfirst_$NAME
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+O=experiments/grounded/$NAME K=$HOME/aemon-backup/judge_keys/evfirst_${NAME}_key.jsonl R=$HOME/aemon-backup/judge_results/evfirst_$NAME
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 mkdir -p $O $R
 active() { local s; s=$(python3 scripts/cluster/cluster.py status 2>/dev/null) || { echo 1; return; }; echo "$s" | grep -E "^$JOB " | grep -c "RUNNING\|PENDING"; }
 sleep 300; until [ "$(active)" -eq 0 ]; do sleep 300; done
 echo "job ended $(date +%T)"
-for try in 1 2 3; do rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/eval/evfirst_$NAME.json $O/D.json && break; sleep 600; done
+for try in 1 2 3; do rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/eval/evfirst_$NAME.json $O/D.json && break; sleep 600; done
 [ -s $O/D.json ] || { echo "no report"; exit 1; }
 .venv/bin/python -c "import json; s=json.load(open('$O/D.json'))['summary']; print('D', json.dumps({k: s[k] for k in ('episodes', 'finished', 'end_to_end_success', 'stop_reasons', 'refused_calls', 'mean_calls')}))"
 cp $DEF $O/default.json

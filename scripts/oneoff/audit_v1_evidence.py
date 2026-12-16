@@ -31,7 +31,7 @@ from aemon.evaluation.diagnostics.rescore import rebuild
 from aemon.data.splits import is_validation
 from aemon.teacher.targeted import YEAR
 
-BACKUP = Path(os.path.expanduser('~/lexsi-backup/cluster'))
+BACKUP = Path(os.path.expanduser('~/aemon-backup/cluster'))
 
 
 def year(case) -> int | None:

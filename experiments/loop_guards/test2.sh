@@ -4,7 +4,7 @@
 # through experiments/codex_judge/run.py loop_guards_test2). The key stays outside the repository while judging.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-OUT=experiments/loop_guards/test2 KEY=$HOME/lexsi-backup/judge_keys/loop_guards_test2_key.jsonl RES=$HOME/lexsi-backup/judge_results/loop_guards_test2/claudecode
+OUT=experiments/loop_guards/test2 KEY=$HOME/aemon-backup/judge_keys/loop_guards_test2_key.jsonl RES=$HOME/aemon-backup/judge_results/loop_guards_test2/claudecode
 ROUTE=default=3,brief=0,frame=0,evidence=0
 mkdir -p $OUT $RES
 until [ -s experiments/loop_guards/arm3.out ]; do sleep 60; done  # the third development arm holds the server until then

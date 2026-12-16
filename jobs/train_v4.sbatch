@@ -16,7 +16,7 @@
 # Set REVISION and optionally NAME (default v4), CORRECTIONS, DEEPSEEK, VALROWS. Conversion gate v2 runs after, as for
 # every adapter.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 NAME=${NAME:-v4}
 DEEPSEEK=${DEEPSEEK:-$L/rows/v3_deepseek_train.jsonl}
 CORRECTIONS=${CORRECTIONS:-$L/rows/v4_corrections.jsonl}

@@ -11,7 +11,7 @@
 # General-capability retention check: base Tiny Aya (bf16 GGUF, the evaluated file) against the same server with the
 # version 1 adapter at scale 1, and the version 3 adapter at scale 1, on the sampled MMLU and ARC-Challenge items.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 B=$L/bench
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
 module load cuda/12.8

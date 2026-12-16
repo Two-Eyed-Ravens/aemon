@@ -12,7 +12,7 @@
 # The file must hash to the evaluated weights (EXPECT_SHA256) or nothing is uploaded; then it goes to HF_TARGET.
 # Set HF_REPO, HF_REV, ADAPTER_DIR, REVISION, EXPECT_SHA256, HF_TARGET; optional PY.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 PY=${PY:-$L/env/bin/python}
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
 module load cuda/12.8

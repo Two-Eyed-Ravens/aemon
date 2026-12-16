@@ -12,7 +12,7 @@
 # LoRA training through AgentTune. Resubmit the same command to continue from the latest checkpoint.
 # Set OUT, REVISION and either ROWS or FIXTURE in the environment, and optionally STEPS, SAVE, MINUTES and CHECK.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_${REVISION:-unset}/src  # the package, from this job's own copy of the code
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh  # a job submitted with env -i has no module function
 module load cuda/12.8

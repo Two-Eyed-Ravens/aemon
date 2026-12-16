@@ -15,7 +15,7 @@
 # CUDA 12.8, versions printed). Set HF_REPO, HF_REV, REVISION.
 set -euo pipefail
 set -x
-L=$HOME/lexsi
+L=$HOME/aemon
 OUT=$L/runs/unsloth_qwen
 D=/dev/shm/unsloth-$SLURM_JOB_ID
 mkdir -p $OUT $D

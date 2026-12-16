@@ -5,7 +5,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 NAME=$1 SPLIT=$2
-O=experiments/haiku/$NAME K=$HOME/lexsi-backup/judge_keys/haiku_${NAME}_key.jsonl R=$HOME/lexsi-backup/judge_results/haiku_$NAME
+O=experiments/haiku/$NAME K=$HOME/aemon-backup/judge_keys/haiku_${NAME}_key.jsonl R=$HOME/aemon-backup/judge_results/haiku_$NAME
 if [ "$NAME" = final ]; then SYS=reports/judge/system_final; G=experiments/grounded/final; BASE=reports/judge/final/final_test_base_base.json; V1=reports/judge/final/final_test_trained_adapter.json
 else SYS=reports/judge/system_test2; G=experiments/grounded/test2; BASE=reports/judge/test2/test2_base_base.json; V1=reports/judge/test2/test2_trained_adapter.json; fi
 mkdir -p $O $R

@@ -22,7 +22,7 @@
 # job first checks that a decision request with the adapter off leaves the next agent request unchanged. Use
 # ROUTE=default=0 so every agent request names its adapter. ATTEMPTS sets the attempts (seeds) per case, default 3.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 OUT=$L/runs/screen
 mkdir -p $OUT
 PORT=$((20000 + SLURM_JOB_ID % 20000))

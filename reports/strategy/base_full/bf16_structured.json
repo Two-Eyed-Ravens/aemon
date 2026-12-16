@@ -11,7 +11,7 @@
   "max_errors": 4,
   "max_tokens": 520,
   "context": 12288,
-  "output": "/home/CLUSTER_ACCOUNT/lexsi/runs/base/bf16_structured.json",
+  "output": "/home/CLUSTER_ACCOUNT/aemon/runs/base/bf16_structured.json",
   "backend": "llama",
   "model_label": "tiny-aya-global bf16 af89d21 code 8a27c1f",
   "training_eligible": false,

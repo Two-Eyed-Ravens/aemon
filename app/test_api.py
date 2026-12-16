@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-os.environ['LEXSI_NO_RESUME'] = '1'  # never resume runs from a real database at import
+os.environ['AEMON_NO_RESUME'] = '1'  # never resume runs from a real database at import
 import server  # noqa: E402
 from aemon.environment.cases import load_cases  # noqa: E402
 from aemon.agent.records import record_of
@@ -24,8 +24,8 @@ def client(tmp_path, monkeypatch):
     run.call('frame_problem', {'objective': XSS, 'constraints': ['Small budget'], 'alternatives': ['Enter', 'Partner', 'Do not enter']})
     client_record = record_of(run, {'stop_reason': 'repeated errors', 'turns': [{'text': 'secret'}]})
     monkeypatch.setattr(server, '_tries', {})
-    monkeypatch.setenv('LEXSI_USERS', str(tmp_path / 'config' / 'users.json'))
-    monkeypatch.setenv('LEXSI_DATA', str(tmp_path / 'data'))
+    monkeypatch.setenv('AEMON_USERS', str(tmp_path / 'config' / 'users.json'))
+    monkeypatch.setenv('AEMON_DATA', str(tmp_path / 'data'))
     import users
     server._sync_companies()
     users.add('tester', 'correct horse', 'hellberg')

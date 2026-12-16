@@ -22,7 +22,7 @@
   "backend": "claude",
   "model_label": "tiny-aya-global-q4_k_m.gguf a602ea7",
   "weights_sha256": null,
-  "manifest": "/home/USER/Desktop/lexsi-ai-hackathon/reports/strategy/provenance.jsonl",
+  "manifest": "/home/USER/Desktop/aemon/reports/strategy/provenance.jsonl",
   "temperature": 0,
   "attempts": 1,
   "workers": 1,
@@ -588,7 +588,7 @@
   {
    "case": "multivac-new-evidence-favours-running-costs",
    "attempt": 1,
-   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/run_investigations.py\", line 155, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/lexsi-ai-hackathon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.InternalServerError: Error code: 500 - {'type': 'error', 'error': {'type': 'api_error', 'message': 'Internal server error'}, 'request_id': 'req_011ChJQucMWAn4rPEdpL9Qje'}\n"
+   "error": "Traceback (most recent call last):\n  File \"/home/USER/Desktop/aemon/src/aemon/agent/run_investigations.py\", line 155, in one\n    run, info = play(\n                ^^^^^\n  File \"/home/USER/Desktop/aemon/src/aemon/agent/loop.py\", line 123, in play\n    reply = respond(messages, seed + errors, max_tokens, schema_for(run, reasoned) if staged else schema, 0.4 if errors else temperature, **extra)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/USER/Desktop/aemon/src/aemon/agent/backends/claude_control.py\", line 115, in __call__\n    response = self.client.messages.create(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nanthropic.InternalServerError: Error code: 500 - {'type': 'error', 'error': {'type': 'api_error', 'message': 'Internal server error'}, 'request_id': 'req_011ChJQucMWAn4rPEdpL9Qje'}\n"
   }
  ],
  "records": [],

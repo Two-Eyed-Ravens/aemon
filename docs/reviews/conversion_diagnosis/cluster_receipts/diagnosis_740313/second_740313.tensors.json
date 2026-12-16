@@ -9,10 +9,10 @@
   "adapter.type": "lora",
   "general.name": "Adapter",
   "general.base_model.count": 1,
-  "general.base_model.0.name": "Home/CLUSTER_ACCOUNT/Lexsi/Models/Tiny Aya Global",
-  "general.base_model.0.repo_url": "https://huggingface.co//home/CLUSTER_ACCOUNT/lexsi/models/tiny-aya-global",
+  "general.base_model.0.name": "Home/CLUSTER_ACCOUNT/Aemon/Models/Tiny Aya Global",
+  "general.base_model.0.repo_url": "https://huggingface.co//home/CLUSTER_ACCOUNT/aemon/models/tiny-aya-global",
   "general.tags": [
-   "base_model:adapter:/home/CLUSTER_ACCOUNT/lexsi/models/tiny-aya-global",
+   "base_model:adapter:/home/CLUSTER_ACCOUNT/aemon/models/tiny-aya-global",
    "lora",
    "sft",
    "transformers",

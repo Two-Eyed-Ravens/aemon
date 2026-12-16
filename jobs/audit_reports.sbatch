@@ -9,7 +9,7 @@
 # AuditKIT afterwards on saved run reports whose run skipped it (scripts/bench/audit_reports.py), CPU only.
 # Set REVISION (code copy) and REPORTS_DIR (the uploaded reports); PY must have agenttune and auditkit.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 PY=${PY:-$L/env_train/bin/python}
 cd $L/code_$REVISION
 PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 $PY -W ignore scripts/bench/audit_reports.py --split development $REPORTS_DIR/*.json

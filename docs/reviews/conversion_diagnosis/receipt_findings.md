@@ -1,6 +1,6 @@
 # First cluster receipt review, 2026-11-05
 
-These are independent calculations from the six small files copied by Claude into `~/.cache/lexsi-cluster-receipts/`. This is an analysis of saved measurements, not a new model run or an adapter qualification. Raw files are preserved alongside this note.
+These are independent calculations from the six small files copied by Claude into `~/.cache/aemon-cluster-receipts/`. This is an analysis of saved measurements, not a new model run or an adapter qualification. Raw files are preserved alongside this note.
 
 | Saved check | Adapted first token | Sum of shared-prefix counts | Sum of recorded common lengths | Recorded token divergences | Short exhausted prefixes with no recorded split | Maximum on/off first-step log-gap |
 |---|---:|---:|---:|---:|---:|---:|

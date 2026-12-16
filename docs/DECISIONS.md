@@ -316,7 +316,7 @@ training. If it is still unresolved at evaluation time, the PEFT adapter is eval
 Transformers runtime, if that fits the schedule, and the converted demo stays labelled as unverified.
 
 Submission: the final training is submitted by Slurm, not by a chat session. The replacement teacher 741931
-(`~/lexsi/teacher_then_train.sbatch`, behind 740314) submits it when it finds the queue empty, with a dependency on the
+(`~/aemon/teacher_then_train.sbatch`, behind 740314) submits it when it finds the queue empty, with a dependency on the
 other replacement 741924 if that still runs. A check from the login node submits it earlier if a job slot opens, with
 dependencies on both. The marker `rows/final.submitted` records the job id and stops a second submission. Submitting
 from inside a compute-node job is not yet tested on this cluster.
@@ -583,7 +583,7 @@ unchanged). PR #23 is merged (16 held-out cases, digest dce26d4f...). The evalua
   support only a limited claim about generalisation.
 Nothing in the campaign or its analysis changes after this entry.
 Final test submitted at 21:00 on 2026-11-07 after Hatem's go: trained arm job 745481 (final_test_trained), base arm
-job 745482 (final_test_base), both from `~/lexsi/eval_adapter.sbatch` (0377eae) with REVISION=d3aa608, SPLIT=heldout,
+job 745482 (final_test_base), both from `~/aemon/eval_adapter.sbatch` (0377eae) with REVISION=d3aa608, SPLIT=heldout,
 ATTEMPTS=3 and the 16 held-out ids.
 Deviation from the freeze, found while the judges ran: `fixed_policies.py --heldout` cannot run on the held-out
 cases. Its scripted policies search with fixed hearing-protection queries ('earplugs comfort', ...) and reach the
@@ -2735,7 +2735,7 @@ Hatem scores). 30 development packets, seeded (20), stratified: A seed 7 (8), B 
 final system (7); the prompted 8B is left out because none of its packets has both dimensions scored (it rarely
 reaches a recommendation). Shown as H01 to H30 in `experiments/judge_check/hand_check.html`, scored on the judge's own
 rubric rows for evidence judgement and recommendation (0 to 3, or not applicable); the key mapping labels to arms is
-kept outside the repository (`~/lexsi-backup/judge_keys/hand_check_key.json`). Reported per dimension: exact
+kept outside the repository (`~/aemon-backup/judge_keys/hand_check_key.json`). Reported per dimension: exact
 agreement, agreement within one point, Spearman correlation and the level difference (judge minus hand), overall and
 by arm (`scripts/judge_check/agreement.py`). One scorer, 30 packets: a check on the judge, not a human benchmark.
 Also added to the paper today (no new runs): the effect at two model sizes (Phase 1 test and Phase 2 development,
@@ -2862,7 +2862,7 @@ the judge, not a human benchmark.
 over all six companies, every packet distinct, both dimensions judged in both arms; shown as 20 shuffled packets
 P01..P20 (`experiments/judge_check/hand_pairs.html`), so neither arm nor pairing is visible; scored on problem
 framing and evidence judgement (the prompted model reaches both). Key outside the repository
-(`~/lexsi-backup/judge_keys/hand_pairs_key.json`). Reported (`scripts/judge_check/pair_agreement.py`): per
+(`~/aemon-backup/judge_keys/hand_pairs_key.json`). Reported (`scripts/judge_check/pair_agreement.py`): per
 dimension, the mean gap A minus prompted by hand and by the judge, how many pairs each rater puts A ahead, level or
 behind, and how often their signs agree. The judge's scores for these packets were not looked at before the hand
 scores are in. One scorer, 10 pairs: it can show whether a human sees a gap in the same direction, not its size.
@@ -3205,7 +3205,7 @@ context 8,192, Aya Expanse 8B at 5062468b. The code revision is frozen at Monday
 committed with this configuration before test set 3 is opened.
 
 **Quantity collection: Nour's job stopped, its batches moved (09:12).** Job 781737 collected its first batch (qtyn0,
-4 investigations, 4 slots), but the stage check after it crashed: Nour's teacher environment (`~/lexsi/env`) has no
+4 investigations, 4 slots), but the stage check after it crashed: Nour's teacher environment (`~/aemon/env`) has no
 AgentTune, and the check imports the row builder, which imports the audit module, which needs it. The job retried the
 batch at 1 slot (same crash) and stopped; another user's job then took the 80 GB slice. The investigations themselves
 are unaffected (the check only reads them). Fix: Nour's 8 remaining batches are appended to Hatem's queue, where job

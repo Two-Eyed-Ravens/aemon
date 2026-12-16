@@ -51,7 +51,7 @@ def _fmt(n: Any) -> str:
 
 
 def browser() -> str | None:
-    for name in (os.environ.get('LEXSI_CHROME'), 'google-chrome', 'chromium', 'chromium-browser', 'google-chrome-stable'):
+    for name in (os.environ.get('AEMON_CHROME'), 'google-chrome', 'chromium', 'chromium-browser', 'google-chrome-stable'):
         if name and shutil.which(name):
             return shutil.which(name)
     for path in ('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium'):
@@ -393,8 +393,8 @@ def _print_devtools(chrome: str, source: Path, folder: str, company: str) -> byt
 def pdf(page: str, company: str = '') -> bytes:
     chrome = browser()
     if chrome is None:
-        raise RuntimeError('no Chrome or Chromium found to print the report; set LEXSI_CHROME')
-    with tempfile.TemporaryDirectory(prefix='lexsi-report-') as folder:
+        raise RuntimeError('no Chrome or Chromium found to print the report; set AEMON_CHROME')
+    with tempfile.TemporaryDirectory(prefix='aemon-report-') as folder:
         source, target = Path(folder) / 'report.html', Path(folder) / 'report.pdf'
         source.write_text(page, encoding='utf-8')
         try:

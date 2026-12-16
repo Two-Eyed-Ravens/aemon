@@ -11,7 +11,7 @@
 # command_a_plus_remote.sbatch on a node without home) over the cluster network, taking batches from the same queues
 # under the same lock as the GPU job, with the same stage checks. Set REMOTE_URL, LLAMA_API_KEY, QUEUE, NAME, REVISION.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_${REVISION:-unset}/src  # the package, from this job's own copy of the code
 OUT=$L/runs/teacher
 cd $L/code_$REVISION

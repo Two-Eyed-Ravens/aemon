@@ -14,7 +14,7 @@
 # RECOVERY=mask_rereads,progress,... switches on the experimental recovery features (development split only).
 # RUNNER=aemon.agent.experimental.verify runs the experimental evidence-verification layer (development split only).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_${REVISION:-unset}/src  # the package, from this job's own copy of the code
 G=$L/models/tiny-aya-global-bf16.gguf
 OUT=$L/runs/eval

@@ -2,7 +2,7 @@
 A minus prompted per dimension, by hand and by the judge: the mean gap for each rater, how many pairs each rater puts
 A ahead, level or behind, and how often the two raters' signs agree.
 
-Usage: python scripts/judge_check/pair_agreement.py --scores hand_pairs_scores.json --key ~/lexsi-backup/judge_keys/hand_pairs_key.json
+Usage: python scripts/judge_check/pair_agreement.py --scores hand_pairs_scores.json --key ~/aemon-backup/judge_keys/hand_pairs_key.json
 """
 
 import argparse

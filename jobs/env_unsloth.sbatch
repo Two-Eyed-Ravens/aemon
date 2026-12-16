@@ -9,7 +9,7 @@
 # The Unsloth environment ($L/env_unsloth) alone, as jobs/unsloth_qwen.sbatch builds it: Unsloth's newest release that
 # works with the project's torch 2.11 for CUDA 12.8, plus AgentTune and AuditKIT at the locked commits.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 OUT=$L/runs/env_unsloth
 mkdir -p $OUT
 if [ ! -f $L/env_unsloth/.installed ]; then

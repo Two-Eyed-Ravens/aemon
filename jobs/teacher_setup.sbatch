@@ -10,7 +10,7 @@
 # Fetches the quantized teacher and builds llama-server for CUDA. NO TRAINING, and no token needed:
 # this GGUF is an ungated third-party quantization of the official weights, pinned by revision and hash.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_${REVISION:-unset}/src  # the package, from this job's own copy of the code
 REVISION=3acdc2838db0bc64d2371f6b7d0eafab50fdbb0f
 FILE=aya-expanse-32b-Q4_K_M.gguf

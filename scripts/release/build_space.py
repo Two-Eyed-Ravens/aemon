@@ -73,9 +73,9 @@ def seed(db_path: Path, per_company: int) -> list[dict]:
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument('--out', required=True)
-    a.add_argument('--seed-db', default=str(Path.home() / '.local/share/lexsi/strategy_lab.db'))
+    a.add_argument('--seed-db', default=str(Path.home() / '.local/share/aemon/strategy_lab.db'))
     a.add_argument('--per-company', type=int, default=3)
-    a.add_argument('--adapters', default=str(Path.home() / '.cache/lexsi/adapters'))
+    a.add_argument('--adapters', default=str(Path.home() / '.cache/aemon/adapters'))
     a.add_argument('--deploy', default='deploy/space', help='deploy/space (Stage 1, CPU), deploy/space8b (Stage 2, GPU) or deploy/space8b_q4 (Stage 2 at 4 bits)')
     args = a.parse_args()
     out = Path(args.out)

@@ -29,10 +29,10 @@ except ModuleNotFoundError:  # started with the system python3, as scripts and d
     os.execv(str(VENV), [str(VENV), *sys.argv])
 
 HOST = 'CLUSTER_ACCOUNT@CLUSTER_HOST'
-SOCKET = str(Path.home() / '.ssh' / 'cm-lexsi')
+SOCKET = str(Path.home() / '.ssh' / 'cm-aemon')
 SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ControlMaster=no', '-o', f'ControlPath={SOCKET}', '-o', 'ProxyCommand=false', HOST]
 EXCLUDE = 'gnode04'
-REMOTE = '~/lexsi'
+REMOTE = '~/aemon'
 
 
 def master_up() -> bool:

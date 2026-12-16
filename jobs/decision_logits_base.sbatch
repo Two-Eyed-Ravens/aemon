@@ -10,7 +10,7 @@
 # The decision-model measurement (scripts/bench/decision_logits.py) on a candidate base: its Q8_0 GGUF downloaded into
 # node memory and checked by sha256, no adapter. Set NAME, REPO, REV, FILE, SHA.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 B=$L/bench
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
 module load cuda/12.8

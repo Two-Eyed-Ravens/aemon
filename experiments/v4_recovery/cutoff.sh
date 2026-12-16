@@ -6,7 +6,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 D=experiments/v4_recovery
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 until [ "$(date +%H%M)" -ge "${CUTOFF:-2100}" ]; do sleep 300; done
 grep -q "step 3 done\|teacher done" $D/driver.log && { echo "$(date '+%F %T') teacher already done before the cut-off"; exit 0; }
 touch $D/state/teacher_done

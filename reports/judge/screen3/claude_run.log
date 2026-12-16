@@ -27,4 +27,4 @@
 {"judge": "claude", "packet": "079af6f0c8324825", "valid": true}
 {"judge": "claude", "packet": "00a7db740ea4fbf5", "valid": true}
 {"judge": "claude", "packet": "ab2056f4ca603adf", "valid": true}
-{"predictions": "/home/USER/lexsi-backup/judge_results/screen3/claude_screen3/predictions.jsonl", "diagnostic_only": false}
+{"predictions": "/home/USER/aemon-backup/judge_results/screen3/claude_screen3/predictions.jsonl", "diagnostic_only": false}

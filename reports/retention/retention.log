@@ -1,8 +1,8 @@
-4d8845665456cb90 /home/CLUSTER_ACCOUNT/lexsi/models/tiny-aya-global-bf16.gguf
-41794b5756b9e0f8 /home/CLUSTER_ACCOUNT/lexsi/runs/eval/final_test_trained_adapter.gguf
-ea9193807fe9d513 /home/CLUSTER_ACCOUNT/lexsi/runs/eval/final_test_v3_adapter.gguf
+4d8845665456cb90 /home/CLUSTER_ACCOUNT/aemon/models/tiny-aya-global-bf16.gguf
+41794b5756b9e0f8 /home/CLUSTER_ACCOUNT/aemon/runs/eval/final_test_trained_adapter.gguf
+ea9193807fe9d513 /home/CLUSTER_ACCOUNT/aemon/runs/eval/final_test_v3_adapter.gguf
 server ready 15:15:05
-[{"id":0,"path":"/home/CLUSTER_ACCOUNT/lexsi/runs/eval/final_test_trained_adapter.gguf","scale":1.0,"task_name":"","prompt_prefix":""},{"id":1,"path":"/home/CLUSTER_ACCOUNT/lexsi/runs/eval/final_test_v3_adapter.gguf","scale":1.0,"task_name":"","prompt_prefix":""}]
+[{"id":0,"path":"/home/CLUSTER_ACCOUNT/aemon/runs/eval/final_test_trained_adapter.gguf","scale":1.0,"task_name":"","prompt_prefix":""},{"id":1,"path":"/home/CLUSTER_ACCOUNT/aemon/runs/eval/final_test_v3_adapter.gguf","scale":1.0,"task_name":"","prompt_prefix":""}]
 base: accuracy 0.609, by logprob 800, no letter 0, 69 s
 v1: accuracy 0.609, by logprob 800, no letter 0, 85 s
 v3: accuracy 0.609, by logprob 800, no letter 0, 85 s

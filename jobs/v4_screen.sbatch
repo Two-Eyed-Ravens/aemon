@@ -18,7 +18,7 @@
 #    registered before the guards were adopted, and the guards would hide the recovery version 4 is meant to learn.
 # Set REVISION.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 G=$L/models/tiny-aya-global-bf16.gguf
 OUT=$L/runs/eval
 V1=$OUT/final_test_trained_adapter.gguf

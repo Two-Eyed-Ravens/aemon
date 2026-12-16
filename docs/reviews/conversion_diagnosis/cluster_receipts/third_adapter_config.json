@@ -3,7 +3,7 @@
   "alpha_pattern": {},
   "arrow_config": null,
   "auto_mapping": null,
-  "base_model_name_or_path": "/home/CLUSTER_ACCOUNT/lexsi/models/tiny-aya-global",
+  "base_model_name_or_path": "/home/CLUSTER_ACCOUNT/aemon/models/tiny-aya-global",
   "bias": "none",
   "corda_config": null,
   "ensure_weight_tying": false,

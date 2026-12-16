@@ -13,7 +13,7 @@
 # frozen-test items plus the calibration split) with scripts/bench/decision_logits.py. Calibration and the go rule are
 # applied afterwards by scripts/decider/report.py. Set NAME, HF_REPO, HF_REV, REVISION; ITEMS_DIR (the uploaded items).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 PY=${PY:-$L/env/bin/python}
 OUT=$L/runs/decider/$NAME
 PORT=$((20000 + SLURM_JOB_ID % 20000))

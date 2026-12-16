@@ -33,11 +33,11 @@ async function signOut(): Promise<void> {
   try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }); } finally { window.location.replace('/login'); }
 }
 
-const WS_KEY = 'lexsi.workspace';
+const WS_KEY = 'aemon.workspace';
 const storedWorkspace = (): string | null => { try { return localStorage.getItem(WS_KEY); } catch { return null; } };
 const storeWorkspace = (id: string): void => { try { localStorage.setItem(WS_KEY, id); } catch { /* private window: not remembered */ } };
 // Dark by default; light when this viewer chooses it (a per-browser convenience)
-const THEME_KEY = 'lexsi.theme';
+const THEME_KEY = 'aemon.theme';
 const storedTheme = (): 'light' | 'dark' => { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch { return 'dark'; } };
 
 export function App() {

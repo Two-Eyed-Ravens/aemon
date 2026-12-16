@@ -71,7 +71,7 @@ NO_BUILD = '<p>The interface is not built yet: run <code>npm --prefix app/web ci
 _cases, _tries, _lock = {}, {}, threading.Lock()
 
 # Sign-in. Sessions and chat history live in the SQLite store (app/store.py), so both survive a restart.
-COOKIE = 'lexsi_session'
+COOKIE = 'aemon_session'
 SESSION_SECONDS = 12 * 3600
 # Sign-in is by name alone: a new name opens a new account (in every company, with the seed investigations), and the
 # same name opens it again later. There is no password, so a name is not a secret.
@@ -457,7 +457,7 @@ def _record_history(user: str, workspace: str, identifier: str, **fields: object
 
 
 CODE_REVISION = os.environ.get('CODE_REVISION') or (os.popen(f'git -C {ROOT} rev-parse --short HEAD 2>/dev/null').read().strip() or 'unknown')
-ADAPTERS = Path.home() / '.cache' / 'lexsi' / 'adapters'
+ADAPTERS = Path.home() / '.cache' / 'aemon' / 'adapters'
 
 
 _HASHES: dict[tuple[str, int, int], str] = {}
@@ -672,7 +672,7 @@ def _run_attempt(identifier: str, case: Case, model: Json, loaded: list[str], pr
     )
 
 
-RESUME_WAIT = int(os.environ.get('LEXSI_RESUME_WAIT', 900))  # seconds to wait for the model server after a restart
+RESUME_WAIT = int(os.environ.get('AEMON_RESUME_WAIT', 900))  # seconds to wait for the model server after a restart
 
 
 def _resume(wait: float = RESUME_WAIT) -> None:
@@ -768,8 +768,8 @@ def my_running(request: Request) -> Json:
     return {'running': [{'id': i, 'workspace': t['workspace'], 'question': questions.get(i) or '', 'resuming': bool(t.get('resuming'))} for i, t in mine]}
 
 
-# The company an account joins when it belongs to none, so the demo shows one company (LEXSI_DEMO_COMPANY overrides it).
-DEMO_COMPANY = os.environ.get('LEXSI_DEMO_COMPANY', 'hellberg')
+# The company an account joins when it belongs to none, so the demo shows one company (AEMON_DEMO_COMPANY overrides it).
+DEMO_COMPANY = os.environ.get('AEMON_DEMO_COMPANY', 'hellberg')
 
 
 def _sync_companies() -> None:
@@ -946,7 +946,7 @@ def remove_attachment(workspace: str, identifier: str, request: Request) -> Json
 
 # Review of teacher examples (reviews/v2_round*/<batch>_kept_for_review.json): only examples the reviewer keeps train.
 REVIEWS = ROOT / 'reviews'
-REVIEWER = os.environ.get('LEXSI_REVIEWER', 'hatem')
+REVIEWER = os.environ.get('AEMON_REVIEWER', 'hatem')
 
 
 def _reviewer(request: Request) -> None:
@@ -1410,5 +1410,5 @@ def _seed(name: str) -> None:
 
 _sync_companies()  # at import, before any request: the companies table and the demo memberships
 _test_account()
-if os.environ.get('LEXSI_NO_RESUME') != '1':  # the tests resume by hand
+if os.environ.get('AEMON_NO_RESUME') != '1':  # the tests resume by hand
     threading.Thread(target=_resume, daemon=True).start()

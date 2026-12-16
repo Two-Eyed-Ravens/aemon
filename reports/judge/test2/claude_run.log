@@ -245,12 +245,12 @@
 {"judge": "claude", "packet": "2faa2c10f035d8d6", "valid": true}
 {"judge": "claude", "packet": "1e0d7d5585bfca2d", "valid": true}
 Traceback (most recent call last):
-  File "/home/USER/Desktop/lexsi-ai-hackathon/reviews/judge_v1/run_campaign.py", line 50, in <module>
+  File "/home/USER/Desktop/aemon/reviews/judge_v1/run_campaign.py", line 50, in <module>
     main()
-  File "/home/USER/Desktop/lexsi-ai-hackathon/reviews/judge_v1/run_campaign.py", line 45, in main
+  File "/home/USER/Desktop/aemon/reviews/judge_v1/run_campaign.py", line 45, in main
     path = b.run_packets(a.backend, Path(a.packets), out, str(REPO), run_cap=a.run_cap, workers=a.workers)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/USER/Desktop/lexsi-ai-hackathon/reviews/judge_v1/judge_backends.py", line 155, in run_packets
+  File "/home/USER/Desktop/aemon/reviews/judge_v1/judge_backends.py", line 155, in run_packets
     if target.exists():raise ValueError('aggregate already exists')
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: aggregate already exists

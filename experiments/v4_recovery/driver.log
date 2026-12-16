@@ -1,5 +1,5 @@
 2026-11-12 01:29:50 driver start, code cd3b8c2
-2026-11-12 01:29:52 code cd3b8c2 copied to /home/CLUSTER_ACCOUNT/lexsi/code_cd3b8c2
+2026-11-12 01:29:52 code cd3b8c2 copied to /home/CLUSTER_ACCOUNT/aemon/code_cd3b8c2
 192 training cases from 93 companies; none from a validation, final-test or test-set-2 company
 2026-11-12 01:29:54 harvest 1 submitted as job 755884 (48 cases)
 2026-11-12 01:30:26 harvest 2 submitted as job 755886 (48 cases)
@@ -11,7 +11,7 @@
 2026-11-12 03:17:28 harvest 4: {"episodes": 48, "finished": 30, "stop_reasons": {"finished": 30, "repeated errors": 14, "turn limit": 4}, "refused_calls": 280}
 2026-11-12 03:17:28 harvest done: 4 reports
 2026-11-12 03:17:29 states: {"states": 455, "cases": 190} {'theories': 298, 'test': 130, 'assessment': 23, 'challenge': 2, 'position': 2}
-2026-11-12 03:17:32 queue: 23 batches of up to 20 states in /home/CLUSTER_ACCOUNT/lexsi/queue/recovery_v4.txt
+2026-11-12 03:17:32 queue: 23 batches of up to 20 states in /home/CLUSTER_ACCOUNT/aemon/queue/recovery_v4.txt
 2026-11-12 03:17:36 teacher worker v4t1 submitted as job 756005 (40 GB slice); 23 batches queued
 2026-11-12 03:27:39 teacher worker v4t2 submitted as job 756018 (40 GB slice); 23 batches queued
 2026-11-12 03:27:39 teacher: 756005 command-a-plus-40 RUNNING gnode03; 23 queued, 23 batches without output

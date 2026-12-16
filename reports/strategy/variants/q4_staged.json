@@ -15,7 +15,7 @@
   "backend": "llama",
   "model_label": "tiny-aya-global-q4_k_m.gguf a602ea7",
   "weights_sha256": "d01d995272af305b2b843efcff8a10cf9869cf53e764cb72b0e91b777484570a",
-  "manifest": "/home/USER/Desktop/lexsi-ai-hackathon/tooling/real_model/strategy/provenance.jsonl",
+  "manifest": "/home/USER/Desktop/aemon/tooling/real_model/strategy/provenance.jsonl",
   "temperature": 0,
   "attempts": 1,
   "effort": "medium",

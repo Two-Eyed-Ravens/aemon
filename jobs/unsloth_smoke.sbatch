@@ -15,7 +15,7 @@
 # Reported: loss per step for both, seconds per step, peak GPU memory, and whether the Unsloth adapter converts to GGUF.
 # Set REVISION and ROWS (a rows file on the cluster).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 OUT=$L/runs/unsloth_smoke
 mkdir -p $OUT
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh

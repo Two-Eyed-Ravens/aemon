@@ -2405,9 +2405,9 @@
    "n_ctx": 8192
   },
   "total_slots": 1,
-  "model_alias": "/home/CLUSTER_ACCOUNT/lexsi/models/tiny-aya-global-bf16.gguf",
+  "model_alias": "/home/CLUSTER_ACCOUNT/aemon/models/tiny-aya-global-bf16.gguf",
   "model_ftype": "BF16",
-  "model_path": "/home/CLUSTER_ACCOUNT/lexsi/models/tiny-aya-global-bf16.gguf",
+  "model_path": "/home/CLUSTER_ACCOUNT/aemon/models/tiny-aya-global-bf16.gguf",
   "modalities": {
    "vision": false,
    "video": false,

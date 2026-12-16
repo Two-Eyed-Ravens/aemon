@@ -3,9 +3,9 @@
 An account is a member of one or more companies (memberships) and works in one company's workspace at a time; it never
 sees a company it is not a member of.
 
-The file is <LEXSI_DATA or ~/.local/share/lexsi>/strategy_lab.db, mode 600, in WAL mode. Sessions are kept here, so a
+The file is <AEMON_DATA or ~/.local/share/aemon>/strategy_lab.db, mode 600, in WAL mode. Sessions are kept here, so a
 restart no longer signs people out; only a hash of each session token is stored. The first time a database opens, it
-imports the older plain files once (~/.config/lexsi/users.json, or LEXSI_USERS, and chats/<user>/<company>.json) and
+imports the older plain files once (~/.config/aemon/users.json, or AEMON_USERS, and chats/<user>/<company>.json) and
 leaves them in place.
 """
 
@@ -42,7 +42,7 @@ _ready, _lock = set(), threading.RLock()  # re-entrant: the first open of a data
 
 
 def folder() -> Path:
-    return Path(os.environ.get('LEXSI_DATA') or Path.home() / '.local' / 'share' / 'lexsi')
+    return Path(os.environ.get('AEMON_DATA') or Path.home() / '.local' / 'share' / 'aemon')
 
 
 def database() -> Path:
@@ -50,7 +50,7 @@ def database() -> Path:
 
 
 def legacy_users() -> Path:
-    return Path(os.environ.get('LEXSI_USERS') or Path.home() / '.config' / 'lexsi' / 'users.json')
+    return Path(os.environ.get('AEMON_USERS') or Path.home() / '.config' / 'aemon' / 'users.json')
 
 
 def connect() -> sqlite3.Connection:

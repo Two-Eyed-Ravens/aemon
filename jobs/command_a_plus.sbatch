@@ -14,13 +14,13 @@
 # company_status step (DECISIONS 2026-11-11, Aquaporin).
 set -euo pipefail
 PORT=$((20000 + SLURM_JOB_ID % 20000))  # each job its own port, so two jobs on one node never share a server
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_${REVISION:-unset}/src  # the package, from this job's own copy of the code
 OUT=$L/runs/teacher
 REPO=bartowski/command-a-plus-05-2026-GGUF
 REVISION_HF=a26ba921242484b5e1a8ac8519169fe7421c3ab3
 STEM=command-a-plus-05-2026-Q4_K_M
-D=/dev/shm/lexsi-$SLURM_JOB_ID
+D=/dev/shm/aemon-$SLURM_JOB_ID
 mkdir -p $D $OUT
 SERVER=
 cleanup() {  # if this node fails, the remote harness still finishes its work first

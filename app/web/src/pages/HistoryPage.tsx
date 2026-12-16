@@ -11,7 +11,7 @@ import { outcomeOf } from './HomePage.tsx';
 // same question are kept apart and numbered, never merged. Pick two to compare them side by side.
 
 const FILTERS = [['all', 'All'], ['good', 'Finished'], ['warn', 'Stopped early or draft'], ['bad', 'Interrupted'], ['run', 'Running']] as const;
-const VIEW_KEY = 'lexsi.library.view';
+const VIEW_KEY = 'aemon.library.view';
 
 function RowMenu({ e, w, projects, onChanged, onError }: { e: HistoryEntry; w: string; projects: Project[]; onChanged: () => void; onError: (x: unknown) => void }) {
   const [open, setOpen] = useState(false);

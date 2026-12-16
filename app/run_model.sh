@@ -2,9 +2,9 @@
 # Serves Tiny Aya on this laptop for Try it: the quantized base, plus every trained adapter present, in a fixed order.
 # Adapters are loaded but not applied; each request switches on at most one, so every choice shares one base and runtime.
 set -euo pipefail
-B=$HOME/.cache/lexsi/llama-b12032
+B=$HOME/.cache/aemon/llama-b12032
 M=$HOME/.cache/huggingface/hub/models--CohereLabs--tiny-aya-global-GGUF/snapshots/a602ea7eeec3a4ad6f77a1b8cf6a53512824922b/tiny-aya-global-q4_k_m.gguf
-A=$HOME/.cache/lexsi/adapters
+A=$HOME/.cache/aemon/adapters
 EXTRA=()
 for name in final_adapter.gguf first_adapter.gguf second_adapter.gguf v3_adapter.gguf; do
   [ -f "$A/$name" ] && EXTRA+=(--lora "$A/$name") && echo "with adapter $name"

@@ -14,7 +14,7 @@
 # ones included, runs on this same two-adapter server, so arms differ only in the route. Set NAME, ROUTE, CASES, REVISION.
 # STATUS_CHECK=1 adds the company_status step; SPLIT=heldout is for the labelled Aquaporin diagnostic only.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 # PY must have agenttune and auditkit: every run is audited with AuditKIT in-job (DECISIONS 20 November)
 PY=${PY:-$L/env/bin/python}
 $PY -c "import agenttune, auditkit" || { echo "agenttune or auditkit missing in $PY"; exit 1; }

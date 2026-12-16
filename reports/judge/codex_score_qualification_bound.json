@@ -21,7 +21,7 @@
   "max_output_tokens": null,
   "output_limit_reason": "not exposed by CLI; timeout is not a token ceiling",
   "timeout_seconds": 300,
-  "forbidden_repository": "/home/USER/Desktop/lexsi-ai-hackathon",
+  "forbidden_repository": "/home/USER/Desktop/aemon",
   "settings": {
    "features.shell_tool": false,
    "features.unified_exec": false,

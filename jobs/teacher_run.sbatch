@@ -13,7 +13,7 @@
 # Same context, reply limit and controller as the student, so only the model differs.
 set -euo pipefail
 PORT=$((20000 + SLURM_JOB_ID % 20000))  # each job its own port, so two jobs on one node never share a server
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_${REVISION:-unset}/src  # the package, from this job's own copy of the code
 GGUF=$L/models/aya-expanse-32b-gguf/aya-expanse-32b-Q4_K_M.gguf
 OUT=$L/runs/teacher

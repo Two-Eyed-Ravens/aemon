@@ -1,6 +1,6 @@
 """aemon accounts. Kept outside the repository, with salted scrypt hashes and never a plain password.
 
-Accounts live in aemon's SQLite database (app/store.py), which imports an older ~/.config/lexsi/users.json once.
+Accounts live in aemon's SQLite database (app/store.py), which imports an older ~/.config/aemon/users.json once.
 An account is a member of one or more companies and works in one company's workspace at a time. The app signs in by
 username alone: a new name opens an account in every company (open_account). Accounts can also be managed here:
 

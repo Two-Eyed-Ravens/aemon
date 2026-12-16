@@ -15,10 +15,10 @@ HR=5062468bf9bc0c6035fd64e06274333ec127d980
 GUARDS=no_repeats,quote_menu,resample_repeats,budget,grounded_beliefs,evidence_first
 STAGE1_ROUTE='default=1,brief=0,frame=0,evidence=0'
 OUT=$REPO/experiments/test3
-KEY=$HOME/lexsi-backup/judge_keys/test3_key.jsonl
-RES=$HOME/lexsi-backup/judge_results/test3
-H() { ssh -n -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-lexsi" CLUSTER_ACCOUNT@CLUSTER_HOST "$1"; }
-N() { ssh -n -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-lexsi2" CLUSTER_ACCOUNT_2@CLUSTER_HOST "$1"; }
+KEY=$HOME/aemon-backup/judge_keys/test3_key.jsonl
+RES=$HOME/aemon-backup/judge_results/test3
+H() { ssh -n -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-aemon" CLUSTER_ACCOUNT@CLUSTER_HOST "$1"; }
+N() { ssh -n -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-aemon2" CLUSTER_ACCOUNT_2@CLUSTER_HOST "$1"; }
 cd "$REPO" || exit 1
 CASES=$(python3 -c "import json; c=json.load(open('data/dossier/cases_heldout3.json')); c=c if isinstance(c, list) else c.get('cases', c); c=c if isinstance(c, list) else list(c.values()); print(','.join(x['id'] for x in c))")
 [ "$(echo "$CASES" | tr ',' '\n' | wc -l)" = 48 ] || { echo "expected 48 test set 3 cases"; exit 1; }
@@ -34,20 +34,20 @@ wait_done() {  # account function, job
 }
 screen() {  # account function, name, adapter path or empty, route or empty, python
   local adapter=${3:+ADAPTER=$3} route=${4:+ROUTE=$4}
-  $1 "cd ~/lexsi/code_$REV && NAME=$2 HF_REPO=CohereLabs/aya-expanse-8b HF_REV=$HR PY=$5 $adapter $route PROMPT=compact ARMS=guards CONTEXT=8192 SPLIT=heldout3 ATTEMPTS=2 CASES='$CASES' REVISION=$REV sbatch --parsable --export=ALL jobs/screen_bases.sbatch"
+  $1 "cd ~/aemon/code_$REV && NAME=$2 HF_REPO=CohereLabs/aya-expanse-8b HF_REV=$HR PY=$5 $adapter $route PROMPT=compact ARMS=guards CONTEXT=8192 SPLIT=heldout3 ATTEMPTS=2 CASES='$CASES' REVISION=$REV sbatch --parsable --export=ALL jobs/screen_bases.sbatch"
 }
 if [ ! -s "$OUT/jobs.txt" ]; then
-  JA=$(screen N test3-A '$HOME/lexsi/runs/base_aya-expanse-8b/adapter.gguf' default=0 '$HOME/lexsi/env_train/bin/python')
-  JP=$(screen H test3-prompted '' '' '$HOME/lexsi/env/bin/python')
-  JS=$(H "cd ~/lexsi/code_$REV && NAME=test3-stage1 ROUTE='$STAGE1_ROUTE' RECOVERY=$GUARDS SPLIT=heldout3 ATTEMPTS=2 CASES='$CASES' REVISION=$REV sbatch --parsable --export=ALL jobs/eval_switch.sbatch")
+  JA=$(screen N test3-A '$HOME/aemon/runs/base_aya-expanse-8b/adapter.gguf' default=0 '$HOME/aemon/env_train/bin/python')
+  JP=$(screen H test3-prompted '' '' '$HOME/aemon/env/bin/python')
+  JS=$(H "cd ~/aemon/code_$REV && NAME=test3-stage1 ROUTE='$STAGE1_ROUTE' RECOVERY=$GUARDS SPLIT=heldout3 ATTEMPTS=2 CASES='$CASES' REVISION=$REV sbatch --parsable --export=ALL jobs/eval_switch.sbatch")
   [ -n "$JA" ] && [ -n "$JP" ] && [ -n "$JS" ] || { echo "a submission failed: A=$JA prompted=$JP stage1=$JS"; exit 1; }
   printf 'A N %s\nprompted H %s\nstage1 H %s\n' "$JA" "$JP" "$JS" > "$OUT/jobs.txt"
   echo "$(date +%H:%M) submitted: A $JA (N), prompted $JP (H), stage1 $JS (H)"
 fi
 while read -r arm acct job; do wait_done "$acct" "$job" || exit 1; done < "$OUT/jobs.txt"
-scp -q -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-lexsi2" CLUSTER_ACCOUNT_2@CLUSTER_HOST:lexsi/runs/screen/test3-A_guards.json "$OUT/A.json" || exit 1
-scp -q -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-lexsi" CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/screen/test3-prompted_guards.json "$OUT/prompted.json" || exit 1
-scp -q -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-lexsi" CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/eval/test3-stage1.json "$OUT/stage1.json" || exit 1
+scp -q -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-aemon2" CLUSTER_ACCOUNT_2@CLUSTER_HOST:aemon/runs/screen/test3-A_guards.json "$OUT/A.json" || exit 1
+scp -q -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-aemon" CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/screen/test3-prompted_guards.json "$OUT/prompted.json" || exit 1
+scp -q -o ControlMaster=no -o ControlPath="$HOME/.ssh/cm-aemon" CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/eval/test3-stage1.json "$OUT/stage1.json" || exit 1
 for arm in A prompted stage1; do
   python3 -c "import json; d=json.load(open('$OUT/$arm.json')); s=d['summary']; a=d.get('auditkit') or {}; print('$arm', s['finished'], 'of', s['episodes'], 'finished;', 'AuditKIT', 'SKIPPED' if 'skipped' in a else 'ok')"
 done

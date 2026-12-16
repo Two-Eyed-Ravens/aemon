@@ -56,7 +56,7 @@ data = modal.Volume.from_name('aemon-data', create_if_missing=True)
 @modal.web_server(7860, startup_timeout=600)
 def serve() -> None:
     import sys
-    env = {**os.environ, 'LD_LIBRARY_PATH': '/opt/llama:' + os.environ.get('LD_LIBRARY_PATH', ''), 'LEXSI_DATA': '/data',
+    env = {**os.environ, 'LD_LIBRARY_PATH': '/opt/llama:' + os.environ.get('LD_LIBRARY_PATH', ''), 'AEMON_DATA': '/data',
            'AEMON_SEED': '/aemon/seed/history.json', 'CODE_REVISION': Path('/aemon/REVISION').read_text().strip(), 'PYTHONDONTWRITEBYTECODE': '1'}
     subprocess.Popen(['/opt/llama/llama-server', '-m', '/opt/model/tiny-aya-global-q4_k_m.gguf', '--lora', '/aemon/adapters/final_adapter.gguf',
                       '--lora', '/aemon/adapters/v3_adapter.gguf', '--lora-init-without-apply', *os.environ['AEMON_LLAMA_HW'].split(),

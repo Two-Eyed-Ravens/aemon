@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-os.environ['LEXSI_NO_RESUME'] = '1'  # never resume runs from a real database at import
+os.environ['AEMON_NO_RESUME'] = '1'  # never resume runs from a real database at import
 import server  # noqa: E402
 import store  # noqa: E402
 import users  # noqa: E402
@@ -19,8 +19,8 @@ PASSWORD = 'correct horse'
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
-    monkeypatch.setenv('LEXSI_USERS', str(tmp_path / 'config' / 'users.json'))
-    monkeypatch.setenv('LEXSI_DATA', str(tmp_path / 'data'))
+    monkeypatch.setenv('AEMON_USERS', str(tmp_path / 'config' / 'users.json'))
+    monkeypatch.setenv('AEMON_DATA', str(tmp_path / 'data'))
     monkeypatch.setattr(server, '_tries', {})
     (tmp_path / 'adapters').mkdir()
     (tmp_path / 'adapters' / 'second_adapter.gguf').write_bytes(b'stand-in adapter')

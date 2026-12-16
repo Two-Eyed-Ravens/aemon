@@ -3,7 +3,7 @@
 The local UI and backend for this project. It binds to `127.0.0.1` only.
 
 ```bash
-./app/run_model.sh   # Tiny Aya on port 8091, with every trained adapter found in ~/.cache/lexsi/adapters
+./app/run_model.sh   # Tiny Aya on port 8091, with every trained adapter found in ~/.cache/aemon/adapters
 ./app/run.sh         # Aemon on http://127.0.0.1:8000
 ```
 
@@ -24,7 +24,7 @@ Model-written text is rendered as React text only, never as HTML. Restart the ap
 
 ## Sign in
 
-Every page and API route needs a signed-in user. Companies, accounts, memberships, sessions, history and saved runs live in one SQLite file outside the repository, `~/.local/share/lexsi/strategy_lab.db` (or `LEXSI_DATA`), mode 600, holding salted scrypt hashes and never a plain password; on first start it imports an older `~/.config/lexsi/users.json` and `chats/` folder once and leaves them in place. There is no default account. An account is a member of one or more companies and works in one company's workspace at a time: the switcher in the header changes the whole app to that company, and an account never sees a company it is not a member of (the API answers 404). The companies table is filled from the dossier at start-up; an account in no company joins `LEXSI_DEMO_COMPANY` (default `hellberg`), so the demo shows one company.
+Every page and API route needs a signed-in user. Companies, accounts, memberships, sessions, history and saved runs live in one SQLite file outside the repository, `~/.local/share/aemon/strategy_lab.db` (or `AEMON_DATA`), mode 600, holding salted scrypt hashes and never a plain password; on first start it imports an older `~/.config/aemon/users.json` and `chats/` folder once and leaves them in place. There is no default account. An account is a member of one or more companies and works in one company's workspace at a time: the switcher in the header changes the whole app to that company, and an account never sees a company it is not a member of (the API answers 404). The companies table is filled from the dossier at start-up; an account in no company joins `AEMON_DEMO_COMPANY` (default `hellberg`), so the demo shows one company.
 
 ```bash
 .venv/bin/python app/users.py add NAME COMPANY    # asks for the password twice, at least 8 characters

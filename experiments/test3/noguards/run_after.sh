@@ -6,8 +6,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/../../.."
 O=experiments/test3/noguards T=experiments/test3 JOB=786573
-K=$HOME/lexsi-backup/judge_keys/test3_noguards_key.jsonl R=$HOME/lexsi-backup/judge_results/test3_noguards
-SSH="ssh -n -o ControlMaster=no -o ConnectTimeout=20 -o ControlPath=$HOME/.ssh/cm-lexsi2 CLUSTER_ACCOUNT_2@CLUSTER_HOST"
+K=$HOME/aemon-backup/judge_keys/test3_noguards_key.jsonl R=$HOME/aemon-backup/judge_results/test3_noguards
+SSH="ssh -n -o ControlMaster=no -o ConnectTimeout=20 -o ControlPath=$HOME/.ssh/cm-aemon2 CLUSTER_ACCOUNT_2@CLUSTER_HOST"
 while true; do
   s=$(timeout 40 $SSH "sacct -j $JOB -X -n -o State | head -1" 2>/dev/null | tr -d ' ')
   case "$s" in COMPLETED) break ;; FAILED|CANCELLED*|TIMEOUT|OUT_OF_ME*|NODE_FAIL) echo "job $JOB ended $s"; exit 1 ;; esac
@@ -15,7 +15,7 @@ while true; do
 done
 echo "$(date +%H:%M) job done"
 for f in test3-A-noguards_none.json test3-A-noguards_none.episodes.jsonl test3-A-noguards_none.log; do
-  timeout 300 scp -q -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi2 CLUSTER_ACCOUNT_2@CLUSTER_HOST:lexsi/runs/screen/$f $O/ || { echo "fetch $f failed"; exit 1; }
+  timeout 300 scp -q -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon2 CLUSTER_ACCOUNT_2@CLUSTER_HOST:aemon/runs/screen/$f $O/ || { echo "fetch $f failed"; exit 1; }
 done
 mkdir -p $R
 PYTHONPATH=src .venv/bin/python -W ignore -m aemon.evaluation.judging.packets --split heldout3 --report A=$T/A.json \

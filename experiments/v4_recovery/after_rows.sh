@@ -10,9 +10,9 @@ cd "$(dirname "$0")/../.."
 REV=${1:?give the code revision}
 D=experiments/v4_recovery
 R=CLUSTER_ACCOUNT@CLUSTER_HOST
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
-OUT=$D/screen KEY=$HOME/lexsi-backup/judge_keys/v4_screen_key.jsonl RES=$HOME/lexsi-backup/judge_results/v4_screen/claudecode
-mkdir -p $OUT $HOME/lexsi-backup/judge_keys $HOME/lexsi-backup/judge_results/v4_screen
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
+OUT=$D/screen KEY=$HOME/aemon-backup/judge_keys/v4_screen_key.jsonl RES=$HOME/aemon-backup/judge_results/v4_screen/claudecode
+mkdir -p $OUT $HOME/aemon-backup/judge_keys $HOME/aemon-backup/judge_results/v4_screen
 log() { echo "$(date '+%F %T') $*"; }
 state() { local s; s=$(python3 scripts/cluster/cluster.py status 2>/dev/null) || { echo unknown; return; }; echo "$s" | awk -v j=$1 '$1 == j {print $3; exit}'; }
 wait_job() { local s; while :; do s=$(state $1); case "$s" in RUNNING|PENDING|unknown|"") sleep 600;; *) echo "$s"; return;; esac; done; }
@@ -23,7 +23,7 @@ KEPT=$(.venv/bin/python -c "import json; print(json.load(open('$D/corrections_su
 log "corrections kept: $KEPT"
 [ "$KEPT" -ge 50 ] || { log "fewer than 50 corrections kept: version 4 is not trained (DECISIONS 02:10)"; exit 0; }
 
-$SSHO $R "test -d lexsi/code_$REV" || git archive $REV src jobs scripts data/dossier | gzip | $SSHO $R "mkdir -p lexsi/code_$REV && tar -xz -C lexsi/code_$REV" || { log "code upload failed"; exit 1; }
+$SSHO $R "test -d aemon/code_$REV" || git archive $REV src jobs scripts data/dossier | gzip | $SSHO $R "mkdir -p aemon/code_$REV && tar -xz -C aemon/code_$REV" || { log "code upload failed"; exit 1; }
 TRAIN=$(python3 scripts/cluster/cluster.py submit jobs/train_v4.sbatch --env REVISION=$REV | grep -o "job [0-9]*" | cut -d' ' -f2)
 [ -n "$TRAIN" ] || { log "train_v4 submit failed"; exit 1; }
 log "train_v4 job $TRAIN, code $REV"
@@ -34,7 +34,7 @@ SCREEN=$(python3 scripts/cluster/cluster.py submit jobs/v4_screen.sbatch --env R
 log "v4_screen job $SCREEN"
 log "v4_screen ended: $(wait_job $SCREEN)"
 for f in v4_screen_v3.json v4_screen_v4.json v4_gate_v2.json v4_gate_check.json; do
-  for i in 1 2 3; do rsync -az -e "$SSHO" $R:lexsi/runs/eval/$f $OUT/ && break; sleep 1200; done
+  for i in 1 2 3; do rsync -az -e "$SSHO" $R:aemon/runs/eval/$f $OUT/ && break; sleep 1200; done
 done
 python3 scripts/cluster/cluster.py log $TRAIN --lines 15 > $OUT/train_v4.tail 2>&1
 python3 scripts/cluster/cluster.py log $SCREEN --lines 20 > $OUT/v4_screen.tail 2>&1

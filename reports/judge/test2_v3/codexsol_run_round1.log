@@ -203,4 +203,4 @@
 {"judge": "codexsol", "packet": "2e4791dd8b2469c6", "valid": true}
 {"judge": "codexsol", "packet": "11f9f58bf4861c3c", "valid": true}
 {"judge": "codexsol", "packet": "d4476e32ad96c28c", "valid": true}
-{"predictions": "/home/USER/lexsi-backup/judge_results/test2_v3/codexsol_test2_v3/predictions.jsonl", "diagnostic_only": false}
+{"predictions": "/home/USER/aemon-backup/judge_results/test2_v3/codexsol_test2_v3/predictions.jsonl", "diagnostic_only": false}

@@ -11,7 +11,7 @@ until grep -q "submitted eval_switch" experiments/switch/pipeline.log 2>/dev/nul
 JOBS=(
   "jobs/eval_switch.sbatch NAME=status_aqp_v1 ROUTE=default=0 SPLIT=heldout STATUS_CHECK=1 CASES=$AQP REVISION=$REV"
   "jobs/eval_switch.sbatch NAME=status_aqp_v3 ROUTE=default=1 SPLIT=heldout STATUS_CHECK=1 CASES=$AQP REVISION=$REV"
-  "jobs/command_a_plus.sbatch NAME=status_teacher STATUS_CHECK=1 QUEUE=/home/CLUSTER_ACCOUNT/lexsi/runs/teacher/status.queue REBUILD=1 HOURS=21 REVISION=$REV"
+  "jobs/command_a_plus.sbatch NAME=status_teacher STATUS_CHECK=1 QUEUE=/home/CLUSTER_ACCOUNT/aemon/runs/teacher/status.queue REBUILD=1 HOURS=21 REVISION=$REV"
   "jobs/eval_switch.sbatch NAME=status_dev_v1 ROUTE=default=0 STATUS_CHECK=1 CASES=$DEV REVISION=$REV"
   "jobs/eval_switch.sbatch NAME=status_dev_v3 ROUTE=default=1 STATUS_CHECK=1 CASES=$DEV REVISION=$REV"
 )

@@ -1,26 +1,26 @@
 #!/bin/bash
 # Watches the final training job and everything it submits, through the existing SSH master only. Every 5 minutes it
-# reads the job states and the training log in one SSH call, writes what changed to ~/lexsi-backup/watch.log, and
+# reads the job states and the training log in one SSH call, writes what changed to ~/aemon-backup/watch.log, and
 # queues the same lines to Codex. Training progress and the latest logged loss are reported every 30 minutes. It uses only the shared SSH master: when the
 # master is gone (the laptop slept) it reopens it, at most once every 20 minutes, and ssh cannot open side connections.
 # Usage: scripts/oneoff/watch_final.sh JOBID [CODEX_THREAD]
 set -u
 JOB=$1
 THREAD=${2:-}
-OUT=$HOME/lexsi-backup/watch.log
-STATE=$HOME/lexsi-backup/watch_state
+OUT=$HOME/aemon-backup/watch.log
+STATE=$HOME/aemon-backup/watch_state
 mkdir -p "$STATE"
 # ProxyCommand=false: when the master is gone, ssh cannot fall back to a connection of its own
-SSH=(ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false CLUSTER_ACCOUNT@CLUSTER_HOST)
+SSH=(ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false CLUSTER_ACCOUNT@CLUSTER_HOST)
 HERE=$(cd "$(dirname "$0")" && pwd)
 last_open=0
 open_master() {  # the one shared connection, reopened after the laptop sleeps; at most one attempt every 20 minutes
   [ $(( $(date +%s) - last_open )) -ge 1200 ] || return 1
   last_open=$(date +%s)
-  ssh -o BatchMode=yes -o ControlMaster=yes -o ControlPath=$HOME/.ssh/cm-lexsi -o ControlPersist=12h -o ServerAliveInterval=30 \
+  ssh -o BatchMode=yes -o ControlMaster=yes -o ControlPath=$HOME/.ssh/cm-aemon -o ControlPersist=12h -o ServerAliveInterval=30 \
     -o IPQoS=none -o KexAlgorithms=curve25519-sha256 -o "ProxyCommand=python3 $HERE/hpc_proxy.py %h %p" -Nf CLUSTER_ACCOUNT@CLUSTER_HOST \
     </dev/null >/dev/null 2>&1
-  ssh -O check -o ControlPath=$HOME/.ssh/cm-lexsi CLUSTER_ACCOUNT@CLUSTER_HOST 2>/dev/null
+  ssh -O check -o ControlPath=$HOME/.ssh/cm-aemon CLUSTER_ACCOUNT@CLUSTER_HOST 2>/dev/null
 }
 PATTERN='teacher stage reports|rows built|correction rows|only [0-9]+ rows|coverage|overfit gate|overfit run|training run finished|conversion gate|development evaluation|Traceback|Error|error:|Killed|out of memory|No space|nothing to train'
 last_progress=0
@@ -37,13 +37,13 @@ $(cat "$1")" > /dev/null 2>&1
 while true; do
   NEW=$STATE/new
   : > "$NEW"
-  if ! ssh -O check -o ControlPath=$HOME/.ssh/cm-lexsi CLUSTER_ACCOUNT@CLUSTER_HOST 2>/dev/null && ! open_master; then
+  if ! ssh -O check -o ControlPath=$HOME/.ssh/cm-aemon CLUSTER_ACCOUNT@CLUSTER_HOST 2>/dev/null && ! open_master; then
     [ $master_down = 0 ] && echo "SSH master is down and could not be reopened; next attempt in 20 minutes" > "$NEW"
     master_down=1
   else
     master_down=0
     "${SSH[@]}" "sacct -u \$USER -S 2026-11-07T14:30 -X -n -P -o JobID,JobName,State,ExitCode,NodeList; echo ===;
-      f=~/lexsi/logs/train-after-$JOB.out; tr '\r' '\n' < \$f | grep -a -E '$PATTERN' | cut -c1-240; echo ===;
+      f=~/aemon/logs/train-after-$JOB.out; tr '\r' '\n' < \$f | grep -a -E '$PATTERN' | cut -c1-240; echo ===;
       tr '\r' '\n' < \$f | awk '/overfit gate passed/{m=1} m' | grep -a -o -E '[0-9]+/[0-9]+ \[[0-9:]+<[0-9:?]+' | awk -F'[/ ]' '\$2 >= 100' | tail -1; echo ===;
       tr '\r' '\n' < \$f | awk '/overfit gate passed/{m=1} m' | grep -a -o -E \"\\{'(eval_)?loss'[^}]*\\}\" | tail -3; echo ===;
       squeue -u \$USER -h | wc -l" > "$STATE/now" 2>/dev/null

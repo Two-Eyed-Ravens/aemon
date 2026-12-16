@@ -11,7 +11,7 @@
 # First decision-model measurement (product plan, workstream A): letter-logit answers to two typed sub-decisions,
 # from the base model and with each adapter, against gold labels and the agent's own choices.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 B=$L/bench
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
 module load cuda/12.8

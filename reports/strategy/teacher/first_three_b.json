@@ -11,7 +11,7 @@
   "max_errors": 4,
   "max_tokens": 520,
   "context": 12288,
-  "output": "/home/CLUSTER_ACCOUNT/lexsi/runs/teacher/first_three_b.json",
+  "output": "/home/CLUSTER_ACCOUNT/aemon/runs/teacher/first_three_b.json",
   "backend": "llama",
   "model_label": "aya-expanse-32b-Q4_K_M 3acdc28 code fc9cee2",
   "training_eligible": true,

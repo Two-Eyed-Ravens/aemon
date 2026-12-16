@@ -10,7 +10,7 @@
 # LoRA on all linear layers wrap, and how long are our rows in its tokenizer? CPU only. Set HF_REPO, HF_REV, ROWS;
 # PY picks the Python environment (the second account has the training stack in env_train).
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 D=/dev/shm/probe-$SLURM_JOB_ID
 mkdir -p $D
 trap 'rm -rf "$D"' EXIT

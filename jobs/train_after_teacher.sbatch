@@ -11,7 +11,7 @@
 # Runs unattended after the teacher queue: builds rows from every teacher stage that finished, then the overfit gate on 10
 # rows, then a first feasibility training run only if at least 8 of 10 are reproduced. Development only, never a final result.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 export PYTHONPATH=$L/code_${REVISION:-unset}/src  # the package, from this job's own copy of the code
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh  # a job submitted with env -i has no module function
 module load cuda/12.8

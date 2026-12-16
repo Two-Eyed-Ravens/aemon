@@ -10,7 +10,7 @@
 # Does llama.cpp load this GGUF LoRA on this base, and does applying it change the output? One prompt, adapter at scale
 # 0 and 1. Set REPO, REV, FILE, SHA, ADAPTER.
 set -euo pipefail
-L=$HOME/lexsi
+L=$HOME/aemon
 type module >/dev/null 2>&1 || source /etc/profile.d/modules.sh
 module load cuda/12.8
 PORT=$((20000 + SLURM_JOB_ID % 20000))

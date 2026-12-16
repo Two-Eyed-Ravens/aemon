@@ -4,15 +4,15 @@
 # switching arm against version 1 and version 3. The key stays outside the repository while judging.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-lexsi -o ProxyCommand=false"
+SSHO="ssh -o BatchMode=yes -o ControlMaster=no -o ControlPath=$HOME/.ssh/cm-aemon -o ProxyCommand=false"
 CASES=hellberg-base,hellberg-new-evidence-looks,hellberg-new-evidence-comfort,hellberg-new-evidence-favours-looks,hellberg-new-evidence-irrelevant,neumann-base,neumann-new-evidence-irrelevant,jotun-base,jotun-new-evidence-irrelevant,tanita-base,tanita-new-evidence-irrelevant,deere-base,deere-new-evidence-irrelevant,acr-base,acr-new-evidence-irrelevant
-OUT=reports/judge/switch KEY=$HOME/lexsi-backup/judge_keys/switch_key.jsonl RES=$HOME/lexsi-backup/judge_results/switch/claudecode_switch
+OUT=reports/judge/switch KEY=$HOME/aemon-backup/judge_keys/switch_key.jsonl RES=$HOME/aemon-backup/judge_results/switch/claudecode_switch
 ARMS="v1 v3 v3_rescue v1_rescue dig_then_reason"
-mkdir -p $OUT $HOME/lexsi-backup/judge_keys $HOME/lexsi-backup/judge_results/switch
+mkdir -p $OUT $HOME/aemon-backup/judge_keys $HOME/aemon-backup/judge_results/switch
 echo "all arms ended $(date +%T)"
 REPORTS=()
 for a in $ARMS; do
-  rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:lexsi/runs/eval/switch_$a.json $OUT/ || { echo "no report for $a"; continue; }
+  rsync -az -e "$SSHO" CLUSTER_ACCOUNT@CLUSTER_HOST:aemon/runs/eval/switch_$a.json $OUT/ || { echo "no report for $a"; continue; }
   .venv/bin/python -c "import json; s=json.load(open('$OUT/switch_$a.json'))['summary']; print('$a', json.dumps({k: s[k] for k in ('episodes', 'finished', 'end_to_end_success', 'stop_reasons', 'refused_calls', 'mean_calls')}))"
   REPORTS+=(--report $a=$OUT/switch_$a.json)
 done
