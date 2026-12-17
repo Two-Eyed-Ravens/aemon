@@ -2,7 +2,7 @@ Current rerun policy (2026-11-06): [explicit greedy controls and training bounda
 
 # Conversion diagnosis — evidence before tolerances
 
-2026-11-05, responding to Hatem/Claude's request. **PR#31 is draft pending this diagnosis. No revised tolerance is adopted here and no adapter is qualified.** This deliverable contains actual local artifact inspection, a mathematical counterexample to the old effect interpretation, and a read-only cluster replay to obtain missing evidence.
+2026-11-05, responding to Hatem's request. **PR#31 is draft pending this diagnosis. No revised tolerance is adopted here and no adapter is qualified.** This deliverable contains actual local artifact inspection, a mathematical counterexample to the old effect interpretation, and a read-only cluster replay to obtain missing evidence.
 
 ## What has actually been checked
 
@@ -39,7 +39,7 @@ The historical checker saves aggregate first-step maximum gaps and greedy-prefix
 
 The old checker also compares its prefix count to32 even when `of` is shorter. Exhausting a common prefix is not an observed token disagreement. The new summary distinguishes these without assuming identical EOS. Decoder defaults were not explicitly matched or recorded. This is a confound to check, **not a confirmed repetition-penalty mismatch**: the inspected public b12032 common/common.h default is1.00, despite documentation elsewhere advertising1.1; actual server properties and the model generation_config are decisive.
 
-At the initial #32 delivery, raw cluster files were not accessible locally. Claude has since copied four numerical files and both adapter configs through the existing connection. See [the saved-receipt analysis](receipt_findings.md): the numbers are now independently recalculated from those files, but no fresh numerical replay or native-factor comparison has been completed by Codex. The three third-adapter files are byte-identical. Codex opened no SSH connection or cluster job. The stage correction is likewise attributed: third7completed challenge then looped in test(117test repeats),8completed evidence then stopped in theories; second10stopped in theories,1assessment,2conclude,2finished. These establish neither a data-volume effect nor native-versus-converted behavioral equivalence.
+At the initial #32 delivery, raw cluster files were not accessible locally. Four numerical files and both adapter configs have since been copied through the existing connection. See [the saved-receipt analysis](receipt_findings.md): the numbers are now independently recalculated from those files, but no fresh numerical replay or native-factor comparison has been completed by Codex. The three third-adapter files are byte-identical. Codex opened no SSH connection or cluster job. The stage correction is likewise attributed: third7completed challenge then looped in test(117test repeats),8completed evidence then stopped in theories; second10stopped in theories,1assessment,2conclude,2finished. These establish neither a data-volume effect nor native-versus-converted behavioral equivalence.
 
 ## Read-only evidence collection
 
@@ -54,7 +54,7 @@ At the initial #32 delivery, raw cluster files were not accessible locally. Clau
 5. Replays each distinct shared prefix through all four distributions(PEFT/GGUF ×off/on), using the same token IDs, and records signed per-token adapter effects and their difference-of-differences. It compares incremental versus full-prefix recomputation, and native full projection versus last-position-only projection, to separate cache/batching/kernel paths from stored-factor differences. All common finite vocabulary metrics include support coverage; missing or zero probabilities are censored, never assigned invented values.
 6. Preserves exact token streams, request/effective settings, compressed probability arrays and hashes. Traces are saved before later distribution queries, retaining useful margins if a full-vocabulary API query fails. No threshold or model selection is applied; every report is diagnostic/ineligible.
 
-The full-logprobs option requests the native vocabulary size. If the server caps it, count/coverage reveal the missing values and effect statistics remain explicitly conditional on observed support. Arrays are retained on the cluster; copy the small JSONs for review, not base weights. No real replay has been executed by Codex. Real API compatibility and numerical results remain unmeasured.
+The full-logprobs option requests the native vocabulary size. If the server caps it, count/coverage reveal the missing values and effect statistics remain explicitly conditional on observed support. Arrays are retained on the cluster; copy the small JSONs for review, not base weights. No real replay has been executed for this note. Real API compatibility and numerical results remain unmeasured.
 
 ## Controlled precision comparison
 
@@ -66,7 +66,7 @@ Do not merge the base in BF16 to create a purported native reference. If testing
 
 ## Run and inspect
 
-Claude submits jobs/diagnose_conversion.sbatch using the existing persistent connection. Set REVISION, ADAPTER, GGUF, REFERENCE_REPORT, ROWS and NAME. ACK_RECONSTRUCTED=1 is appropriate only when the archive is identified and the limitation is recorded. Run separately for second/third and any same-source F32 control. The script reads artifacts and produces diagnostics; it neither trains nor qualifies an adapter.
+Submit jobs/diagnose_conversion.sbatch using the existing persistent connection. Set REVISION, ADAPTER, GGUF, REFERENCE_REPORT, ROWS and NAME. ACK_RECONSTRUCTED=1 is appropriate only when the archive is identified and the limitation is recorded. Run separately for second/third and any same-source F32 control. The script reads artifacts and produces diagnostics; it neither trains nor qualifies an adapter.
 
 CPU/local inspection examples:
 

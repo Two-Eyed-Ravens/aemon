@@ -39,8 +39,8 @@ DROP = (
     'docs/stage2/PAPER_DRAFT.md',
     'docs/stage2/PAPER_OUTLINE.md',
     'docs/stage2/RELEASE_CHECKLIST.md',
-    # the rewording table itself, and notes that are only about AI assistants' work (handovers, their advisory
-    # reviews, a review of an assistant's code, how an assistant fetched a source)
+    # the rewording table itself, and internal working notes (handovers, advisory reviews, a code review, how a
+    # source was fetched)
     'scripts/release/public_rewording.json',
     'docs/archive/',
     'docs/reviews/codex_handover.md',
@@ -56,6 +56,12 @@ DROP = (
     'reports/labelling/',
     # the description of the setting the work was first done in, not of the study
     'docs/TRACK3.md',
+    # the presentation slide deck, its preview and an article thumbnail that names that setting (Hatem, 17 December)
+    'docs/stage2/SLIDES_STAGE2.pdf',
+    'docs/stage2/figures/slides_preview.png',
+    'docs/stage2/figures/thumbnail_stage2.png',
+    # an internal code-review note
+    'docs/reviews/claude-pr2-review.md',
 )
 # the source papers and their extracted text are the publishers', not ours; internal working notes stay private too
 # Personal and internal identifiers, replaced by placeholders in the public copy (named in the README)
@@ -69,7 +75,7 @@ SCRUB = {
 # Personal email addresses, by pattern so the address itself is never written here: the Claude Code CLI added its
 # user context to one Haiku run's input, and the reply echoed it (DECISIONS 28 November)
 PERSONAL_EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@(gmail\.com|studbocconi\.it)')
-# Notes that an AI assistant did some of the work are reworded to what was done, in the public copy only (Hatem,
+# Internal working notes are reworded to what was done, in the public copy only (Hatem,
 # 21 November); the table lives in a file the public copy leaves out, since it holds the phrases it removes. The judges
 # keep their names: they are the instruments. Each pair must match exactly once.
 PUBLIC_EDITS = json.loads((REPO / 'scripts/release/public_rewording.json').read_text())
@@ -209,7 +215,7 @@ def readable(path: Path) -> str | None:
 
 
 def left_lines(root: Path, files: list[str]) -> list[str]:
-    """Lines that still name the original setting, outside the bibliographic entries allowed to."""
+    """Lines that still name the original setting or a removed item, outside the bibliographic entries allowed to."""
     found = []
     for f in files:
         text = readable(root / f) or ''
@@ -234,7 +240,7 @@ def pdfs_left(root: Path, files: list[str]) -> list[str]:
 def check_left(root: Path, files: list[str]) -> None:
     left = left_lines(root, files)
     if left:
-        raise SystemExit(f'{len(left)} lines still name the original setting; add rules to public_rewording.json:\n' + '\n'.join(left[:40]))
+        raise SystemExit(f'{len(left)} lines still name the original setting or a removed item; add rules to public_rewording.json:\n' + '\n'.join(left[:40]))
 
 
 def build(out: Path) -> dict[str, int | str]:
@@ -270,7 +276,7 @@ def in_place(root: Path) -> dict[str, int | str]:
     for f in files:
         path = root / f
         if f.startswith(DROP):
-            path.unlink()
+            path.unlink(missing_ok=True)  # a rerun on a clone whose dropped files are not yet committed
             removed += 1
         elif is_text(path):
             text = path.read_text(errors='surrogateescape')

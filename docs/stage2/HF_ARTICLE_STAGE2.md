@@ -1,6 +1,6 @@
 # Weights and Harness Are Complements: aemon-8b, a strategy investigator distilled into Aya Expanse 8B
 
-*Watch it: [the presentation video](https://youtu.be/ChovfdwBemo) · Try it: [the live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) (any username, no password; it sleeps when idle, so the first visit takes a few minutes) · Technical report: [Weights and Harness Are Complements](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/PAPER_STAGE2.pdf) · [Slides](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf) · Code, every run and every decision: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon) · Model: [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b) · Data: [datasets/two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b) · [Collection](https://huggingface.co/collections/two-eyed-ravens/aemon-models-6b0ad51a03322d756e80547e)*
+*Try it: [the live demo](https://huggingface.co/spaces/HatemSaadallah/aemon-8b) (any username, no password; it sleeps when idle, so the first visit takes a few minutes) · Technical report: [Weights and Harness Are Complements](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/PAPER_STAGE2.pdf) · Code, every run and every decision: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon) · Model: [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b) · Data: [datasets/two-eyed-ravens/aemon-8b](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b) · [Collection](https://huggingface.co/collections/two-eyed-ravens/aemon-models-6b0ad51a03322d756e80547e)*
 
 *weigh what is known. test what is not.*
 
@@ -9,10 +9,6 @@ Team Two-Eyed Ravens · Phase 2 · November 2026
 > **Two phases, one project.** In **Phase 1** (1–15 November) we built aemon: an agent that investigates a strategy question through twelve guarded tools over verified dossiers of real manufacturers, distilled from a teacher (Command A+) into a small open student, Tiny Aya 3.35B, with AgentTune. It beat its prompted base by +0.83 and +0.52 on two frozen tests ([Phase 1 article](https://huggingface.co/blog/HatemSaadallah/aemon)). **Phase 2** (19–24 November), this article, moves the student to Aya Expanse 8B, tests it on twelve companies it has never seen, and measures which parts of the agent earn their place.
 
 **One-line claim.** Distilling a teacher's investigations into Aya Expanse 8B with AgentTune makes it a far better strategy investigator on twelve companies it has never seen, **+0.70 [0.61, 0.79]** in blind quality over the same model prompted with the same tools, at all twelve, and the fine-tuned weights still need the harness around them: each part adds to the other.
-
-[![The Phase 2 slides: fine-tuning holds on new companies](https://raw.githubusercontent.com/Two-Eyed-Ravens/aemon/main/docs/stage2/figures/slides_preview.png)](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf)
-
-*The Phase 2 slides: [open the full deck (PDF)](https://github.com/Two-Eyed-Ravens/aemon/blob/main/docs/stage2/SLIDES_STAGE2.pdf).*
 
 **Problems addressed**
 

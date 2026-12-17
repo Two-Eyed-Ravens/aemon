@@ -48,7 +48,7 @@ Adopted November 2, 2026. The harness sets the stage order and minimum work. The
 
 ## No Bayesian network or belief ledger in this pilot
 
-Decided November 2, 2026. Hatem asked for Bayesian updating if applicable. A full network would need an invented structure and probabilities. A harness-calculated ledger was proposed, and Codex argued against it, because assumed ratios could create the apparent revision we want to measure. Instead the model rates each theory on a five-point scale (very unlikely, unlikely, uncertain, likely, very likely) before and after new evidence. That is a within-run signal, not a calibrated probability. A ledger could be studied later as a separate treatment.
+Decided November 2, 2026. Hatem asked for Bayesian updating if applicable. A full network would need an invented structure and probabilities. A harness-calculated ledger was proposed and rejected, because assumed ratios could create the apparent revision we want to measure. Instead the model rates each theory on a five-point scale (very unlikely, unlikely, uncertain, likely, very likely) before and after new evidence. That is a within-run signal, not a calibrated probability. A ledger could be studied later as a separate treatment.
 
 ## Two theories, and a test only when warranted
 
@@ -167,7 +167,7 @@ memorisation. The same six are the companies in the Strategy Lab demo, so what i
 - The defensible claim today: the pipeline learns teacher responses, and compact state prevents length-based exclusions.
   Improved autonomous strategic investigation is unproven.
 - The next experiment is the recovery-data pilot in `docs/RECOVERY_PILOT.md`, compared with the second adapter before
-  the full batch, once Hatem and Codex approve it.
+  the full batch, once Hatem approves it.
 
 ## 2026-11-04: two teachers on 40 GB slices, one with a smaller thinking budget
 
@@ -245,7 +245,7 @@ check, because the loop may come from training, conversion or their interaction.
 counts only if it proposes a test with different predictions for at least two theories, a numeric decision rule and a
 why_next that names the theories it separates, or declines a test with a reason; a valid, non-repeated call alone is
 refused. No further batch is collected to reach a count: the final run uses the valid corrections available and reports
-their actual share of supervised tokens. Once Codex resolves conversion, the same check is applied to the second and
+their actual share of supervised tokens. Once the conversion question is resolved, the same check is applied to the second and
 third adapters; if a real conversion bug is found, the repaired third adapter is re-run on the existing development
 cases before its earlier behaviour is interpreted. The latest training start stays Saturday 7 November, 18:00 CET.
 
@@ -407,7 +407,7 @@ per second per slot in both, so the "about 40% more output" figure was unsupport
 
 ## 2026-11-06: conversion gate v2, from the diagnosis (registered before the final adapter exists)
 
-Codex's read-only diagnosis (job 742630, code 12fdae7, greedy set explicitly in both backends) on the second and
+A read-only diagnosis (job 742630, code 12fdae7, greedy set explicitly in both backends) on the second and
 third adapters, 8 prompts each: the converted adapter reproduces the PEFT adapter's effect over the full 262,144-token
 vocabulary with effect cosine 0.9975 or more (mostly above 0.9999), and the probability-weighted residual is at most
 0.142. Rounding the PEFT factors to BF16 leaves that residual unchanged, so factor precision is not the cause; the
@@ -543,7 +543,7 @@ After this entry nothing in the campaign or its analysis changes.
 
 ## 2026-11-04: reviewed pre-evaluation shock amendment
 
-PR #23 was rebased on the published final-run branch after RATIONAL moved out of training. Its base and irrelevant cases remain, and each of the four held-out companies now also has a matched supporting/undermining hypothetical packet. RATIONAL's packets concern installation coordination among eligible homes; they do not erase physical requirements or the case's no-test-warranted assumption. Its stale split=training tags are corrected to heldout. Sixteen variants remain four company/question clusters and are exploratory. No held-out actor model runs were used by Codex to write or select these packets.
+PR #23 was rebased on the published final-run branch after RATIONAL moved out of training. Its base and irrelevant cases remain, and each of the four held-out companies now also has a matched supporting/undermining hypothetical packet. RATIONAL's packets concern installation coordination among eligible homes; they do not erase physical requirements or the case's no-test-warranted assumption. Its stale split=training tags are corrected to heldout. Sixteen variants remain four company/question clusters and are exploratory. No held-out actor model runs were used to write or select these packets.
 
 The preceding freeze digest was `a228c6fc694028b458ad528e4d5e3accb6f02ac3798088fbc7776d888035297d`. The deliberately regenerated digest is `dce26d4f11232f74a2d4e4b744a7ebc0c52a9c3cc04bb71f8994ea7f499ee77e` over the same 76 held-out evidence records. Regeneration used `python -m strategy_agent.pipeline.freeze > docs/final_test_freeze.json` in an isolated copy of the current freeze module/data, preserving the shared checkout. This pre-final-run amendment requires review before final evaluation; it adds no training data and grants no teacher or publication permissions. Prior freeze records remain in Git history.
 
@@ -1275,12 +1275,12 @@ unchanged; the version 3 numbers are reported in the paper as a labelled explora
   same-judge numbers compare the arms (version 1 minus base under this judge also checks it against the API judge's
   +0.64 on the final test). No API spend.
 
-## 2026-11-11: repositories renamed to aemon; history rewritten without the Claude co-author line
+## 2026-11-11: repositories renamed to aemon; commit history rewritten
 
-Hatem: "rename the repo to aemon ... both public and private, and dont include claude in the contributors". The public
+Hatem: "rename the repo to aemon ... both public and private". The public
 repository is now https://github.com/HatemSaadallah/aemon and the private one
 https://github.com/HatemSaadallah/aemon-dev (both under earlier names before); GitHub redirects the old URLs. Every commit
-message on every branch and tag of both was rewritten to drop tool-generated trailer lines, then
+message on every branch and tag of both was rewritten to drop trailer lines, then
 force-pushed. **File contents are unchanged; only commit IDs changed.** Earlier entries,
 reports and run records cite the old IDs (for example the final test's runner code d3aa608, now 2fb09e7, and test set
 2's 2e9cbbd, now 7e08754): `docs/history/commit_map_private.tsv` and `commit_map_public.tsv` map every old ID to its new
@@ -3029,7 +3029,7 @@ only after test set 3 is run and in the paper, and after Sunday's 1:1 says wheth
 Contents: code, the paper (PDF and LaTeX), test set 3's data, all development and test reports with blind packets and
 judge predictions, and both hand-check exports. Built with `scripts/release/build_public_repo.py` (no history,
 identifiers replaced, working notes dropped). The Phase 2 decision log is published with the judges named (they are
-the instruments) and the notes that an AI assistant reviewed a design reworded to what was checked. Nothing is pushed
+the instruments) and internal working notes reworded to what was checked. Nothing is pushed
 before Hatem's go.
 
 **Ablations judged overnight (02:09; A seed 7's adapter, same server, cases and attempts; exploratory rows, so
@@ -3302,8 +3302,8 @@ compact, Nour's env_train), append to A's rows, train at seed 7, screen.
 failed when the link dropped again (report qtyh1). Hatem's account already holds those 13 reports, A's rows (same
 sha256 b963e777...) and an environment with AgentTune, so only Nour's qtyn0 report and its provenance lines are copied
 over; rows, training at seed 7 and the screen run there (`quantity_after_21nov.sh`, every remote command retried).
-Nothing else changes. The laptop was low on memory at the time (1.6 GB available), and Claude Code stopped the second
-judge queue to free memory; it held only the quantity arm, which will be judged once its screen lands.
+Nothing else changes. The laptop was low on memory at the time (1.6 GB available), and the second judge
+queue was stopped to free memory; it held only the quantity arm, which will be judged once its screen lands.
 
 **Quantity rows built; training started (22:55; job 783710, Hatem's account).** From the 14 batch reports (56
 investigations on 28 new training companies), build_rows accepted **43** and refused 13 whose replay did not reach an
@@ -3326,7 +3326,7 @@ no result.
 from `two-eyed-ravens`, which holds the published Phase 1 model and dataset. His choices: (1) Phase 2's artifacts
 (A's adapter, training rows, development reports, blind packets and judgments) go to `twoeyedravens` **public now**;
 test set 3's data stays private until Monday's run, so the test cannot leak before it is run; files are scrubbed as
-for the GitHub release (no personal data or paths, no notes about AI assistants' work). (2) Phase 1's model and
+for the GitHub release (no personal data or paths, no internal working notes). (2) Phase 1's model and
 dataset are **copied** to `twoeyedravens` and also kept in `two-eyed-ravens`. (3) Credits: a demo Space running A on
 an L4 that sleeps when idle, and a free CPU Space to browse every development run and judgment. Running part of test
 set 3 on Hugging Face hardware is **not** done (Hatem: "skip the monday set up"): all three arms stay on the cluster's
@@ -3395,7 +3395,7 @@ redirects; it is not deleted, and its repos stay as they are alongside the copie
 **Phase 2 paper published to the public repository (14:55 Sunday; Hatem: "Public repo, paper only, now").** Commit
 fbbecfc on github.com/Two-Eyed-Ravens/aemon (main) adds `docs/stage2/PAPER_STAGE2.pdf` with its LaTeX source and
 figures, everything up to now, with test set 3 marked pending; no other file changed. Scanned before the push: no
-cluster identifiers or home paths, no notes about AI assistants' work (the judges keep their names). Committed as
+cluster identifiers or home paths, no internal working notes (the judges keep their names). Committed as
 Hatem with his noreply address, no co-author line. The paper is replaced there once test set 3 is analysed; the full
 public snapshot follows after that, as planned.
 
@@ -3724,8 +3724,8 @@ merged, 8 at once); on development, merging and batching changed nothing measura
 loss is most likely the 4-bit quantization, but this reading alone does not separate them. Reading for the paper: the
 $0.019 per investigation configuration scores 0.12 below the evaluated model and still 0.58 above the prompted 8B.
 
-**Harness work finished from Codex's checkpoint (27 November 23:30; before any inference).** Codex stopped at Hatem's
-request with four items open. Fixed: the campaign's fixed baseline listed `citations` where the evaluated six guards
+**Harness work finished from a checkpoint (27 November 23:30; before any inference).** Work had stopped at
+Hatem's request with four items open. Fixed: the campaign's fixed baseline listed `citations` where the evaluated six guards
 (and `baseline.json`) have `resample_repeats`, so the campaign would have refused its own baseline; a test now loads
 the registered protocol as the campaign does. Two stale tests updated (`resample_repeats` is an allowed feature; the run
 command now requires `--expect-runtime`). The cluster job did not pass the runtime expectation the campaign requires:

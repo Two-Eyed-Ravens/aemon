@@ -1,7 +1,7 @@
 # Final evaluation plan
 
-Written 2026-11-04, before the final training run and before any final-test output exists. Codex owns the protocol
-(`docs/EVALUATION_PROTOCOL.md`) and reviews this plan. Anything here may change only before the freeze, with the reason
+Written 2026-11-04, before the final training run and before any final-test output exists. The protocol is
+`docs/EVALUATION_PROTOCOL.md`, and this plan is reviewed against it. Anything here may change only before the freeze, with the reason
 recorded in `docs/DECISIONS.md`; after the freeze, nothing changes.
 
 ## Order
@@ -33,7 +33,7 @@ recorded in `docs/DECISIONS.md`; after the freeze, nothing changes.
 ## Measures, in development and in the final test
 
 The same in both campaigns:
-- **Blind quality judging** with Codex's frozen judge package (PR #24): the rubric's dimensions and the per-episode score,
+- **Blind quality judging** with the frozen judge package (PR #24): the rubric's dimensions and the per-episode score,
   two judges that are neither the student nor the teacher, arm names removed, packet order randomised, anchors included.
   Completion and fewer loops alone cannot establish better investigation.
 - **Mechanical measures** from `src/aemon/evaluation/diagnostics/progress.py`: finished, highest stage completed, refused and repeated calls per

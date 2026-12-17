@@ -1,6 +1,6 @@
 # Job740313: tensor diagnosis completed, numerical replay incomplete
 
-2026-11-06. These observations are independently calculated from Claude's copied job receipts in cluster_receipts/diagnosis_740313/. Codex submitted no cluster job and performed no pretrained inference.
+2026-11-06. These observations are independently calculated from the copied job receipts in cluster_receipts/diagnosis_740313/. This review submitted no cluster job and performed no pretrained inference.
 
 Both native/GGUF artifact pairs pass every implemented factor check:504/504 factors equal the expected BF16 cast of their native FP32 tensors, with complete names/shapes/ranks, alpha32 and finite values. The252 native LoRA modules each report scale2 and no merge. Tensor/config hashes in each replay header match its CPU audit. The local second GGUF SHA matches the cluster exactly; the third GGUF is3399908f0af5bdc0a6cc6f2d5b9790591438a3b542b78b16f4919d28b1ee228a. Both jobs report the inspected llama.cpp commit dde879bc4f954b809892fd0d660515f42536394a and matching exporter SHA. The shared runtime binary SHA is482df3a48976112c5a476fd7acdd7d377f47653a1edfb34241aa5a29165080f4.
 

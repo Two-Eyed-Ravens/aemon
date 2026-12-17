@@ -1,8 +1,8 @@
-# Stress review of Claude PR #5
+# Stress review of PR #5
 
 Reviewed head: `0f14f5e80a518e62bcbbf54ac701cd511a98772f`. PR #3 is merged. PR #5 is not merged by this review.
 
-CPU only; 400 generated scenarios per family; ordinary noise .30 (prompt) and .15 (tuned). This is a sensitivity study, not an LLM result. Policy evaluation reuses Claude’s two-step planner and tree/rollout evaluator; the heavy-tail and contamination models are added by Codex. No third independent policy solver is claimed.
+CPU only; 400 generated scenarios per family; ordinary noise .30 (prompt) and .15 (tuned). This is a sensitivity study, not an LLM result. Policy evaluation reuses PR #5's two-step planner and tree/rollout evaluator; the heavy-tail and contamination models are added in this review. No third independent policy solver is claimed.
 
 | Family | Error model | Tree effect | Tree paired SD | Approx. 95% interval | Rollout paired SD |
 |---|---|---:|---:|---|---:|

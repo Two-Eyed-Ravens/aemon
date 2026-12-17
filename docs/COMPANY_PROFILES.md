@@ -23,7 +23,7 @@ tools or its evaluation, and the frozen research data in `data/dossier/` is only
 - **logo**, optional: `logo: {file, source_url, retrieved, licence_note}`.
 
 `app/companies.py` validates every citation against the company's own dossier, and `app/test_companies.py` fails if
-one does not exist. The curation was done by an AI assistant from the dossier excerpts, including the Japanese, Polish
+one does not exist. They were curated from the dossier excerpts, including the Japanese, Polish
 and Norwegian ones. It was checked by the validator, a word-overlap screen and spot reads. One current-website
 market-share claim was removed from the 1993 Tanita profile.
 

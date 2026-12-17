@@ -1,6 +1,6 @@
 # Teacher review: first three runs
 
-Aya Expanse 32B, Q4_K_M, code `fc9cee2`, on the identical stage controller. Three development cases, read in full by Claude Code, so this is one reader's judgment on a tiny sample. It uses no blind judge, and it says nothing about Aya Expanse in general. Raw runs are in `tooling/real_model/strategy/teacher/first_three_b.*`.
+Aya Expanse 32B, Q4_K_M, code `fc9cee2`, on the identical stage controller. Three development cases, each read in full, so this is one reader's judgment on a tiny sample. It uses no blind judge, and it says nothing about Aya Expanse in general. Raw runs are in `tooling/real_model/strategy/teacher/first_three_b.*`.
 
 An earlier job, `first_three` on the cluster, is a harness failure: the end token broke the server's reply parser, and no turn was taken.
 

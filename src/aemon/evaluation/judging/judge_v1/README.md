@@ -1,6 +1,6 @@
 # Frozen judge and non-Claude screener package, v1
 
-**Candidate status: not run / not qualified.** Claude owns the cluster connection and candidate Aya Expanse 32B Q4_K_M. Command A+ is the teacher and must not screen its own trajectories. This package made no model, paid API, GPU or cluster calls. Connection recovery and a saved candidate run are still required. The files freeze an instrument for review; freeze the commit before qualification, and never tune it against final-test runs.
+**Candidate status: not run / not qualified.** The candidate is Aya Expanse 32B Q4_K_M, run through the existing cluster connection. Command A+ is the teacher and must not screen its own trajectories. This package made no model, paid API, GPU or cluster calls. Connection recovery and a saved candidate run are still required. The files freeze an instrument for review; freeze the commit before qualification, and never tune it against final-test runs.
 
 `judge_prompt_v1.txt` includes the nine-dimension rubric and structured output contract. `rubric_v1.md` versions the source rubric with explicit proportional-retention, optional-test and predeclared-applicability clarifications. A scheduled but undelivered update is not reached, not outside scope. The prompt explicitly clarifies proportional revision, optional justified tests, source support versus verbatim quotation, missing-stage status, and how missing stages enter the all-case composite. `config_v1.json` pins SHA-256 hashes; changing any pinned artifact makes the tool refuse execution until deliberately versioned. Judges see episode chronology and sources without arm names or expected labels. Case-author labels are hypotheses about this instrument, not human-reviewed ground truth.
 
@@ -10,7 +10,7 @@ The **separate qualification set** has 40 packets, 20 positive and 20 seeded-neg
 
 The conservative gate requires at least 20 distinct declared clusters per class, no missing/duplicate/malformed responses, correct critical-error flags, both TPR/TNR >= .8, and **each marginal 95% Wilson lower bound >= .8**. At n=20 this requires 20/20 in each class (lower bound about .839); 19/20 fails (about .764). Six anchors alone cannot qualify a screener. Repeated ratings of one packet do not increase independent cluster count. The intervals are per class, not a simultaneous 95% guarantee. Template/source dependence limits any statistical independence claim; natural teacher checks and error reporting are still needed. A failed candidate remains unqualified; do not relabel or replace difficult packets after seeing results.
 
-## Run handoff for Claude
+## Running it
 
 Copy this folder to the cluster code folder using your existing persistent connection. Do not create a second SSH connection. Start Aya Expanse using your existing Slurm server launcher and its own job port. Use the actual artifact hash/runtime in the job manifest. The HTTP runner below records requested model, teacher, exact prompt hash, full raw responses and parser errors. It cannot attest which weights a server loaded; preserve server metadata and hashes alongside its output.
 

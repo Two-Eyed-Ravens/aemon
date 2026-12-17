@@ -11,7 +11,7 @@
 never seen, it beats the same model prompted by +0.70 at every company, and the fine-tuned weights and the harness's
 guards turn out to need each other.**
 Team Two-eyed Ravens · November 2026 ·
-**Video: [watch the presentation](https://youtu.be/ChovfdwBemo) · Technical report: [Weights and Harness Are Complements](docs/stage2/PAPER_STAGE2.pdf) · Slides: [15-slide deck (PDF)](docs/stage2/SLIDES_STAGE2.pdf) · Article: [on Hugging Face](https://huggingface.co/blog/HatemSaadallah/aemon-v2)**
+**Technical report: [Weights and Harness Are Complements](docs/stage2/PAPER_STAGE2.pdf) · Article: [on Hugging Face](https://huggingface.co/blog/HatemSaadallah/aemon-v2)**
 
 > **Two phases, one project.**
 > **Phase 1** (1–15 November): we built aemon, an agent that investigates a strategy question the way a careful
@@ -29,21 +29,11 @@ Team Two-eyed Ravens · November 2026 ·
 > prompt (48 of 96 finished) it is **+0.54** [0.46, 0.62], at all twelve. And its guards matter: on the same twelve
 > companies, removing them costs **−0.48** [0.31, 0.65] at every company.
 
-<a href="https://youtu.be/ChovfdwBemo"><img alt="Watch the aemon presentation video" src="https://img.youtube.com/vi/ChovfdwBemo/maxresdefault.jpg" width="720"></a>
-
-*The presentation video: [watch it on YouTube](https://youtu.be/ChovfdwBemo).*
-
-<a href="docs/stage2/SLIDES_STAGE2.pdf"><img alt="Phase 2 slides: fine-tuning holds on unseen companies, +0.70 blind quality, 12 of 12 companies, 81 of 96 investigations finished" src="docs/stage2/figures/slides_preview.png" width="720"></a>
-
-*The Phase 2 slides: [open the full deck (PDF)](docs/stage2/SLIDES_STAGE2.pdf).*
-
 | | |
 |---|---|
-| **Video** | **[youtu.be/ChovfdwBemo](https://youtu.be/ChovfdwBemo)** (the presentation) |
 | **Live demo (Phase 2)** | **[huggingface.co/spaces/HatemSaadallah/aemon-8b](https://huggingface.co/spaces/HatemSaadallah/aemon-8b)** (the fine-tuned 8B on one GPU; it sleeps when idle, so the first visit takes a few minutes to wake it) |
 | Technical report (Phase 2) | [docs/stage2/PAPER_STAGE2.pdf](docs/stage2/PAPER_STAGE2.pdf) |
 | Article (Phase 2) | [huggingface.co/blog/HatemSaadallah/aemon-v2](https://huggingface.co/blog/HatemSaadallah/aemon-v2) |
-| Slides (Phase 2) | [docs/stage2/SLIDES_STAGE2.pdf](docs/stage2/SLIDES_STAGE2.pdf) (15 slides, clickable links) |
 | Model and data (Phase 2) | [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b) · [dataset](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b) (every development and test set 3 run, packet, judgment and key) |
 | 4-bit model (Phase 2) | [two-eyed-ravens/aemon-8b-GGUF](https://huggingface.co/two-eyed-ravens/aemon-8b-GGUF) (one 5.1 GB file, the adapter merged and quantized; the configuration behind $0.019 per investigation, judged on test set 3) |
 | **4-bit live demo (Phase 2)** | **[huggingface.co/spaces/HatemSaadallah/aemon-8b-q4](https://huggingface.co/spaces/HatemSaadallah/aemon-8b-q4)** (the merged 4-bit model on a smaller GPU, L4; it sleeps when idle) |

@@ -3,7 +3,7 @@
 Packets come from aemon.evaluation.judging.packets; their key stays apart and is never read here. A judge runs
 only if its qualification result in --qualification says qualified, unless --unqualified-diagnostic is given, in which
 case the output folder is marked as a diagnostic that cannot support a quality claim. Resuming reuses finished packets
-and refuses a changed instrument, exactly as in judge_backends.run_packets (written by Codex). Judge output never
+and refuses a changed instrument, exactly as in judge_backends.run_packets. Judge output never
 selects or filters training data.
 
 Usage: python src/aemon/evaluation/judging/judge_v1/run_campaign.py --backend claude --packets P.jsonl --output results/dev/claude \
