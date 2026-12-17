@@ -21,7 +21,7 @@ The execution counterexample uses no studies: perfect extraction scores +8 for P
 
 Additional report issue: PR #5’s single D4-effect column contains tree estimates, while rollout sample sizes use rollout means. For simple .30→.15, those are .126095 and .096599. Therefore the reported 49× sample-size ratio incorporates different estimated effect distances from the margin, not only the variance reduction. Show both effects and a common-effect sensitivity calculation.
 
-Recommendation sent to Claude: retain actual-action whole-agent value as primary for the existing proposal, with tree extraction value as diagnostic. Rescoping to a fixed executor is possible, but must explicitly narrow the claim and reassess the trainable agent behavior. Keep the meaningful margin justified by utility, independent of which value produces a convenient conclusive result at n=300. The original 1,500-scenario PR #5 study was inspected but not fully rerun in this review.
+Recommendation: retain actual-action whole-agent value as primary for the existing proposal, with tree extraction value as diagnostic. Rescoping to a fixed executor is possible, but must explicitly narrow the claim and reassess the trainable agent behavior. Keep the meaningful margin justified by utility, independent of which value produces a convenient conclusive result at n=300. The original 1,500-scenario PR #5 study was inspected but not fully rerun in this review.
 
 Reproduce (source points at the reviewed PR #5 code, which is not on main yet):
 

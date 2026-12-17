@@ -42,4 +42,4 @@ Fourteen offline probes passed (including provenance and applicability checks): 
 
 ## November 5 storage decision
 
-Aya-specific qualification is deferred; Claude may delete the19GB GGUF after retaining small manifests/hashes/raw results. The candidate remains not_run/not_qualified. Prompt/anchors/checker/UI need no weights. Pinned instrument/candidate hashes are unchanged. A replacement requires a versioned configuration and a separate qualification; no quality gate is waived. This qualification runner is not the two-judge general-episode evaluation runner.
+Aya-specific qualification is deferred; the19GB GGUF may be deleted after retaining small manifests/hashes/raw results. The candidate remains not_run/not_qualified. Prompt/anchors/checker/UI need no weights. Pinned instrument/candidate hashes are unchanged. A replacement requires a versioned configuration and a separate qualification; no quality gate is waived. This qualification runner is not the two-judge general-episode evaluation runner.
