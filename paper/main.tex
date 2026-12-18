@@ -4,7 +4,7 @@
 \title{\textbf{aemon: Teaching a Small Model to Investigate Strategy Questions}\\[4pt]
 \large Agentic distillation of theory-driven decision making into a 3B open model,\\ with an executable environment and a frozen, blind evaluation}
 \author{Hatem Saadallah \and Nour Jennane}
-\date{November 2026}
+\date{November 2026, revised 18 December 2026}
 
 \begin{document}
 \maketitle
@@ -18,7 +18,7 @@ and against each, challenge its favourite, design a test with a decision rule or
 evidence. The procedure follows the scientific approach to strategic decisions, which treats a theory as a restriction on
 beliefs and a decision as a choice between committing and experimenting. We build an executable environment with twelve
 guarded tools over 1{,}334 verified public records, a stage controller and executable checks; distil 3{,}891 tool-call
-rows from 158 replay-exact investigations by a Command A+ teacher into a LoRA adapter with AgentTune, plus 51 correction
+rows from 158 replay-exact investigations by a Command A+ teacher into a LoRA adapter, plus 51 correction
 rows; verify the deployed GGUF adapter against the trained one; and evaluate on four companies never used for training
 or selection with two qualified, blinded LLM judges under a plan frozen before the run. The fine-tuned model scores 1.48
 against 0.65 for the base model under its best prompt on a nine-dimension 0--3 rubric, a paired difference of $+0.83$

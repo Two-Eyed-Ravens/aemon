@@ -26,7 +26,7 @@
 Asked whether a manufacturer should take its technology to a new kind of customer, language models write consulting
 prose; good strategy work instead frames the decision, states rival causal theories, weighs evidence for and against
 each, designs a test that separates them, and revises on new evidence. We distil that procedure from a Command~A+
-teacher into Aya Expanse 8B with AgentTune and Unsloth, inside an executable environment of twelve guarded tools. On a
+teacher into Aya Expanse 8B, inside an executable environment of twelve guarded tools. On a
 fresh test set of twelve companies, run once and read by two blind judges, the fine-tuned 8B beats the same model
 prompted on the same scaffold by \textbf{+0.70 [0.61, 0.79]} on a 0 to 3 rubric (interval over companies), at all
 twelve companies, finishing 81 of 96 investigations against 2; against the same model's best prompt it still leads
@@ -116,8 +116,7 @@ nearest neighbour 0.17); the closest pairs are generic company-size sentences, n
 
 \subsection{Student and training}
 
-The student is Aya Expanse 8B (CohereLabs, revision \texttt{5062468b}, CC-BY-NC-4.0); the trained agent stays a Cohere
-model, as the track requires. The data are 3,891 replay-exact Command~A+ tool-call rows from 158 investigations on 57
+The student is Aya Expanse 8B (CohereLabs, revision \texttt{5062468b}, CC-BY-NC-4.0). The data are 3,891 replay-exact Command~A+ tool-call rows from 158 investigations on 57
 training companies plus 51 correction rows (3,942 in all), about 410,000 supervised tokens, with the loss on the target call only.
 LoRA \citep{hu2022lora} has rank 16, alpha 32 and dropout 0.05 on all seven linear projections of each block (224
 modules, 41.9M trainable parameters); training runs two epochs, 1,971 optimizer steps, at learning rate $10^{-4}$,
