@@ -1,7 +1,7 @@
 # Abstract
 
 **aemon: teaching a 3B model to investigate a strategy question, with AgentTune and AuditKIT.**
-Team Two-eyed Ravens (agentic distillation; business workflow and decision agents). The project abstract.
+Hatem Saadallah and Nour Jennane. The project abstract.
 
 Should a manufacturer take its technology into a new market? The answer could shape its next product, investment, and years of work. Aemon helps teams investigate that decision before they commit.
 

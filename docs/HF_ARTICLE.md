@@ -2,7 +2,7 @@
 
 *weigh what is known. test what is not.*
 
-Team Two-Eyed Ravens · November 2026
+Hatem Saadallah and Nour Jennane · November 2026
 
 **One-line claim.** Agentic distillation with AgentTune takes a 3B open model from unable to finish a strategy investigation to **+0.83** blind quality over its best-prompted self on a frozen test run once, with every step replayable through AuditKIT; a closed model still does better, and we say by how much.
 
@@ -226,7 +226,7 @@ Haiku is better on this task: higher at every company on both sets and on all ni
 
 ### Compute used, and cost per 1,000 investigations
 
-All GPU work ran on a university Slurm cluster, on NVIDIA A100 slices (40 GB and 80 GB), at no cost to the team. The teacher was the largest item: about 223 Command A+ investigations at about 29 minutes each on an 80 GB slice, roughly 110 GPU hours. Version 1's training took about 4.6 hours on one A100 (1,971 steps); version 3's continuation ran within a 700-minute cap on one A100. The evaluation runs, several hundred across development, both frozen tests, the final-system campaigns and the conversion gates, cost about a minute of GPU each. Our estimate for the whole project is on the order of 150 A100 hours, which would be about $270 at the October 2026 median rental price. Paid APIs: about $47 on Claude for blind judging, an early control run and the Haiku baseline (capped at $60 by a spending ledger), DeepSeek credit for the second teacher under a harness cap of $10 per round, and Codex through a subscription.
+All GPU work ran on a university Slurm cluster, on NVIDIA A100 slices (40 GB and 80 GB), at no cost to us. The teacher was the largest item: about 223 Command A+ investigations at about 29 minutes each on an 80 GB slice, roughly 110 GPU hours. Version 1's training took about 4.6 hours on one A100 (1,971 steps); version 3's continuation ran within a 700-minute cap on one A100. The evaluation runs, several hundred across development, both frozen tests, the final-system campaigns and the conversion gates, cost about a minute of GPU each. Our estimate for the whole project is on the order of 150 A100 hours, which would be about $270 at the October 2026 median rental price. Paid APIs: about $47 on Claude for blind judging, an early control run and the Haiku baseline (capped at $60 by a spending ledger), DeepSeek credit for the second teacher under a harness cap of $10 per round, and Codex through a subscription.
 
 | Per 1,000 investigations | Cost | Basis |
 |---|---|---|
@@ -267,9 +267,9 @@ No human has scored a run: the judges agree on the order of runs (Spearman 0.94)
 
 The controller, the guards and replay made the teacher's data trustworthy, and the same machinery made every evaluation run auditable. Two qualified blind judges, a frozen plan and a one-shot test kept us from reading noise: several development differences that looked real were not, and results did not transfer cleanly between sets, so one set would have misled us in either direction. Most remaining failures are gaps in the training data, not in the amount of it. And at run time, removing a failing action from what the model can produce worked; telling the model about its mistake did not.
 
-## 8. With more credits
+## 8. Next steps
 
-The diagnosis gives a concrete plan. The credits would buy teacher runs and training time, not more of the same data: more Command A+ investigations of the kind we have would not address the gaps, and a teacher's errors pass to the student and cannot be filtered out afterwards.
+The diagnosis gives a concrete plan. More compute would go to teacher runs and training time, not more of the same data: more Command A+ investigations of the kind we have would not address the gaps, and a teacher's errors pass to the student and cannot be filtered out afterwards.
 
 1. **Targeted training examples**, each kind first confirmed to help on development cases before any new example is chosen: justified propose-versus-decline decisions, where declining follows from explicit constraints and the value of the information; balanced supporting and undermining what-if evidence, explicitly linked to the theory it bears on; recovery from simulated-only citations, separating a hypothetical belief update from the real evidence behind a recommendation; recovery from rereading; and searching for the company's current position before theorising (the Aquaporin failure), trained in rather than enforced at run time.
 2. **A stronger or human-corrected teacher for evidence judgement**, since that is where the ceiling is: the recommendation and the weighing of evidence are the dimensions neither fine-tuning nor any run-time change moved much.
@@ -290,9 +290,9 @@ Before and after would then be reported exactly as here: the frozen numbers of v
 
 If the recommendation dimension does not move, the plan has failed in the way the diagnosis predicts it might: the limit would then be the small model's judgement, not its data.
 
-## 9. Team
+## 9. Authors
 
-Team Two-Eyed Ravens: [Hatem Saadallah](https://huggingface.co/HatemSaadallah) (@HatemSaadallah) and [Nour Jennane](https://huggingface.co/Nour1928) (@Nour1928), Master's students in artificial intelligence and AI researchers.
+[Hatem Saadallah](https://huggingface.co/HatemSaadallah) (@HatemSaadallah) and [Nour Jennane](https://huggingface.co/Nour1928) (@Nour1928), Master's students in artificial intelligence and AI researchers.
 
 Built with AgentTune, AuditKIT and CuratorKIT, Tiny Aya and Command A+ (Cohere), PEFT, TRL and llama.cpp, on NVIDIA A100 GPUs. Claude (Anthropic) and Codex (OpenAI) served as blind judges. Code: Apache 2.0; the adapters derive from Tiny Aya Global and are CC-BY-NC-4.0.
 
@@ -310,7 +310,7 @@ None. The first commit is dated 1 November 2026, and everything here (the enviro
 
 ### References
 
-Camuffo, A., Cordova, A., Gambardella, A. and Spina, C. (2020). A scientific approach to entrepreneurial decision making. *Management Science* 66(2). · Camuffo, A., Gambardella, A. and Pignataro, A. (2024). Theory-driven strategic management decisions. *Strategy Science*. · Lexsi Labs: [AgentTune](https://agenttune.lexsi.ai/), [AuditKIT](https://auditkit.lexsi.ai/), CuratorKIT. · Cohere Labs: [Tiny Aya Global](https://huggingface.co/CohereLabs/tiny-aya-global), Command A+. · Hugging Face [PEFT](https://github.com/huggingface/peft) and [TRL](https://github.com/huggingface/trl). · [llama.cpp](https://github.com/ggml-org/llama.cpp).
+Camuffo, A., Cordova, A., Gambardella, A. and Spina, C. (2020). A scientific approach to entrepreneurial decision making. *Management Science* 66(2). · Camuffo, A., Gambardella, A. and Pignataro, A. (2024). Theory-driven strategic management decisions. *Strategy Science*. · AgentTune ([arXiv:2610.13335](https://arxiv.org/abs/2610.13335)), AuditKIT ([arXiv:2610.22511](https://arxiv.org/abs/2610.22511)), CuratorKIT ([arXiv:2606.21631](https://arxiv.org/abs/2606.21631)). · Cohere Labs: [Tiny Aya Global](https://huggingface.co/CohereLabs/tiny-aya-global), Command A+. · Hugging Face [PEFT](https://github.com/huggingface/peft) and [TRL](https://github.com/huggingface/trl). · [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
 ### Appendix
 

@@ -10,7 +10,7 @@
 **An open strategy investigator, distilled into Aya Expanse 8B with AgentTune and AuditKIT. On twelve companies it had
 never seen, it beats the same model prompted by +0.70 at every company, and the fine-tuned weights and the harness's
 guards turn out to need each other.**
-Team Two-eyed Ravens · November 2026 ·
+Hatem Saadallah and Nour Jennane · November 2026 ·
 **Technical report: [Weights and Harness Are Complements](docs/stage2/PAPER_STAGE2.pdf) · Article: [on Hugging Face](https://huggingface.co/blog/HatemSaadallah/aemon-v2)**
 
 > **Two phases, one project.**
@@ -209,9 +209,9 @@ Phase 1 (1–15 November) built aemon on Tiny Aya Global 3.35B and has its own p
 **[docs/STAGE1.md](docs/STAGE1.md)**, with its results (+0.83 and +0.52 over the prompted base on two frozen tests),
 the full write-up and every run.
 
-## Team
+## Authors
 
-Team Two-eyed Ravens: [Hatem Saadallah](https://huggingface.co/HatemSaadallah) and
+[Hatem Saadallah](https://huggingface.co/HatemSaadallah) and
 [Nour Jennane](https://huggingface.co/Nour1928), Master's students in artificial intelligence. Built with AgentTune and
 AuditKIT, Aya Expanse, Tiny Aya and Command A+ (Cohere), Unsloth, PEFT, TRL and llama.cpp, on NVIDIA A100
 GPUs. Claude (Anthropic) and Codex (OpenAI) served as blind judges.

@@ -36,7 +36,7 @@ configs:
 
 # Dataset Card: Strategic Opportunity-Analysis Demonstrations (training and evaluation data for aemon)
 
-Team Two-eyed Ravens | November 2026
+Hatem Saadallah and Nour Jennane | November 2026
 
 ## 1. Dataset Summary
 

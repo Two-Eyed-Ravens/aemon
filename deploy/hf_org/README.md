@@ -52,7 +52,7 @@ investigation you can audit step by step.
 
 ![The reasoning map of one investigation](https://raw.githubusercontent.com/Two-Eyed-Ravens/aemon/main/docs/figures/ui/redesign/after/map.png)
 
-## Team
+## Authors
 
 [Hatem Saadallah](https://huggingface.co/HatemSaadallah) and [Nour Jennane](https://huggingface.co/Nour1928),
 Master's students in artificial intelligence.

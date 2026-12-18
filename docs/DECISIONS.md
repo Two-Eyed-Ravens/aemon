@@ -657,7 +657,7 @@ At Hatem's request the code is public at https://github.com/HatemSaadallah/aemon
 `sources/`), every dossier excerpt cut to its first sentence of at most 25 words wherever it appears (Hatem's policy;
 the agent's own exact-sentence quotes stay), and the cluster account, login host and home folder replaced by
 placeholders. Its tests pass (206, plus the held-out digest test skipped, since the digest covers the full excerpts).
-This repository stays private. The Hugging Face release (`scripts/build_release.py`, same redaction) waits for the team
+This repository stays private. The Hugging Face release (`scripts/build_release.py`, same redaction) waits for the shared
 organisation and Hatem's go.
 
 ## 2026-11-08: version 2 registered (`docs/V2_PLAN.md`)
@@ -812,7 +812,7 @@ After three advisory reviews found template answers in the second round (none of
 - **Server**: Command A+ Q4_K_M, 2 slots of 12,288 tokens (so the model fits on the GPU instead of offloading to the
   CPU, the cause of the earlier 1.5 tokens per second), prompt version teacher-v3.
 Rows train only after Hatem's review. Cut-off as agreed: without about 60 approved examples by 11 November, version 2
-stops and version 1 stays the submission.
+stops and version 1 stays the reported version.
 Hatem's review of the second round (2026-11-08): of the 6 answers still passing every check, kept Superior and
 Technogym; dropped Andis, Cotral, ARRI and Hilti. Two reasons in the pasted notes were corrected beside them (the
 600-character refusal was the environment bug since fixed). The screens then had three holes, now closed: a single
@@ -1054,7 +1054,7 @@ superseded). This gives 109 approved rows, all rebuilt exactly from the manifest
 
 **Training:** `jobs/train_v2_corrective.sbatch` unchanged. It continues version 1's adapter, one epoch, learning rate
 2.5e-5, seed 7. The approval file is created on Hatem's instruction ("train on top of command A+"). Then the section 8
-screen and the section 6 adoption rule. Version 1 stays the submission unless v2 passes them.
+screen and the section 6 adoption rule. Version 1 stays the reported version unless v2 passes them.
 Jobs (2026-11-10, code 6c9b182):
 - v2 training: 752833.
 - Section 8 screen: 752835 for V1, 752836 for V2, the latter after 752833 succeeds.
@@ -1238,7 +1238,7 @@ is +0.217 [−0.178, 0.633] over 15 pairs. By company: Hellberg +1.01, Neumann +
 **Decision:**
 - Condition 1 is met: fewer finished runs fail no_invented_numbers.
 - Condition 2 fails: blind quality V3 − V1 = −0.22, below the allowed −0.10.
-- **Stop. V1 stays the submission.** V3 is reported as a development result.
+- **Stop. V1 stays the reported version.** V3 is reported as a development result.
 - No test-set-2 arm is run for it (its rule needed adoption on development by 11 November).
 
 **Likely cause (post hoc):**
@@ -1254,7 +1254,7 @@ is +0.217 [−0.178, 0.633] over 15 pairs. By company: Hellberg +1.01, Neumann +
 ## 2026-11-11: version 3 on both test sets, exploratory only (Hatem: "run v3 anyways and we include it in the paper")
 
 Decided after version 1's results on both test sets were known, and after version 3 failed its development screen
-(entry 09:30 UTC above). So these runs **select nothing**: version 1 stays the submission and its frozen results are
+(entry 09:30 UTC above). So these runs **select nothing**: version 1 stays the reported version and its frozen results are
 unchanged; the version 3 numbers are reported in the paper as a labelled exploratory comparison only.
 - Arms: version 3 only (`runs/v3/adapter`, conversion gate passed on its screen: worst gap added 0.072), compact prompt,
   `SKIP_BASE=1`, `ATTEMPTS=3`, every setting as version 1's run on each set: final test with runner code d3aa608, split
@@ -1283,7 +1283,7 @@ https://github.com/HatemSaadallah/aemon-dev (both under earlier names before); G
 message on every branch and tag of both was rewritten to drop trailer lines, then
 force-pushed. **File contents are unchanged; only commit IDs changed.** Earlier entries,
 reports and run records cite the old IDs (for example the final test's runner code d3aa608, now 2fb09e7, and test set
-2's 2e9cbbd, now 7e08754): `docs/history/commit_map_private.tsv` and `commit_map_public.tsv` map every old ID to its new
+2's 2e9cbbd, now 7e08754): `docs/history/commit_map_public.tsv` maps every old public ID to its new
 one. The old histories are kept as bundles outside the repository. Tags v1-freeze, v1-final-test and v1-test2 point
 at the rewritten commits. Nour's clone needs `git fetch && git reset --hard origin/main` (or a fresh clone).
 - **Result (exploratory; selects nothing):** base, version 1 and version 3 rejudged together, blind, by the Claude Code
@@ -1302,7 +1302,7 @@ at the rewritten commits. Nour's clone needs `git fetch && git reset --hard orig
   reported missing. Reading: the development screen (6 companies, one attempt, 15 runs per arm) said version 3 was
   worse; the larger test set 2 says it is clearly better, and the final test cannot tell them apart. The screen was
   too small to decide. These numbers come after both test sets were used for version 1 and must be reported as an
-  exploratory comparison; under the frozen plan version 1 remains the submission.
+  exploratory comparison; under the frozen plan version 1 remains the reported version.
 
 ## 2026-11-11: adapter switching mid-run, development only (Hatem: "i like the idea of switching the adapter mid run ... do that and test it")
 
@@ -1318,7 +1318,7 @@ per arm; the 1-attempt screen was too small).
 - `dig_then_reason`: default=1,brief=0,frame=0,evidence=0 (version 1 gathers evidence, version 3 does the rest).
 Judging: the Claude Code judge (claudecode receipt), all five arms in one blind shuffled packet set. Reported: each
 switching arm minus v1 and minus v3, paired, case-cluster bootstrap; finished runs; refusals; how often each adapter
-wrote a turn. These are development numbers: they can choose a routing rule to test, never a submission. A claim
+wrote a turn. These are development numbers: they can choose a routing rule to test, never a reported version. A claim
 needs a test on companies neither test set used.
 
 ## 2026-11-11: company status check (Aquaporin), and a teacher run with it (Hatem: "yes do it, also ... run the teacher particularly for this")
@@ -1359,7 +1359,7 @@ dig_then_reason 1.24 (33). Paired, 95% case-cluster bootstrap: dig_then_reason m
 [0.08, 0.54]; v3 minus v1 -0.20 [-0.53, 0.11]. In v3_rescue, version 1 wrote 102 of 1,392 turns (7%) and stepped in on
 37 of 45 runs. Development numbers on 6 companies: they choose dig_then_reason (version 1 for the brief, frame and
 evidence stages, version 3 after) as the routing rule to test on companies neither test set used; they are no test
-result, and version 1 stays the submission.
+result, and version 1 stays the reported version.
 Second fix, 17:55, before the teacher started (755028 held, then cancelled and resubmitted): on the development
 companies, `finish` was refused for not citing a status source, because the fixed query's words matched other
 companies' records (for Hellberg, 3M's annual report and sales), which a run reasonably does not cite; runs ended on
@@ -1441,12 +1441,12 @@ brief, frame, status, status-reading and evidence stages, version 3 every later 
 
 - **Teacher run with the status check stopped before it produced data** (Hatem, 19:25: "no need for the new data
   generation with the teacher. stop it and let's start finalizing stuff"). Jobs 755231 (40 GB worker, still downloading
-  the model) and 755090 cancelled. No version 4 is trained for the submission; the status check is evaluated at run
+  the model) and 755090 cancelled. No version 4 is trained for the reported version; the status check is evaluated at run
   time with versions 1 and 3.
 - **Unsloth, 60 steps on 240 rows, same LoRA and seed (job 755239):** median seconds per step after step 10: current
   trainer 5.87; Unsloth 4.50 with its offloading checkpointing and 4.50 with standard checkpointing (23% faster).
   Peak memory 11.6 GB against 8.1 and 8.9. Losses agree to within 0.003 at the steps compared. The 12-step test above
-  was dominated by start-up. A future training run can use it; none is planned before the submission.
+  was dominated by start-up. A future training run can use it; none is planned before the release.
 
 ## 2026-11-11 (22:30): version 3 on test set 2 with the gpt-6-sol judge; combined-system runs finished, judging started
 
@@ -3025,7 +3025,7 @@ head, the recovery-round retrain) go in the appendix as exploratory, whatever th
 claims only that direction and rough size agree until test set 3 gives an 8B test result to compare with the 3B one.
 
 **Public release of Phase 2 (01:59; Hatem's choices).** Pushed to the public repository (HatemSaadallah/aemon)
-only after test set 3 is run and in the paper, and after Sunday's 1:1 says whether the submission must be anonymous.
+only after test set 3 is run and in the paper, and after it is settled whether the release must be anonymous.
 Contents: code, the paper (PDF and LaTeX), test set 3's data, all development and test reports with blind packets and
 judge predictions, and both hand-check exports. Built with `scripts/release/build_public_repo.py` (no history,
 identifiers replaced, working notes dropped). The Phase 2 decision log is published with the judges named (they are
@@ -3538,7 +3538,7 @@ Judged blind by both judges as for the earlier added arms (existing judgments re
 re-judged once); `scripts/test3/analyze.py` unchanged with A minus each new arm, and A-without-guards minus
 prompted-compact-without-guards (does the fine-tuned model need fewer guards than the base?). Jobs are submitted with
 5-hour limits because the queue estimates a start after the deadline; if they have not finished in time for the
-submission they are reported later, not partially.
+release they are reported later, not partially.
 
 **TEST SET 3: PROMPTED 8B, COMPACT PROMPT, NO GUARDS (23 November 14:16; read as registered,
 `experiments/test3/prompted_more/run_after.sh` -> `scripts/test3/analyze.py`; `.../P_compact_none/report.json`).** Job

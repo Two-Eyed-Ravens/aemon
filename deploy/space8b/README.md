@@ -29,5 +29,5 @@ Every quote is checked word for word against its source.
   +0.88 on a 0 to 3 blind rubric across three training seeds. Served here at 8 bits with llama.cpp b12032; the
   evaluated runs used a bf16 conversion of the same weights.
 
-Built by Team Two-eyed Ravens.
+Built by Hatem Saadallah and Nour Jennane.
 Code: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).

@@ -31,5 +31,5 @@ Every quote is checked word for word against its source.
   to Q4_K_M, the compact prompt and the six decoding guards, served with llama.cpp. On the twelve held-out companies it
   scores 1.59 against 1.71 for full precision and 1.01 for the same model prompted.
 
-Built by Team Two-eyed Ravens.
+Built by Hatem Saadallah and Nour Jennane.
 Code: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).

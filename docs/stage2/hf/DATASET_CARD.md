@@ -29,7 +29,7 @@ configs:
 
 # aemon-8b: Phase 2 runs, judgments and data
 
-Team Two-eyed Ravens, Phase 2. Model:
+Hatem Saadallah and Nour Jennane, Phase 2. Model:
 [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b). Phase 1 data (dossier, cases, version 1
 training rows, Phase 1 evaluations): [datasets/two-eyed-ravens/aemon](https://huggingface.co/datasets/two-eyed-ravens/aemon). Code: [github.com/Two-Eyed-Ravens/aemon](https://github.com/Two-Eyed-Ravens/aemon).
 

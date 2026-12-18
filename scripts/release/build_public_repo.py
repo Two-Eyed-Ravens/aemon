@@ -62,6 +62,8 @@ DROP = (
     'docs/stage2/figures/thumbnail_stage2.png',
     # an internal code-review note
     'docs/reviews/claude-pr2-review.md',
+    # the map of the private repository's commit subjects (removed from the public copy on 17 December)
+    'docs/history/commit_map_private.tsv',
 )
 # the source papers and their extracted text are the publishers', not ours; internal working notes stay private too
 # Personal and internal identifiers, replaced by placeholders in the public copy (named in the README)

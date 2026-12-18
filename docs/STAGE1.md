@@ -82,8 +82,8 @@ situations.
 **Contents:** [1 Problem and approach](#1-problem-and-approach) · [2 Toolkits used](#2-toolkits-used) ·
 [3 Models and licences](#3-models-and-licences) · [4 Data, cases and licences](#4-data-cases-and-licences) ·
 [5 Model artifacts](#5-model-artifacts) · [6 Data artifacts](#6-data-artifacts) ·
-[7 Experiments and findings](#7-experiments-and-findings) · [8 With more credits](#8-with-more-credits) ·
-[9 Team](#9-team) · [Run it](../README.md#run-it) · [Reproduce](../README.md#reproduce)
+[7 Experiments and findings](#7-experiments-and-findings) · [8 Next steps](#8-next-steps) ·
+[9 Authors](#9-authors) · [Run it](../README.md#run-it) · [Reproduce](../README.md#reproduce)
 
 ---
 
@@ -483,7 +483,7 @@ Details: [docs/RELIABILITY_REPORT.md](RELIABILITY_REPORT.md) and
 - At run time, removing a failing action from what the model can produce worked; telling the model about its mistake
   did not. Better judgement in the conclusion has to come from better training data.
 
-## 8. With more credits
+## 8. Next steps
 
 The diagnosis gives a concrete plan, each part confirmed on development cases before new training examples are chosen,
 and measured on fresh evaluation cases, since the four final-test companies have now informed the diagnosis:
@@ -501,9 +501,9 @@ or human-corrected teacher for evidence judgement, since a teacher's errors pass
 out afterwards. Before and after would be measured exactly as here: the same frozen judges and rule, on new held-out
 companies. What we already tried beyond the final system is in [docs/FINAL_SYSTEM.md](FINAL_SYSTEM.md).
 
-## 9. Team
+## 9. Authors
 
-Team Two-eyed Ravens: Hatem Saadallah and Nour Jennane, Master's students in artificial intelligence and AI
+Hatem Saadallah and Nour Jennane, Master's students in artificial intelligence and AI
 researchers.
 
 Built with AgentTune, AuditKIT and CuratorKIT, Tiny Aya, Aya Expanse and Command A+ (Cohere), Unsloth, PEFT, TRL and llama.cpp,

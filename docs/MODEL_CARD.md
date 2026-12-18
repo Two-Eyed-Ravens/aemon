@@ -2,7 +2,7 @@
 
 *weigh what is known. test what is not.*
 
-Team Two-eyed Ravens: Hatem Saadallah and Nour Jennane | November 2026
+Hatem Saadallah and Nour Jennane | November 2026
 
 **[Live demo](https://huggingface.co/spaces/HatemSaadallah/aemon)** ·
 **[Full write-up and code](https://github.com/Two-Eyed-Ravens/aemon)** ·

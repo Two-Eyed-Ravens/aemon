@@ -4,7 +4,7 @@
 
 *weigh what is known. test what is not.*
 
-Team Two-Eyed Ravens · Phase 2 · November 2026
+Hatem Saadallah and Nour Jennane · Phase 2 · November 2026
 
 > **Two phases, one project.** In **Phase 1** (1–15 November) we built aemon: an agent that investigates a strategy question through twelve guarded tools over verified dossiers of real manufacturers, distilled from a teacher (Command A+) into a small open student, Tiny Aya 3.35B, with AgentTune. It beat its prompted base by +0.83 and +0.52 on two frozen tests ([Phase 1 article](https://huggingface.co/blog/HatemSaadallah/aemon)). **Phase 2** (19–24 November), this article, moves the student to Aya Expanse 8B, tests it on twelve companies it has never seen, and measures which parts of the agent earn their place.
 
@@ -160,18 +160,18 @@ Seed 7, the reference seed of every design step, made two data additions look li
 
 The judges are LLMs on a fixed rubric, and two small blind hand checks agreed with them on the direction of differences, not on the ranking of runs (rank correlations 0.17 and −0.20). The test ran one trained adapter, fixed in advance, so its interval covers companies and attempts; training-seed variation comes from development. Every held-out case asks one question type (whether to develop a differentiated consumer proposition) of a business-to-business manufacturer, so the result shows one investigation learned well across new companies, not transfer to other strategy questions.
 
-## 8. With more credits
+## 8. Next steps
 
-We used Hugging Face credits to host the 8B agent as a live GPU demo. With more compute we would:
+The 8B agent runs as a live GPU demo on Hugging Face. With more compute we would:
 
 - **Run iterative teacher corrections of the student's own failure states**, judged at three seeds from the start, since one round gained only at seed 7.
 - **Train with reinforcement learning** once a step reward passes its registered agreement test with the judges; our first one did not.
 - **Test a second question type** (entering a new market, a pricing change, make or buy) on the trained adapter, to see whether the procedure transfers.
 - **Run the test at equal cost against closed models**, and add a third judge outside both model families of the arms compared.
 
-## 9. Team
+## 9. Authors
 
-Team Two-Eyed Ravens: [Hatem Saadallah](https://huggingface.co/HatemSaadallah) (@HatemSaadallah) and [Nour Jennane](https://huggingface.co/Nour1928) (@Nour1928), Master's students in artificial intelligence and AI researchers.
+[Hatem Saadallah](https://huggingface.co/HatemSaadallah) (@HatemSaadallah) and [Nour Jennane](https://huggingface.co/Nour1928) (@Nour1928), Master's students in artificial intelligence and AI researchers.
 
 Built with AgentTune and AuditKIT, Aya Expanse, Tiny Aya and Command A+ (Cohere), Unsloth, PEFT, TRL and llama.cpp, on NVIDIA A100 GPUs. Code: Apache 2.0; the adapter is CC-BY-NC-4.0.
 
@@ -181,4 +181,4 @@ The repository's [README](https://github.com/Two-Eyed-Ravens/aemon#phase-2-in-de
 
 ### References
 
-Camuffo, A., Cordova, A., Gambardella, A. and Spina, C. (2020). A scientific approach to entrepreneurial decision making. *Management Science* 66(2). · Camuffo, A., Gambardella, A. and Pignataro, A. (2024). Theory-driven strategic management decisions. *Strategy Science*. · Lexsi Labs: [AgentTune](https://agenttune.lexsi.ai/), [AuditKIT](https://auditkit.lexsi.ai/). · Cohere Labs: [Aya Expanse 8B](https://huggingface.co/CohereLabs/aya-expanse-8b), Command A+. · [Unsloth](https://github.com/unslothai/unsloth), Hugging Face [PEFT](https://github.com/huggingface/peft) and [TRL](https://github.com/huggingface/trl), [llama.cpp](https://github.com/ggml-org/llama.cpp). · Phase 1 article: [aemon](https://huggingface.co/blog/HatemSaadallah/aemon).
+Camuffo, A., Cordova, A., Gambardella, A. and Spina, C. (2020). A scientific approach to entrepreneurial decision making. *Management Science* 66(2). · Camuffo, A., Gambardella, A. and Pignataro, A. (2024). Theory-driven strategic management decisions. *Strategy Science*. · AgentTune ([arXiv:2610.13335](https://arxiv.org/abs/2610.13335)), AuditKIT ([arXiv:2610.22511](https://arxiv.org/abs/2610.22511)). · Cohere Labs: [Aya Expanse 8B](https://huggingface.co/CohereLabs/aya-expanse-8b), Command A+. · [Unsloth](https://github.com/unslothai/unsloth), Hugging Face [PEFT](https://github.com/huggingface/peft) and [TRL](https://github.com/huggingface/trl), [llama.cpp](https://github.com/ggml-org/llama.cpp). · Phase 1 article: [aemon](https://huggingface.co/blog/HatemSaadallah/aemon).
