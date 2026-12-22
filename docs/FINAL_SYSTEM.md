@@ -42,7 +42,7 @@ Full report: [RELIABILITY_REPORT.md](RELIABILITY_REPORT.md).
   - Constraining the favoured theory to those the agent's own weighings support collided with an existing guard and
     cut finishes from 24 to 14.
   - Novelty-first search doubled the sources the agent was shown, but it weighed fewer of them, found contradicting
-    evidence in the same 2 of 45 runs, and finished with every check cleared in 0 runs against 3.
+    evidence in the same 2 of 45 runs, and finished with every required check cleared in 0 runs against 3.
 
 ## Version 3: a second teacher
 After both tests we trained another adapter, version 3, by continuing version 1 on everything from both teachers: version 1's rows

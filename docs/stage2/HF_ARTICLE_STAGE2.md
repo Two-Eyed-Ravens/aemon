@@ -27,7 +27,7 @@ Hatem Saadallah and Nour Jennane · Phase 2 · November 2026
 
 ### Abstract
 
-Asked whether a manufacturer should take its technology to a new kind of customer, language models write consulting prose. Good strategy work does something else: it frames the decision, states rival causal theories, weighs evidence for and against each, designs a test that separates them, and revises when new evidence arrives. aemon is an agent that does this through twelve guarded tools. A quote that is not word for word in its source is refused, a second theory that restates the first is refused, and a simulated result can never stand in as evidence.
+Asked whether a manufacturer should take its technology to a new kind of customer, language models write consulting prose. Good strategy work does something else: it frames the decision, states rival causal theories, weighs evidence for and against each, designs a test that separates them, and revises when new evidence arrives. aemon takes an agent through these steps with twelve guarded tools. A quote that is not word for word in its source is refused, a second theory that restates the first is refused, and a simulated result can never stand in as evidence.
 
 In Phase 1 we distilled that procedure into Tiny Aya Global (3.35B). In Phase 2 we asked two questions with a stronger Cohere student, Aya Expanse 8B: does fine-tuning on the teacher's trajectories still help a larger model on companies it has never seen, and which parts of the agent actually earn their place?
 
@@ -158,7 +158,7 @@ Seed 7, the reference seed of every design step, made two data additions look li
 
 ### Limits
 
-The judges are LLMs on a fixed rubric, and two small blind hand checks agreed with them on the direction of differences, not on the ranking of runs (rank correlations 0.17 and −0.20). The test ran one trained adapter, fixed in advance, so its interval covers companies and attempts; training-seed variation comes from development. Every held-out case asks one question type (whether to develop a differentiated consumer proposition) of a business-to-business manufacturer, so the result shows one investigation learned well across new companies, not transfer to other strategy questions.
+The judges are LLMs on a fixed rubric, and two small blind hand checks agreed with them on the direction of differences, not on the ranking of runs (rank correlations 0.17 and −0.20). The test ran one trained adapter, fixed in advance, so its interval covers companies and attempts; training-seed variation comes from development. Every held-out case asks one question type (whether to develop a differentiated consumer proposition) of a business-to-business manufacturer, so the result shows one investigation learned well across new companies, not transfer to other strategy questions. The task asks the agent to revise when new evidence arrives, but the fine-tuned model was not shown to update its beliefs: 0 of its 57 finished runs with a new result changed a stated belief.
 
 ## 8. Next steps
 

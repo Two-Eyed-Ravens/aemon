@@ -84,8 +84,9 @@ aemon.
 ## 6. Limitations that must be disclosed
 1. **Training data:** V1's training data contains hindsight sources (about 12% of weighings), invented numbers (74% of
    teacher finishes) and frequent evidence-kind errors. V1 reproduces the latter two.
-2. **Validated completion is low:** 1 of 48 on the final test, 4 of 72 on test set 2. The quality gains are measured
-   by blind LLM judges, not by mechanical validity.
+2. **Validated completion is low:** 1 of 48 runs on the final test and 4 of 72 on test set 2 finished with every required
+   check passed. Counting the four diagnostic checks as well, none did. The quality gains are measured by blind LLM
+   judges, not by mechanical validity.
 3. **Our own checks:** the experiment check is lenient, and the evidence-kind labels are about 80% reliable.
 4. **Two failed corrections:** neither a controller (recovery, verification) nor corrective distillation from this
    teacher fixed the remaining failures. A better teacher or human-written corrections would be needed.

@@ -14,7 +14,7 @@
 **Reproduction check** (job 752500, 2026-11-10 17:46): the 15 development cases, attempt 1, were run from the frozen
 commit `2e9cbbd` with the gated adapter (GGUF `41794b57…`). The runs are identical, call for call and in every
 recommendation, to the same cases run today from current code (job 751713, code 9f107b1). That job is itself
-identical, run for run, to stage 2 (code 52d4f4a). Result: 7 of 15 finished, 2 with every check cleared. Record:
+identical, run for run, to stage 2 (code 52d4f4a). Result: 7 of 15 finished, 2 with every required check cleared. Record:
 `experiments/verify/freeze_check_adapter.json`.
 
 The frozen results are the final test (mean of judges +0.83 [0.69, 0.97]) and test set 2 (mean of judges +0.52 [0.33, 0.70]; Claude

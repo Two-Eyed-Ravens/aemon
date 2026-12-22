@@ -48,7 +48,7 @@ The investigation task is inspired by the scientific approach to management and 
 3. Formulate at least two distinct causal theories of value (identifying target customers, behavioral drivers, and value capture mechanisms).
 4. Actively search for evidence that could disconfirm its favored theory.
 5. Propose a discriminating, feasible experiment with a threshold-based decision rule (or decline a test with a specific reason if further information is not worth its cost).
-6. Update its beliefs appropriately when exposed to hypothetical new evidence shocks.
+6. Update its beliefs where hypothetical new evidence calls for it. This is what the task asks for; the model trained on these rows was not shown to do it (section 8, item 9).
 
 Every row in the training dataset is distilled from a permitted teacher model running through an identical guarded stage controller: **Command A+** (open weights) for version 1 of the adapter, and **DeepSeek V4-Pro** (through its API) for the rows added in version 3. Trajectories are verified through deterministic tool replay and audited against an append-only provenance manifest.
 
@@ -249,6 +249,7 @@ To teach recovery:
 
 7. **Campaigns:** every judging campaign in this release is finished and published with its answer key, so every packet can be matched to its arm.
 8. **Version 3 alone failed its development screen:** it was run on both test sets after version 1, and is used as the final system's reasoner.
+9. **Updating beliefs:** in the final test, 0 of 20 finished runs of the version 1 adapter with a new result changed a stated belief.
 
 ## 9. Dataset Statistics
 

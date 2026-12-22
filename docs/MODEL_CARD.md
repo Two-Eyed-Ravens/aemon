@@ -46,7 +46,7 @@ The model is trained to act as an agentic strategy analyst for manufacturers exp
 3. **Construct Competing Causal Theories:** Propose at least two distinct causal mechanisms explaining who benefits, why their behavior changes, and how the firm captures value.
 4. **Conduct Disconfirmation Searches:** Actively seek evidence that could prove its favored theory wrong.
 5. **Design Discriminating Experiments:** Specify affordable, feasible tests with measurable behavioral metrics and threshold-based decision rules (or explicitly decline a test if further information is not cost-justified).
-6. **Revise Beliefs Under Evidence Shocks:** Update its confidence ratings rationally when exposed to new market signals.
+6. **Respond to New Evidence:** Say what a new simulated result means for its theories, and update its beliefs where the result calls for it. This is what the task asks for; the model was not shown to do the updating (see [What these results do not show](#what-these-results-do-not-show)).
 
 ### Target Audience
 Researchers, strategy analysts, and students studying AI agent workflows, scientific decision-making, and agentic fine-tuning.
@@ -124,7 +124,7 @@ three attempts per case and arm: 96 runs. No case was used for prompt developmen
 | Codex | 0.74 | 1.77 | +1.03 [0.87, 1.18] |
 | **Mean of judges** | **0.65** | **1.48** | **+0.83 [0.69, 0.97]** |
 | Finished investigations | 4 of 48 | 28 of 48 | |
-| Passed every mechanical check | 1 of 48 | 1 of 48 | |
+| Passed every required check (four diagnostic checks not counted) | 1 of 48 | 1 of 48 | |
 
 Higher at every company under both judges (mean of judges: Aquaporin +1.10, Simonelli +0.98, RATIONAL +0.66,
 Electrolux Professional +0.60) and for every kind of new evidence. AuditKIT replay mismatches: 0 in every run.
@@ -143,7 +143,7 @@ both runs reached gives +0.92 [0.83, 1.01]. On test set 2 the same checks give [
 | Codex | 0.66 | 1.29 | +0.63 [0.43, 0.84] |
 | **Mean of the two judges** | **0.57** | **1.09** | **+0.52 [0.33, 0.70]** |
 | Finished investigations | 2 of 72 | 32 of 72 | |
-| Passed every mechanical check | 1 of 72 | 4 of 72 | |
+| Passed every required check (four diagnostic checks not counted) | 1 of 72 | 4 of 72 | |
 
 The adapter is higher for 10 of 12 companies on the mean of judges, which rank the runs alike (Spearman 0.95).
 Reports: `reports/judge/test2/`.
@@ -212,7 +212,8 @@ a stronger or human-corrected teacher for evidence judgement, is the open direct
   quality.
 - **Calibrated confidence.** Beliefs are the agent's own five-step verbal scale within one run, not probabilities. The
   belief check tests direction only (undermining evidence should not raise the affected theory, supporting evidence should
-  not lower it), and aemon's confidence score summarises the run's own judgement and the sources it weighed.
+  not lower it), so a belief left as it was passes, and aemon's confidence score summarises the run's own judgement and the sources it weighed.
+- **Updating beliefs.** In the final test, 0 of 20 finished runs with a new result changed a stated belief.
 - **Real-world sources.** Evaluation used a fixed, curated dossier (1,334 records for the final test and 221 more for test set 2, with short excerpts) and simulated
   what-if results written by the case authors. The open web was never used in evaluation; with live web search the
   agent reads unchecked pages, and its behaviour may differ.

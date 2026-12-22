@@ -6,10 +6,11 @@ nothing; anything it motivates is future work, evaluated on new data.
 
 ## Headline
 
-28 of 48 trained runs finished, and 1 passed every check. The teacher passed every check in 1 of its 223 finished
-investigations, on the training cases. The two figures come from different case distributions: they show that
-all-checks success is rare in both datasets, not that the student matches the teacher or that 1 in 48 is a ceiling on
-what training could reach. Several of the failures trace to behaviour the training data never showed.
+28 of 48 trained runs finished, and 1 passed every required check; none passes all of them once the four diagnostic
+checks (`causal_form`, `testable_predictions`, `evidence_kinds`, `evidence_classes`) are counted as well. For the teacher,
+we recorded 1 of 223 finished investigations passing every check, on the training cases; we have not confirmed that it was
+counted the same way. The cases differ too, so the two figures do not show that the student matches the teacher or that
+1 in 48 is a ceiling on what training could reach. Several of the failures trace to behaviour the training data never showed.
 
 ## Finished runs (28): which checks fail
 
@@ -22,7 +23,7 @@ what training could reach. Several of the failures trace to behaviour the traini
 | revision | 6 (21%) | after a supporting or undermining what-if result, it revised the wrong theories |
 | existing_offering | 2 (7%) | never read what the company already sells |
 
-Each finished run fails 1 to 4 checks (most often 2 or 3).
+Each finished run fails 1 to 4 checks, diagnostic ones included (most often 2 or 3).
 
 ### 1. It never declines a test, but the label needs checking case by case
 
@@ -121,8 +122,11 @@ longer serve as an untouched test. The frozen final-test scores stand as reporte
 **Do beliefs move the right way when a what-if arrives?** In the 36 runs per arm whose case delivers a simulated
 what-if result, the base model reached it in 11 and the fine-tuned model in 28. A direction check compares the
 affected theory's five-point belief before and after: undermining evidence should not raise it, supporting evidence
-should not lower it. Of the fine-tuned runs where both beliefs were stated, 6 of 6 moved in the allowed direction (3
-undermining, 3 supporting), and in 2 a belief was missing before or after; none moved the wrong way. The base model
-stated no before-and-after pair. This is a direction check only, not a quality score: a weak result may rationally
-change nothing, and the blind judges score revision as part of the rubric.
+should not lower it. The check could read both beliefs in 6 fine-tuned runs (3 undermining, 3 supporting); in 2 more a
+belief was missing before or after. **None of the 6 changed.** Leaving a belief as it was counted as allowed, so all 6
+passed the check, and this shows no updating. More broadly, 0 of the 20 finished fine-tuned runs that received a new
+result changed any stated belief. The direction check covers only the theories a word search links to the result. Over all theories, all 12
+finished runs with a supporting or undermining result kept every belief. The base model stated no before-and-after pair. A weak result may rationally change
+nothing, and the blind judges score revision as part of the rubric. (Corrected on 22 December 2026: an earlier version
+said that the 6 beliefs "moved in the allowed direction".)
 

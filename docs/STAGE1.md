@@ -355,8 +355,9 @@ Measured on the final test, one investigation by the fine-tuned agent reads abou
 Prices: Anthropic list prices and GPU aggregator snapshots, October 2026; both change often.
 
 ### What still fails, and why (`docs/FINAL_TEST_DIAGNOSIS.md`, `docs/RELIABILITY_REPORT.md`)
-Few runs pass every mechanical check (1 of 48, as rare as in the teacher's own runs, 1 of 223), and 20 of 48 stop
-before a recommendation. Most failures trace to behaviour the training data never showed: no training example declines
+Few runs pass every required check: 1 of 48, and none once the four diagnostic checks are counted as well. (For the
+teacher, we recorded 1 of 223 finished runs passing every check; we have not confirmed that it was counted the same way.)
+20 of 48 runs stop before a recommendation. Most failures trace to behaviour the training data never showed: no training example declines
 a test, so the student never does, even for Aquaporin, whose insolvency is in the dossier and which no run of either arm
 read; only 8 of 205 teacher investigations had a supporting or undermining what-if result, so the student fumbles the
 rest; eight runs try to finish citing only the simulated result; nine reach the turn limit, eight of them rereading the
@@ -378,7 +379,7 @@ under the same judges, rubric and rule.
 | Codex | 0.66 | 1.29 | +0.63 [0.43, 0.84] |
 | **Mean of the two judges** | **0.57** | **1.09** | **+0.52 [0.33, 0.70]** |
 | Finished investigations | 2 of 72 | 32 of 72 | |
-| Finished and passing every check | 1 | 4 | |
+| Finished and passing every required check (four diagnostic checks not counted) | 1 | 4 | |
 
 - The fine-tuned agent is higher for 10 of 12 companies on the mean of judges.
 - Every rubric dimension is higher under both judges, most of all problem framing, revision and distinct theories;

@@ -149,7 +149,7 @@ export function HowPage({ workspace: w }: { workspace?: Workspace | null }) {
               <li><b>Phase 1: 21% and 31%</b> of V1’s finished recommendations on the two test sets (46% on development) use a number found in no source it read.</li>
               <li>Evidence types are often wrong: “independent study” is applied to news and company text.</li>
               <li>Only 1 of 27 proposed development tests passed the stricter design checks.</li>
-              <li>Finishing is not the same as being right: only 1 of 48 final-test runs passed every mechanical check.</li>
+              <li>Finishing is not the same as being right: only 1 of 48 final-test runs passed every required check, and none passed the four diagnostic checks as well.</li>
             </ul>
           </div>
         </div>
