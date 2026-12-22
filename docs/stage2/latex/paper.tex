@@ -25,7 +25,8 @@
 \begin{abstract}
 Asked whether a manufacturer should take its technology to a new kind of customer, language models write consulting
 prose; good strategy work instead frames the decision, states rival causal theories, weighs evidence for and against
-each, designs a test that separates them, and revises on new evidence. We distil that procedure from a Command~A+
+each, designs a test that separates them, and revises on new evidence. That describes the work, not the
+model. We distil the steps of that procedure from a Command~A+
 teacher into Aya Expanse 8B, inside an executable environment of twelve guarded tools. On a
 fresh test set of twelve companies, run once and read by two blind judges, the fine-tuned 8B beats the same model
 prompted on the same scaffold by \textbf{+0.70 [0.61, 0.79]} on a 0 to 3 rubric (interval over companies), at all
@@ -381,7 +382,9 @@ against judged runs.
 The evidence covers one task and one environment: strategy investigations over frozen dossiers of verified public records,
 twelve held-out companies and, on development, 15 cases of six companies. All 48 held-out cases and 185 of the 207 development cases ask one question type (whether to develop a
 differentiated consumer proposition), so the result shows one investigation learned well across new companies, not
-transfer to other strategy questions. It measures evidence-grounded reasoning and procedure, not commercial outcomes.
+transfer to other strategy questions. The task asks the agent to revise when new evidence arrives, but the fine-tuned model
+was not shown to update its beliefs: none of its 57 finished test set 3 runs with a new result changed a stated belief.
+The evaluation measures evidence-grounded reasoning and procedure, not commercial outcomes.
 Some mechanical checks match keywords (one recognises reliance on a simulated result by words such as
 ``simulated''); they serve as guards, not as evidence of quality. Quality is scored by two LLM judges, checked by hand on a sample; they agree on the order of arms
 but not on absolute levels, so we report differences. The held-out test uses one training seed (7); the development
