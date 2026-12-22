@@ -85,9 +85,11 @@ Recommendation & 0.09 $\to$ 0.58 & 0.08 $\to$ 0.58\\
 \end{tabular}
 \end{table}
 
-\paragraph{Beliefs.} Of the fine-tuned runs that stated a belief about the affected theory both before and after a
-what-if, 6 of 6 moved in the allowed direction (3 undermining, 3 supporting) and none the wrong way; two runs lacked one of
-the two statements. The base model stated no such pair.
+\paragraph{Beliefs.} The direction check could read a belief about the affected theory both before and after a what-if in 6
+fine-tuned runs (3 undermining, 3 supporting); two more runs lacked one or both statements. None of the 6 changed. Leaving a
+belief as it was counts as allowed, so this shows no updating. More broadly, 0 of the 20 finished fine-tuned runs with a new
+result changed a stated belief. The direction check covers only the theories a word search links to the result. Over all theories, all 12
+finished runs with a supporting or undermining result kept every belief. The base model stated no such pair.
 
 \subsection{Cost}
 A fine-tuned investigation reads about 121{,}700 prompt tokens and writes about 2{,}900, in 66 seconds on one A100 slice
