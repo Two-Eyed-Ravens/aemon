@@ -11,7 +11,7 @@
 never seen, it beats the same model prompted by +0.70 at every company, and the fine-tuned weights and the harness's
 guards turn out to need each other.**
 Hatem Saadallah and Nour Jennane · November 2026 ·
-**Technical report: [Weights and Harness Are Complements](docs/stage2/PAPER_STAGE2.pdf) · Article: [on Hugging Face](https://huggingface.co/blog/HatemSaadallah/aemon-v2)**
+**Paper: [Weights and Harness Are Complements](docs/stage2/PAPER_STAGE2.pdf) ([doi:10.5281/zenodo.25578332](https://doi.org/10.5281/zenodo.25578332)) · Article: [on Hugging Face](https://huggingface.co/blog/HatemSaadallah/aemon-v2)**
 
 > **Two phases, one project.**
 > **Phase 1** (1–15 November): we built aemon, an agent that investigates a strategy question the way a careful
@@ -32,7 +32,7 @@ Hatem Saadallah and Nour Jennane · November 2026 ·
 | | |
 |---|---|
 | **Live demo (Phase 2)** | **[huggingface.co/spaces/HatemSaadallah/aemon-8b](https://huggingface.co/spaces/HatemSaadallah/aemon-8b)** (the fine-tuned 8B on one GPU; it sleeps when idle, so the first visit takes a few minutes to wake it) |
-| Technical report (Phase 2) | [docs/stage2/PAPER_STAGE2.pdf](docs/stage2/PAPER_STAGE2.pdf) |
+| Technical report (Phase 2) | [docs/stage2/PAPER_STAGE2.pdf](docs/stage2/PAPER_STAGE2.pdf) · on Zenodo: [10.5281/zenodo.25578332](https://doi.org/10.5281/zenodo.25578332) |
 | Article (Phase 2) | [huggingface.co/blog/HatemSaadallah/aemon-v2](https://huggingface.co/blog/HatemSaadallah/aemon-v2) |
 | Model and data (Phase 2) | [two-eyed-ravens/aemon-8b](https://huggingface.co/two-eyed-ravens/aemon-8b) · [dataset](https://huggingface.co/datasets/two-eyed-ravens/aemon-8b) (every development and test set 3 run, packet, judgment and key) |
 | 4-bit model (Phase 2) | [two-eyed-ravens/aemon-8b-GGUF](https://huggingface.co/two-eyed-ravens/aemon-8b-GGUF) (one 5.1 GB file, the adapter merged and quantized; the configuration behind $0.019 per investigation, judged on test set 3) |
@@ -326,6 +326,22 @@ The job scripts in `jobs/` run each stage on a Slurm cluster with A100 GPUs; set
 The dossier in this repository is the one the evaluated runs read: each record keeps its source, URL and date with
 the excerpt the agent quotes from.
 
+## Cite
+
+Saadallah, H., & Jennane, N. (2026). *Weights and Harness Are Complements: Distilling a Scientific Strategy
+Investigator into an 8B Model* (1.0). Zenodo. https://doi.org/10.5281/zenodo.25578332
+
+```bibtex
+@misc{saadallah2026weights,
+  title     = {Weights and Harness Are Complements: Distilling a Scientific Strategy Investigator into an {8B} Model},
+  author    = {Saadallah, Hatem and Jennane, Nour},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0},
+  doi       = {10.5281/zenodo.25578332}
+}
+```
+
 ## Licence
 
-Code: Apache 2.0. The adapters derive from Tiny Aya Global (Phase 1) and Aya Expanse 8B (Phase 2) and are CC-BY-NC-4.0.
+The Phase 2 paper: CC BY 4.0. Code: Apache 2.0. The adapters derive from Tiny Aya Global (Phase 1) and Aya Expanse 8B (Phase 2) and are CC-BY-NC-4.0.
